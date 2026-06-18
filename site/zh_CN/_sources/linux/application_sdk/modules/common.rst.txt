@@ -1,0 +1,31 @@
+Common Definitions
+==================
+
+This page is rendered from Doxygen XML through Breathe. Each exported
+SDK header is expanded separately so that public declarations, type
+definitions, and comments are not missed during manual editing.
+
+Exported Headers
+----------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - SDK Header
+     - Source Header
+   * - ``common/hetos_errno.h``
+     - ``D:\hgfs\public_hetos\utility\common\include\hetos_errno.h``
+   * - ``common/hetos_proto.h``
+     - ``D:\hgfs\public_hetos\utility\common\include\hetos_proto.h``
+
+common/hetos_errno.h
+--------------------
+
+.. doxygenfile:: hetos_errno.h
+   :project: hetos_sdk
+
+common/hetos_proto.h
+--------------------
+
+.. doxygenfile:: hetos_proto.h
+   :project: hetos_sdk

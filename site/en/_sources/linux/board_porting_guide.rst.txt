@@ -1,0 +1,23 @@
+Board Porting Guide
+===================
+
+The Linux Board Porting Guide describes how to create a new Linux project
+from a supported reference board.
+
+Porting Checklist
+-----------------
+
+1. Create the device project and product configuration.
+2. Configure board options, toolchain, architecture, and product package
+   list.
+3. Add bootloader, kernel, and device tree changes.
+4. Add rootfs files, services, configuration files, and SDK exports.
+5. Validate boot, rootfs layout, service startup, SDK samples, and
+   required modules.
+
+Acceptance Criteria
+-------------------
+
+A port is complete when the project can build reproducibly, deploy a
+clean rootfs, generate a matching SDK package, pass the smoke test, and
+provide enough logs for customer issue triage.

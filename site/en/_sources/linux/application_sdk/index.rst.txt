@@ -1,0 +1,16 @@
+Linux Application SDK
+=====================
+
+The Linux Application SDK is for Yocto, Buildroot, and embedded Linux
+application development. It documents the public HETOS API modules, exported
+headers, data types, error behavior, service dependencies, and sample usage.
+
+.. toctree::
+   :maxdepth: 3
+
+   layout
+   hetosapi
+   sdk_headers_manifest
+   modules/index
+   api_template
+   examples

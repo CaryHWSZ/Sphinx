@@ -1,0 +1,159 @@
+MT8365 Partition Layout
+=======================
+
+The MT8365 Android image uses the following eMMC partition map. The
+partition sizes are listed as block counts reported by the block device.
+
+.. list-table::
+   :class: partition-layout-table
+   :header-rows: 1
+   :widths: 10 18 32 20
+
+   * - Index
+     - Partition
+     - Block Device
+     - Size (Blocks)
+   * - p1
+     - proinfo
+     - ``/dev/block/mmcblk0p1``
+     - 3,072
+   * - p2
+     - boot_para
+     - ``/dev/block/mmcblk0p2``
+     - 1,024
+   * - p3
+     - cam_vpu1
+     - ``/dev/block/mmcblk0p3``
+     - 15,360
+   * - p4
+     - cam_vpu2
+     - ``/dev/block/mmcblk0p4``
+     - 15,360
+   * - p5
+     - cam_vpu3
+     - ``/dev/block/mmcblk0p5``
+     - 15,360
+   * - p6
+     - nvram
+     - ``/dev/block/mmcblk0p6``
+     - 5,120
+   * - p7
+     - protect1
+     - ``/dev/block/mmcblk0p7``
+     - 10,240
+   * - p8
+     - protect2
+     - ``/dev/block/mmcblk0p8``
+     - 10,240
+   * - p9
+     - persist
+     - ``/dev/block/mmcblk0p9``
+     - 49,152
+   * - p10
+     - nvcfg
+     - ``/dev/block/mmcblk0p10``
+     - 8,192
+   * - p11
+     - seccfg
+     - ``/dev/block/mmcblk0p11``
+     - 256
+   * - p12
+     - lk
+     - ``/dev/block/mmcblk0p12``
+     - 1,024
+   * - p13
+     - lk2
+     - ``/dev/block/mmcblk0p13``
+     - 1,024
+   * - p14
+     - boot
+     - ``/dev/block/mmcblk0p14``
+     - 32,768
+   * - p15
+     - recovery
+     - ``/dev/block/mmcblk0p15``
+     - 32,768
+   * - p16
+     - para
+     - ``/dev/block/mmcblk0p16``
+     - 512
+   * - p17
+     - logo
+     - ``/dev/block/mmcblk0p17``
+     - 8,192
+   * - p18
+     - hetcompat
+     - ``/dev/block/mmcblk0p18``
+     - 16
+   * - p19
+     - dtbo
+     - ``/dev/block/mmcblk0p19``
+     - 8,192
+   * - p20
+     - expdb
+     - ``/dev/block/mmcblk0p20``
+     - 10,240
+   * - p21
+     - frp
+     - ``/dev/block/mmcblk0p21``
+     - 1,024
+   * - p22
+     - tee1
+     - ``/dev/block/mmcblk0p22``
+     - 5,120
+   * - p23
+     - tee2
+     - ``/dev/block/mmcblk0p23``
+     - 5,120
+   * - p24
+     - kb
+     - ``/dev/block/mmcblk0p24``
+     - 2,048
+   * - p25
+     - dkb
+     - ``/dev/block/mmcblk0p25``
+     - 2,048
+   * - p26
+     - metadata
+     - ``/dev/block/mmcblk0p26``
+     - 32,768
+   * - p27
+     - nvdata
+     - ``/dev/block/mmcblk0p27``
+     - 4,096
+   * - p28
+     - md_udc
+     - ``/dev/block/mmcblk0p28``
+     - 20,480
+   * - p29
+     - vbmeta
+     - ``/dev/block/mmcblk0p29``
+     - 11,520
+   * - p30
+     - vbmeta_system
+     - ``/dev/block/mmcblk0p30``
+     - 4,096
+   * - p31
+     - vbmeta_vendor
+     - ``/dev/block/mmcblk0p31``
+     - 4,096
+   * - p32
+     - super
+     - ``/dev/block/mmcblk0p32``
+     - 3,156,992
+   * - p33
+     - cache
+     - ``/dev/block/mmcblk0p33``
+     - 114,688
+   * - p34
+     - het
+     - ``/dev/block/mmcblk0p34``
+     - 393,216
+   * - p35
+     - userdata
+     - ``/dev/block/mmcblk0p35``
+     - 11,281,884
+   * - rpmb
+     - mmcblk0rpmb
+     - ``/dev/block/mmcblk0rpmb``
+     - 4,096

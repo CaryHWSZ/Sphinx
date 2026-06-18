@@ -1,0 +1,581 @@
+MT8365 Secure Boot Configuration
+================================
+
+This page documents the MT8365 secure boot configuration workflow for
+Android software delivery. It covers key generation, key header deployment,
+secure boot build switches, preloader signing, image signing, download
+agent signing, authentication-file generation, eFuse programming, and
+post-fuse verification.
+
+.. important::
+
+   Keep private keys in a controlled signing environment. The paths and
+   commands below describe the engineering workflow; production signing
+   should be integrated with the project key-management policy.
+
+Secure Features Configurations
+------------------------------
+
+Generate a pair of key (include private key and public key). Use pem_to_der.py under vendor/mediatek/proprietary/scripts/sign-image_v2/der_extractor/ and convert the key's format to der.
+
+Generate key pair
+~~~~~~~~~~~~~~~~~
+
+Generate root key command
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: text
+
+   openssl genrsa -out root_prvk.pem 2048
+   python pem_to_der.py root_prvk.pem root_prvk.der
+   openssl rsa -in root_prvk.pem -pubout > root_pubk.pem
+   python pem_to_der.py root_pubk.pem root_pubk.der
+
+Generate image key command
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: text
+
+   openssl genrsa -out img_prvk.pem 2048
+   python pem_to_der.py img_prvk.pem img_prvk.der
+   openssl rsa -in img_prvk.pem -pubout > img_pubk.pem
+   python pem_to_der.py img_pubk.pem img_pubk.der
+
+Generate da key command
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: text
+
+   openssl genrsa -out da_prvk.pem 2048
+   python pem_to_der.py da_prvk.pem da_prvk.der
+   openssl rsa -in da_prvk.pem -pubout > da_pubk.pem
+   python pem_to_der.py da_pubk.pem da_pubk.der
+
+Generate oemkey.h
+~~~~~~~~~~~~~~~~~
+
+Export root key(root_pubk.der) to generate oemkey.h by der_extractor, under
+
+vendor/mediatek/proprietary/scripts/sign-image_v2/der_extractor/. Please put oemkey.h to the following path:
+
+.. code-block:: text
+
+   [DA] ${DA_Kit}/Raphael-da/custom/${PLATFORM}/oemkey.h
+   [PL] ${PL}/custom/${PROJECT}/inc/oemkey.h
+   [LK] ${LK}/target/${PROJECT}/inc/oemkey.h
+
+Generate oemkey.h command:
+
+.. code-block:: text
+
+   chmod 0777 der_extractor
+   ./der_extractor root_pubk.der oemkey.h ANDROID_SBC
+
+Generate dakey.h
+~~~~~~~~~~~~~~~~
+
+dakey.h includes DA_PL public key used to verify DA_PL.bin by preloader. And use corresponding private key to sign DA_PL.bin.
+
+Generate oemkey.h command:
+
+.. code-block:: text
+
+   chmod 0777 der_extractor
+   ./der_extractor da_pubk.der dakey.h ANDROID_SBC
+
+Put dakey.h under the path:
+
+.. code-block:: text
+
+   [PL] ${PL}/custom/${PROJECT}/inc/dakey.h
+
+Execute command:
+
+.. code-block:: text
+
+   cp -r vendor/mediatek/proprietary/scripts/sign-image_v2/der_extractor/dakey.h
+   vendor/mediatek/proprietary/bootable/bootloader/preloader/custom/${project}/inc/
+
+.. note::
+
+   After generate dakey.h, please replace "OEM" with "DA".
+
+Enable Secure boot
+~~~~~~~~~~~~~~~~~~
+
+preloader settings
+^^^^^^^^^^^^^^^^^^
+
+.. code-block:: text
+
+   vendor/mediatek/proprietary/bootable/bootloader/preloader/custom/${project}/${project}.mk
+   MTK_SECURITY_SW_SUPPORT=yes
+   MTK_SEC_BOOT=ATTR_SBOOT_ONLY_ENABLE_ON_SCHIP
+   MTK_SEC_USBDL=ATTR_SUSBDL_ONLY_ENABLE_ON_SCHIP
+
+ATTR_SBOOT_ONLY_ENABLE_ON_SCHIP means that secure boot and secure download are enabled according to efuse SBC field.
+
+However, in early stage of project, you may not want to efuse a device. So secure boot and secure download can be enabled forcedly without to verify SW secure boot flow first.
+
+.. code-block:: text
+
+   MTK_SEC_BOOT=ATTR_SBOOT_ENABLE
+   MTK_SEC_USBDL=ATTR_SUSBDL_ENABLE
+
+lk settings
+^^^^^^^^^^^
+
+.. code-block:: text
+
+   vendor/mediatek/proprietary/bootable/bootloader/lk/project/${project}.mk
+   MTK_SECURITY_SW_SUPPORT=yes
+
+kernel settings
+^^^^^^^^^^^^^^^
+
+.. code-block:: text
+
+   <kernel_path>/arch/arm64/configs/${project}_debug_config
+   <kernel_path>/arch/arm64/configs/${project}_config
+   CONFIG_MTK_SECURITY_SW_SUPPORT=y
+
+sign preloader
+~~~~~~~~~~~~~~
+
+Copy the root_prvkey.pem and img_prvkey.pem to the below path:
+
+.. code-block:: text
+
+   cp -r vendor/mediatek/proprietary/scripts/sign-image_v2/der_extractor/root_prvk.pem
+   vendor/mediatek/proprietary/bootable/bootloader/preloader/custom/${project}/security/chip_config/s/key/
+   cp -r vendor/mediatek/proprietary/scripts/sign-image_v2/der_extractor/img_prvk.pem
+   vendor/mediatek/proprietary/bootable/bootloader/preloader/custom/${project}/security/chip_config/s/key/
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_01.png
+   :alt: MT8365 secure boot configuration figure 1
+   :width: 100%
+   :class: secure-boot-image
+
+In the pl_key.ini file, configure the paths for the root key and image key used to sign the preloader.
+
+.. code-block:: text
+
+   vendor/mediatek/proprietary/bootable/bootloader/preloader/custom/${project}/security/chip_config/s/key/pl_key.ini
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_02.png
+   :alt: MT8365 secure boot configuration figure 2
+   :width: 100%
+   :class: secure-boot-image
+
+In the pl_content.ini file, configure the path for the image key (imgkey).
+
+.. code-block:: text
+
+   vendor/mediatek/proprietary/bootable/bootloader/preloader/custom/${project}/security/chip_config/s/key/pl_content.ini
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_03.png
+   :alt: MT8365 secure boot configuration figure 3
+   :width: 100%
+   :class: secure-boot-image
+
+.. code-block:: text
+
+   Check pl_gfh_config_cert_chain.ini
+   vendor/mediatek/proprietary/bootable/bootloader/preloader/custom/${project}/security/chip_config/s/gfh/ pl_gfh_config_cert_chain.ini
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_04.png
+   :alt: MT8365 secure boot configuration figure 4
+   :width: 100%
+   :class: secure-boot-image
+
+Use python version sign tool
+
+.. code-block:: text
+
+   vendor/mediatek/proprietary/bootable/bootloader/preloader/custom/${project}/security/chip_config/s/cfg/PBP_PY_SUPPORT
+
+Please check if PBP_PY_SUPPORT is exist.
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_05.png
+   :alt: MT8365 secure boot configuration figure 5
+   :width: 100%
+   :class: secure-boot-image
+
+Padding type setting
+
+.. code-block:: text
+
+   vendor/mediatek/proprietary/bootable/bootloader/preloader/custom/${project}/security/chip_config/s/cfg/PADDING_TYPE.ini
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_06.png
+   :alt: MT8365 secure boot configuration figure 6
+   :width: 100%
+   :class: secure-boot-image
+
+Build preloader[optional step]
+
+.. code-block:: text
+
+   make clean-preloader && make preloader -j48 2>&1 | tee build.log
+
+Image Signing Flow
+------------------
+
+Cert1 and Cert2 Key Generation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use root_prvk.pem and img_prvk.pem to generate cert2 keys an cert1
+
+Execute the following command:
+
+.. code-block:: text
+
+   python vendor/mediatek/proprietary/scripts/sign-image_v2/img_key_deploy.py mt8168
+   ${PROJECT} cert1_key_path=${KEY_PATH}/root_prvk.pem cert2_key_path=${KEY_PATH}/img_prvk.pem
+
+root_key_padding=pss | tee SecureGen.log
+
+.. note::
+
+   KEY_PATH := vendor/mediatek/proprietary/scripts/sign-image_v2/der_extractor/
+
+"tee" is the command to print and record log while executing command.
+
+Please do not execute img_key_deploy.py at
+
+vendor/mediate/proprietary/scripts/sign-image_v2/der_extractor/, but under the root directory of codebase to execute the upper command.
+
+cert1 of all images are generated at
+
+.. code-block:: text
+
+   vendor/mediate/proprietary/custom/mt8168/security/cert_config/cert1/
+
+Cert2 key of all images are generate at
+
+.. code-block:: text
+
+   vendor/mediate/proprietary/custom/mt8168/security/cert_config/cert2_key
+
+After running img_key_deploy.py. please check if the below path files are updated
+
+.. code-block:: text
+
+   vendor/mediate/proprietary/custom/mt8168/security/cert_config/cert1/
+
+and vendor/mediate/proprietary/custom/mt8168/security/cert_config/cert2_key/
+
+Build SW Load
+-------------
+
+Full build command:
+
+.. code-block:: text
+
+   source build/envsetup.sh
+   lunch full_${project}-userdebug
+   make -j48 && 2>&1 | tee build.log
+
+Build and Sign DA
+-----------------
+
+Environment Configuration for Building DA
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+DA customization Kit use GCC as compiler
+
+GCC for window: https://launchpad.net/gcc-arm-embedded/+download
+
+Recommended version: gcc-arm-none-eabi-4_9-2015q1-20150306-win32.exe
+
+GCC install path :Customization_Kit_buildspec\Raphael-da\make\base.mk
+
+.. code-block:: text
+
+   -GCCDIR := C:\Program Files\GCC\arm-2015q1\bin
+
+.. note::
+
+   The default path of GCCDIR is C:\Program Files\GCC\arm-2015q1\bin. If you install gcc to other path, for example, C:\Program Files(x86)\GCC\arm-2015q1\bin, maybe cannot be recognized and popup following error while building da:
+
+.. code-block:: text
+
+   Make/main.mk:10:*** compiler version error,please install C:\Program Files\GCC\arm-2015q1\bin.
+
+DA Building Command
+~~~~~~~~~~~~~~~~~~~
+
+Build DA_BR(MTK_AllInOne_DA.bin)
+
+.. code-block:: text
+
+   cd FLASHLIB_DA_EXE_v5.2444.00.000\bin\Customization_Kit_buildspec
+   Build command: make BBCHIP=MT8168
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_07.png
+   :alt: MT8365 secure boot configuration figure 7
+   :width: 100%
+   :class: secure-boot-image
+
+Binary output path: Customization_Kit_buildspec\bin\MTK_AllInOne_DA.bin
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_08.png
+   :alt: MT8365 secure boot configuration figure 8
+   :width: 100%
+   :class: secure-boot-image
+
+.. note::
+
+   Before Building DA, please make sure oemkey.h has been configured according to chapter 1.2: [DA] ${DA_Kit}\Raphael-da\custom\MT8168\oemkey.h.
+
+Sign DA
+~~~~~~~
+
+Python script can be used to sign DA_BR
+
+* Key configuration (da_prvk.pem and epp_prvk.pem use RSA2048)
+
+* Put da_prvk.pem and epp_prvk.pem at
+
+.. code-block:: text
+
+   vendor/mediatek/proprietary/scripts/secure_chip_tools/keys/resignda/
+   -Execute the command:
+   cp -r vendor/mediatek/proprietary/scripts/sign-image_v2/der_extractor/da_prvk.pem
+   vendor/mediatek/proprietary/scripts/secure_chip_tools/keys/resignda/
+   cp -r vendor/mediatek/proprietary/scripts/sign-image_v2/der_extractor/da_prvk.pem
+   vendor/mediatek/proprietary/scripts/secure_chip_tools/keys/resignda/epp_prvk.pem
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_09.png
+   :alt: MT8365 secure boot configuration figure 9
+   :width: 100%
+   :class: secure-boot-image
+
+* bbchips_pss.ini settings
+
+.. code-block:: text
+
+   path:vendor/mediatek/proprietary/scripts/secure_chip_tools/settings/resignda/bbchips_pss.inip
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_10.png
+   :alt: MT8365 secure boot configuration figure 10
+   :width: 100%
+   :class: secure-boot-image
+
+* Put DA needed to be sign at vendor/mediatek/proprietary/scripts/secure_chip_tools/prebuilt/resignda/, execute the following command to sign/resign DA:
+
+Execute the command:
+
+.. code-block:: text
+
+   cd vendor/mediatek/proprietary/scripts/secure_chip_tools/
+   python resign_da.py prebuilt/resignda/MTK_AllInOne_DA.bin MT8168
+   settings/resignda/bbchips_pss.ini all out/resignda/MTK_AllInOne_DA-resign.bin
+
+A sign/resigned DA will be generated at out/resignda.
+
+Authentication File Generation
+------------------------------
+
+If the phone has been enabled DAA, Auth file will be needed while downloading image or connecting with other tool(eg, meta tool). This section introduces how to generate Auth file by python script.
+
+Auth file key configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Set rootkey path in vendor/mediatek/proprietary/scripts/secure_chip_tools/settings/toolauth/toolauth_key.ini
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_11.png
+   :alt: MT8365 secure boot configuration figure 11
+   :width: 100%
+   :class: secure-boot-image
+
+DAA and SLA prvk configuration(RSA2048)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Put root_prvk.pem, da_prvk.pem and epp_prvk.pem at
+
+.. code-block:: text
+
+   vendor/mediatek/proprietary/scripts/secure_chip_tools/keys/toolauth/
+
+Execute the command:
+
+.. code-block:: text
+
+   cp -r vendor/mediatek/proprietary/scripts/sign-image_v2/der_extractor/da_prvk.pem
+   vendor/mediatek/proprietary/scripts/secure_chip_tools/keys/toolauth
+   cp -r vendor/mediatek/proprietary/scripts/sign-image_v2/der_extractor/da_prvk.pem
+   vendor/mediatek/proprietary/scripts/secure_chip_tools/keys/toolauth/epp_prvk.pem
+   cp -r vendor/mediatek/proprietary/scripts/sign-image_v2/der_extractor/root_prvk.pem
+   vendor/mediatek/proprietary/scripts/secure_chip_tools/keys/toolauth/
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_12.png
+   :alt: MT8365 secure boot configuration figure 12
+   :width: 100%
+   :class: secure-boot-image
+
+toolauth_gfh_config_pss.ini configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: text
+
+   vendor/mediatek/proprietary/scripts/secure_chip_tools/settings/toolauth/toolauth_gfh_config_pss.ini
+
+Please replace sla_public_key and daa_public_key.
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_13.png
+   :alt: MT8365 secure boot configuration figure 13
+   :width: 100%
+   :class: secure-boot-image
+
+Auth file with pss padding type generation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Execute the command:
+
+.. code-block:: text
+
+   cd vendor/mediatek/proprietary/scripts/secure_chip_tools
+   python toolauth.py -i settings/toolauth/toolauth_key.ini
+   -g settings/toolauth/toolauth_gfh_config_pss.ini out/toolauth/auth_sv5.auth
+
+Update firmware
+---------------
+
+The following files correspond to the signed output artifacts.
+
+.. code-block:: text
+
+   MTK_AllInOne_DA-resign.bin
+   MT8168_Android_scatter.txt
+   auth_sv5.auth
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_14.png
+   :alt: MT8365 secure boot configuration figure 14
+   :width: 100%
+   :class: secure-boot-image
+
+eFuse
+-----
+
+eFuse configuration
+~~~~~~~~~~~~~~~~~~~
+
+For Security 2.1, efuse.xml needs to configure key-type. Please set pss here, if you do not configure it, it will legacy padding by default.
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_15.png
+   :alt: MT8365 secure boot configuration figure 15
+   :width: 100%
+   :class: secure-boot-image
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_16.png
+   :alt: MT8365 secure boot configuration figure 16
+   :width: 100%
+   :class: secure-boot-image
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_17.png
+   :alt: MT8365 secure boot configuration figure 17
+   :width: 100%
+   :class: secure-boot-image
+
+Key configuration
+^^^^^^^^^^^^^^^^^
+
+key_type should be set to "pss".
+
+set pub-key-e as "010001".
+
+Modify the efuse.xml manually according to the oemkey.h generated in section 1.2, specifically updating the pub-key-n field by removing the 0x prefix and any separators, retaining only the
+
+hexadecimal data as shown in the example below.
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_18.png
+   :alt: MT8365 secure boot configuration figure 18
+   :width: 100%
+   :class: secure-boot-image
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_19.png
+   :alt: MT8365 secure boot configuration figure 19
+   :width: 100%
+   :class: secure-boot-image
+
+blowing efuse
+~~~~~~~~~~~~~
+
+Put efuse.xml, MTK_AllInOne_DA-resign.bin, MT8168_Android_scatter.txt,
+
+preloader_${PROJECT}.bin at
+
+.. code-block:: text
+
+   SP_Flash_Tool_Selector_exe_Windows_v1.2444.00.000\SP_Flash_Tool_V5
+
+Execute the command:
+
+.. code-block:: text
+
+   cd SP_Flash_Tool_Selector_exe_Windows_v1.2444.00.000\SP_Flash_Tool_V5
+   flash_tool.exe -i efuse.xml
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_20.png
+   :alt: MT8365 secure boot configuration figure 20
+   :width: 100%
+   :class: secure-boot-image
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_21.png
+   :alt: MT8365 secure boot configuration figure 21
+   :width: 100%
+   :class: secure-boot-image
+
+Verify Test
+-----------
+
+Verify by serial log
+~~~~~~~~~~~~~~~~~~~~
+
+If the operations of "blowing efuse" and "update firmware" are successful, after the device boots up, you can search for the keywords "sboot_state," "sbc_en," and "img_auth_required" in the serial log. If the values of these keywords are all "1," it indicates that "enable secure boot" has been successful.
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_22.png
+   :alt: MT8365 secure boot configuration figure 22
+   :width: 100%
+   :class: secure-boot-image
+
+Verify by error private key
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+If other keys are used for signing or if no signing is performed, the following error can be found when updating the firmware.
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_23.png
+   :alt: MT8365 secure boot configuration figure 23
+   :width: 100%
+   :class: secure-boot-image
+
+Verify auth file
+~~~~~~~~~~~~~~~~
+
+If the device becomes bricked, we must use the forced flashing mode. Forced flashing requires an auth file. If the auth file is missing, the error shown in the following figure will occur.
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_24.png
+   :alt: MT8365 secure boot configuration figure 24
+   :width: 100%
+   :class: secure-boot-image
+
+efuse enable flag
+-----------------
+
+Add the cmdline flag to indicate whether the efuse is enabled. Below was the sample code.
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_25.png
+   :alt: MT8365 secure boot configuration figure 25
+   :width: 100%
+   :class: secure-boot-image
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_26.png
+   :alt: MT8365 secure boot configuration figure 26
+   :width: 100%
+   :class: secure-boot-image
+
+.. image:: ../../../../_static/android/security/mt8365/secure_boot_config/secure_boot_config_27.png
+   :alt: MT8365 secure boot configuration figure 27
+   :width: 100%
+   :class: secure-boot-image

@@ -1,0 +1,31 @@
+SDK Package Layout
+==================
+
+The recommended SDK release layout is:
+
+.. code-block:: text
+
+   sdk/
+     include/
+       power/
+       sensor/
+       camera/
+       communication/
+       common/
+     lib/
+       libhetosapi.so
+     examples/
+       power/
+       sensor/
+       camera/
+       communication/
+     docs/
+
+Packaging Principles
+--------------------
+
+- Keep public headers in module directories under ``include`` to avoid name
+  collisions.
+- Put official link libraries in ``lib``.
+- Put minimal, buildable examples in ``examples``.
+- Put offline HTML documentation in ``docs`` when shipping an SDK package.

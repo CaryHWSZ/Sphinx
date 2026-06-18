@@ -1,0 +1,29 @@
+:orphan:
+
+Build HETOS
+===========
+
+The HETOS repository should provide a single build entry for product
+selection, compilation, SDK packaging, and rootfs output generation. Product
+pages should document the build combo, toolchain requirements, output paths,
+and common error handling steps.
+
+Example Workflow
+----------------
+
+.. code-block:: bash
+
+   source build/envsetup.sh
+   lunch
+   make
+
+Documentation Requirements
+--------------------------
+
+Each product page should describe:
+
+- Product name and supported hardware.
+- Android, Linux, Buildroot, or Yocto environment differences.
+- Toolchain and sysroot source.
+- Build output directory.
+- Whether rootfs, SDK, symbols, and logs are generated.

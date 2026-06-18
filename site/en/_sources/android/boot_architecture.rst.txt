@@ -1,0 +1,39 @@
+Boot Architecture
+=================
+
+The Android boot architecture page explains the board boot flow and image
+responsibilities.
+
+Boot Flow
+---------
+
+The normal flow is boot ROM, first-stage loader, bootloader, Android
+kernel, first-stage init, second-stage init, vendor services, framework
+services, and application startup.
+
+Image Layout
+------------
+
+Document the image layout used by each project, including bootloader,
+boot, vendor_boot, dtbo, vendor, system, product, userdata, and any
+board-specific partition.
+
+Platform-specific partition layouts are maintained as independent pages.
+
+.. toctree::
+   :maxdepth: 2
+
+   boot_architecture/image_layout/mt8365_partition_layout
+   boot_architecture/image_layout/rk3566_partition_layout
+
+Security
+--------
+
+Secure boot, verified boot, rollback protection, key provisioning, and
+factory reset behavior are documented per product release. Platform-specific secure boot flow and configuration guides are listed below.
+
+.. toctree::
+   :maxdepth: 2
+
+   boot_architecture/Security/mt8365_secure_boot/index
+   boot_architecture/Security/mt8385_secure_boot/index

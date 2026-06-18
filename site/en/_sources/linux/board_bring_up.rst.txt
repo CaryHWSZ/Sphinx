@@ -1,0 +1,20 @@
+Board Bring-Up
+==============
+
+Board bring-up documents the first validation path for a new Linux board.
+
+Bring-Up Order
+--------------
+
+1. Confirm power rails, reset, boot mode, and serial console.
+2. Boot bootloader and validate storage access.
+3. Boot kernel and confirm device tree parsing.
+4. Mount rootfs and start required services.
+5. Validate display, touch, network, audio, camera, sensors, Bluetooth,
+   Wi-Fi, and customer-specific modules.
+
+Required Evidence
+-----------------
+
+Capture serial logs, kernel logs, service logs, process state, rootfs
+layout, partition table, and board photos for every bring-up milestone.

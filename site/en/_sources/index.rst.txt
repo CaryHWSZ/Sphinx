@@ -1,0 +1,92 @@
+HETOS Developer Guide
+=====================
+
+HETOS documentation provides customer-facing and internal engineering
+guides for chip platforms, Android and Linux system features, BSP,
+board porting, Linux Application SDK, hardware resources, tools, and
+support information.
+
+The site follows a Sphinx and Read the Docs style structure, while
+keeping the content aligned with HETOS delivery workflows for Android,
+Linux, Yocto, Buildroot, and SDK releases.
+
+Contents
+--------
+
+.. list-table::
+   :widths: 25 75
+
+   * - :doc:`Quick Start Guides <quick_start_guides/index>`
+     - Environment setup, source checkout, product selection, and first build.
+   * - :doc:`Android <android/overview>`
+     - Android platform features, HAL, framework services, application access, and validation.
+   * - :doc:`Linux <linux/overview>`
+     - Linux, Yocto, Buildroot, system services, Linux Application SDK, and debug workflow.
+   * - :doc:`Hardware Platforms <hardware_platforms/index>`
+     - Chip platforms, board resources, schematics, placement, wiring, and debug notes.
+   * - :doc:`Tools <tools/index>`
+     - ADB, serial console, log capture, SDK sample build, and engineering utilities.
+   * - :doc:`Support and License <support_license/index>`
+     - Support workflow, issue report template, release policy, and license information.
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Quick Start Guides
+
+   quick_start_guides/mt8365_evk
+   quick_start_guides/rk3566_evk
+   quick_start_guides/imx8mm_evk
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Android
+
+   android/overview
+   android/get_started
+   android/android_development
+   android/faq
+   android/boot_architecture
+   android/kernel_development
+   android/board_bring_up
+   android/modifying_board_assets
+   android/bsp_user_guide
+   android/board_porting_guide
+   android/application_sdk/index
+   android/download
+   android/releases
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Linux
+
+   linux/overview
+   linux/get_started
+   linux/linux_development
+   linux/faq
+   linux/boot_architecture
+   linux/kernel_development
+   linux/board_bring_up
+   linux/modifying_board_assets
+   linux/bsp_user_guide
+   linux/board_porting_guide
+   linux/application_sdk/index
+   linux/download
+   linux/releases
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Hardware Platforms
+
+   hardware_platforms/index
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Tools
+
+   tools/index
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Support and License
+
+   support_license/index

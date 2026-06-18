@@ -1,0 +1,28 @@
+MT8365 Secure Boot
+==================
+
+This section documents the MT8365 Android secure boot architecture and
+secure boot enablement workflow. The structure is platform-specific so
+additional chipsets can be added under the same Security category without
+mixing boot-flow, signing, eFuse, and verification procedures.
+
+.. warning::
+
+   eFuse programming is irreversible on production devices. Validate the
+   complete signing, download-agent, authentication-file, and recovery
+   workflow on engineering samples before enabling production eFuse bits.
+
+1. Review the MT8365 boot flow and certificate chain.
+2. Generate root, image, and download-agent key pairs.
+3. Deploy ``oemkey.h`` and ``dakey.h`` into preloader, LK, and DA paths.
+4. Enable secure boot options in preloader, LK, and kernel configuration.
+5. Build and sign the software load and download agent.
+6. Generate the authentication file used by secure download tools.
+7. Program eFuse only after the full verification flow passes.
+8. Verify secure boot by serial log, negative-key tests, and auth-file tests.
+
+.. toctree::
+   :maxdepth: 2
+
+   boot_flow
+   configuration

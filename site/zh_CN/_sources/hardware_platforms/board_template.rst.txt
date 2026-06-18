@@ -1,0 +1,14 @@
+Board Page Template
+===================
+
+When adding a hardware board page, include:
+
+- Board overview.
+- Block diagram.
+- Front-side and back-side images.
+- Connector locations.
+- Pinout table.
+- Wiring guide.
+- Power sequence.
+- Debug commands.
+- Known limitations.

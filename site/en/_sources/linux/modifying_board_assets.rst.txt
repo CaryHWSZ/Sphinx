@@ -1,0 +1,18 @@
+Modifying Board Assets
+======================
+
+Board assets include product configuration, boot logo, init scripts,
+service configuration, default application files, firmware, and factory
+test assets.
+
+Product Assets
+--------------
+
+Document where each product asset is stored, how it is selected by the
+product configuration, and which rootfs path receives the generated file.
+
+Validation
+----------
+
+Every asset change should include a build verification item and a runtime
+verification item so that customer projects can reproduce the result.

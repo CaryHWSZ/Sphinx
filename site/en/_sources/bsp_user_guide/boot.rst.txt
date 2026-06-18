@@ -1,0 +1,21 @@
+:orphan:
+
+Boot Flow
+=========
+
+Use this page to document the boot chain, partition layout, boot arguments,
+and common boot logs for each platform.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Item
+     - Description
+   * - Bootloader
+     - U-Boot, vendor bootloader, or Android boot chain.
+   * - Kernel
+     - Kernel image, DTB, initramfs source, and loading method.
+   * - Rootfs
+     - Buildroot, Yocto, or Android ``system`` and ``vendor`` partitions.
+   * - Recovery
+     - Manufacturing, upgrade, or rescue mode.

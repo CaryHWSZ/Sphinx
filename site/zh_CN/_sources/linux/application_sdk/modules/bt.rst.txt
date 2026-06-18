@@ -1,0 +1,39 @@
+Bluetooth API Reference
+=======================
+
+This page is rendered from Doxygen XML through Breathe. Each exported
+SDK header is expanded separately so that public declarations, type
+definitions, and comments are not missed during manual editing.
+
+Exported Headers
+----------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - SDK Header
+     - Source Header
+   * - ``bt/het_bt.h``
+     - ``D:\hgfs\public_hetos\utility\bt\client\include\het_bt.h``
+   * - ``bt/het_bt_gatt.h``
+     - ``D:\hgfs\public_hetos\utility\bt\client\include\het_bt_gatt.h``
+   * - ``bt/het_bt_types.h``
+     - ``D:\hgfs\public_hetos\utility\bt\client\include\het_bt_types.h``
+
+bt/het_bt.h
+-----------
+
+.. doxygenfile:: het_bt.h
+   :project: hetos_sdk
+
+bt/het_bt_gatt.h
+----------------
+
+.. doxygenfile:: het_bt_gatt.h
+   :project: hetos_sdk
+
+bt/het_bt_types.h
+-----------------
+
+.. doxygenfile:: het_bt_types.h
+   :project: hetos_sdk

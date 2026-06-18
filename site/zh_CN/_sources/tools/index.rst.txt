@@ -1,0 +1,22 @@
+Tools
+=====
+
+This chapter documents tools commonly used by customers and internal
+engineering teams.
+
+Tool Categories
+---------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Tool
+     - Purpose
+   * - ADB
+     - Connect devices, push files, and capture logs.
+   * - Serial Console
+     - Inspect bootloader, kernel, and early userspace logs.
+   * - Log Collector
+     - Capture system logs, service logs, and crash information.
+   * - SDK Example Builder
+     - Verify that SDK examples can be built independently.

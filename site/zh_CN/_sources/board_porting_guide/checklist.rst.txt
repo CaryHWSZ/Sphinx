@@ -1,0 +1,22 @@
+:orphan:
+
+Porting Checklist
+=================
+
+.. list-table::
+   :header-rows: 1
+
+   * - Area
+     - Check Item
+   * - Boot
+     - The system boots successfully and serial logs are complete.
+   * - Device Tree
+     - GPIO, I2C, SPI, UART, PWM, and interrupt settings are correct.
+   * - Service
+     - HETOS services can start, restart, and provide logs.
+   * - SDK
+     - Application headers, libraries, and examples are available.
+   * - Hardware
+     - Schematics, connector locations, and wiring instructions are documented.
+   * - Test
+     - Factory tests and module tests pass.

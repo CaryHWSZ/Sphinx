@@ -1,0 +1,55 @@
+Camera API Reference
+====================
+
+This page is rendered from Doxygen XML through Breathe. Each exported
+SDK header is expanded separately so that public declarations, type
+definitions, and comments are not missed during manual editing.
+
+Exported Headers
+----------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - SDK Header
+     - Source Header
+   * - ``camera/het_camera_app.h``
+     - ``D:\hgfs\public_hetos\utility\camera\het_camera_app.h``
+   * - ``camera/het_camera_datatype.h``
+     - ``D:\hgfs\public_hetos\utility\camera\het_camera_datatype.h``
+   * - ``camera/het_camera.h``
+     - ``D:\hgfs\public_hetos\utility\camera\het_camera.h``
+   * - ``camera/het_camera_internal.h``
+     - ``D:\hgfs\public_hetos\utility\camera\het_camera_internal.h``
+   * - ``camera/hetv4l2.h``
+     - ``D:\hgfs\public_hetos\utility\camera\hetv4l2.h``
+
+camera/het_camera_app.h
+-----------------------
+
+.. doxygenfile:: het_camera_app.h
+   :project: hetos_sdk
+
+camera/het_camera_datatype.h
+----------------------------
+
+.. doxygenfile:: het_camera_datatype.h
+   :project: hetos_sdk
+
+camera/het_camera.h
+-------------------
+
+.. doxygenfile:: het_camera.h
+   :project: hetos_sdk
+
+camera/het_camera_internal.h
+----------------------------
+
+.. doxygenfile:: het_camera_internal.h
+   :project: hetos_sdk
+
+camera/hetv4l2.h
+----------------
+
+.. doxygenfile:: hetv4l2.h
+   :project: hetos_sdk

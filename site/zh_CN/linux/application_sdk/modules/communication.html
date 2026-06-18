@@ -1,0 +1,1048 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Communication API Reference &mdash; HETOS Developer Guide</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=cffe10be" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/brand.css?v=b0fc2d8c" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=d7bb714b"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/translations.js?v=beaddf03"></script>
+      <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="Crypto API Reference" href="crypto.html" />
+    <link rel="prev" title="Common Definitions" href="common.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            HETOS Developer Guide
+              <img src="../../../_static/het_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <p class="caption" role="heading"><span class="caption-text">快速入门指南</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../quick_start_guides/mt8365_evk.html">MT8365 Evaluation Kit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/mt8365_evk.html#demo-requirements">Demo Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/mt8365_evk.html#setup-pc-environment">Setup PC Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/mt8365_evk.html#kit-hardware-installation">Kit Hardware Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/mt8365_evk.html#connect-to-the-serial-console">Connect to the Serial Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/mt8365_evk.html#flash-the-software">Flash the Software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/mt8365_evk.html#basic-feature-checks">Basic Feature Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quick_start_guides/rk3566_evk.html">RK3566 Evaluation Kit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/rk3566_evk.html#demo-requirements">Demo Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/rk3566_evk.html#setup-pc-environment">Setup PC Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/rk3566_evk.html#kit-hardware-installation">Kit Hardware Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/rk3566_evk.html#connect-to-the-serial-console">Connect to the Serial Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/rk3566_evk.html#flash-the-software">Flash the Software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/rk3566_evk.html#basic-feature-checks">Basic Feature Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quick_start_guides/imx8mm_evk.html">i.MX8MM Evaluation Kit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/imx8mm_evk.html#demo-requirements">Demo Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/imx8mm_evk.html#setup-pc-environment">Setup PC Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/imx8mm_evk.html#kit-hardware-installation">Kit Hardware Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/imx8mm_evk.html#connect-to-the-serial-console">Connect to the Serial Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/imx8mm_evk.html#flash-the-software">Flash the Software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/imx8mm_evk.html#basic-feature-checks">Basic Feature Checks</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Android</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/overview.html#platform-scope">Platform Scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/overview.html#delivery-model">Delivery Model</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/get_started.html">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/get_started.html#preparation">Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/get_started.html#build-and-flash">Build and Flash</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/get_started.html#validation">Validation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/android_development.html">Android Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/android_development.html#hal-integration">HAL Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/android_development.html#framework-services">Framework Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/android_development.html#application-access">Application Access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/android_development.html#debug-workflow">Debug Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/faq.html">FAQ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/faq.html#build">Build</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/faq.html#flash-and-boot">Flash and Boot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/faq.html#runtime">Runtime</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/boot_architecture.html">Boot Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/boot_architecture.html#boot-flow">Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/boot_architecture.html#image-layout">Image Layout</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../android/boot_architecture/image_layout/mt8365_partition_layout.html">MT8365 Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../android/boot_architecture/image_layout/rk3566_partition_layout.html">RK3566 Partition Layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/boot_architecture.html#security">Security</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../android/boot_architecture/Security/mt8365_secure_boot/index.html">MT8365 Secure Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../android/boot_architecture/Security/mt8365_secure_boot/boot_flow.html">MT8365 Boot Flow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../android/boot_architecture/Security/mt8365_secure_boot/configuration.html">MT8365 Secure Boot Configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../android/boot_architecture/Security/mt8385_secure_boot/index.html">MT8385 Secure Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../android/boot_architecture/Security/mt8385_secure_boot/boot_flow.html">MT8385 Boot Flow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../android/boot_architecture/Security/mt8385_secure_boot/configuration.html">MT8385 Secure Boot Configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/kernel_development.html">Kernel Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/kernel_development.html#kernel-configuration">Kernel Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/kernel_development.html#device-tree">Device Tree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/kernel_development.html#driver-validation">Driver Validation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/board_bring_up.html">Board Bring-Up</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/board_bring_up.html#bring-up-order">Bring-Up Order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/board_bring_up.html#required-evidence">Required Evidence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/modifying_board_assets.html">Modifying Board Assets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/modifying_board_assets.html#product-assets">Product Assets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/modifying_board_assets.html#validation">Validation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/bsp_user_guide.html">BSP User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/bsp_user_guide.html#recommended-topics">Recommended Topics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/board_porting_guide.html">Board Porting Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/board_porting_guide.html#porting-checklist">Porting Checklist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/board_porting_guide.html#acceptance-criteria">Acceptance Criteria</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/application_sdk/index.html">Android Application SDK</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/application_sdk/index.html#planned-structure">Planned Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/download.html">Download</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/download.html#release-assets">Release Assets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/download.html#access-control">Access Control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/releases.html">Releases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/releases.html#release-entry-format">Release Entry Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/releases.html#compatibility">Compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Linux</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../overview.html#platform-scope">Platform Scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../overview.html#delivery-model">Delivery Model</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started.html">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started.html#preparation">Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started.html#build-and-deploy">Build and Deploy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started.html#validation">Validation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../linux_development.html">Linux Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../linux_development.html#system-services">System Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../linux_development.html#application-sdk">Application SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../linux_development.html#yocto-and-buildroot">Yocto and Buildroot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../linux_development.html#debug-workflow">Debug Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">FAQ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../faq.html#build">Build</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../faq.html#runtime">Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../faq.html#sdk">SDK</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../boot_architecture.html">Boot Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../boot_architecture.html#boot-flow">Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../boot_architecture.html#image-layout">Image Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../boot_architecture.html#update-strategy">Update Strategy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../kernel_development.html">Kernel Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../kernel_development.html#kernel-configuration">Kernel Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../kernel_development.html#device-tree">Device Tree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../kernel_development.html#driver-validation">Driver Validation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../board_bring_up.html">Board Bring-Up</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../board_bring_up.html#bring-up-order">Bring-Up Order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../board_bring_up.html#required-evidence">Required Evidence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../modifying_board_assets.html">Modifying Board Assets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../modifying_board_assets.html#product-assets">Product Assets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modifying_board_assets.html#validation">Validation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../bsp_user_guide.html">BSP User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../bsp_user_guide.html#recommended-topics">Recommended Topics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../board_porting_guide.html">Board Porting Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../board_porting_guide.html#porting-checklist">Porting Checklist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../board_porting_guide.html#acceptance-criteria">Acceptance Criteria</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Linux Application SDK</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../layout.html">SDK Package Layout</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../layout.html#packaging-principles">Packaging Principles</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../hetosapi.html">HETOS API Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../hetosapi.html#documentation-scope">Documentation Scope</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sdk_headers_manifest.html">Public Header Manifest</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">API Module Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="backlight.html">Backlight API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="backlight.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="backlight.html#backlight-hetbacklight-h">backlight/hetbacklight.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bt.html">Bluetooth API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bt.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bt.html#bt-het-bt-h">bt/het_bt.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bt.html#bt-het-bt-gatt-h">bt/het_bt_gatt.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bt.html#bt-het-bt-types-h">bt/het_bt_types.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="camera.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="camera.html#camera-het-camera-app-h">camera/het_camera_app.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="camera.html#camera-het-camera-datatype-h">camera/het_camera_datatype.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="camera.html#camera-het-camera-h">camera/het_camera.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="camera.html#camera-het-camera-internal-h">camera/het_camera_internal.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="camera.html#camera-hetv4l2-h">camera/hetv4l2.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="common.html">Common Definitions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="common.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="common.html#common-hetos-errno-h">common/hetos_errno.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="common.html#common-hetos-proto-h">common/hetos_proto.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Communication API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#communication-het-comm-client-h">communication/het_comm_client.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#communication-het-comm-types-h">communication/het_comm_types.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#communication-het-comm-coffee-h">communication/het_comm_coffee.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#communication-het-comm-oven-h">communication/het_comm_oven.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="crypto.html">Crypto API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="crypto.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="crypto.html#crypto-hetcrypto-h">crypto/hetcrypto.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="deviceinfo.html">Device Information API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="deviceinfo.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="deviceinfo.html#deviceinfo-hetdeviceinfo-h">deviceinfo/hetdeviceinfo.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ota.html">OTA API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ota.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ota.html#ota-het-ota-h">ota/het_ota.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="power.html">Power Management API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power.html#power-het-power-h">power/het_power.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power.html#power-het-power-types-h">power/het_power_types.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="sensor.html">Sensor API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="sensor.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sensor.html#sensor-het-sensor-h">sensor/het_sensor.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sensor.html#sensor-het-sensor-datatype-h">sensor/het_sensor_datatype.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="wlan.html">WLAN API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="wlan.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="wlan.html#wlan-het-wlan-h">wlan/het_wlan.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="wlan.html#wlan-het-wlan-datatype-h">wlan/het_wlan_datatype.h</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api_template.html">API Documentation Template</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples.html">Sample Applications</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples.html#example-directory">Example Directory</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../download.html">Download</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../download.html#release-assets">Release Assets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../download.html#access-control">Access Control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases.html">Releases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#release-entry-format">Release Entry Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#compatibility">Compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">硬件平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../hardware_platforms/index.html">Hardware Platforms</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html">RK3566 OSM Board</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#product-overview">Product Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#technical-specifications">Technical Specifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#document-figures">Document Figures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#rk3566-soc-functional-block-diagram">RK3566 SoC Functional Block Diagram</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#lga662-ball-map">LGA662 Ball Map</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#osm-rk3566-module-block-diagram">OSM-RK3566 Module Block Diagram</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#module-outline-and-footprint-overview">Module Outline and Footprint Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#osm-l-mechanical-dimensions">OSM-L Mechanical Dimensions</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#pin-definition">Pin Definition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#pwr-gnd-ctrl">PWR GND CTRL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#jtag">JTAG</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#pwm">PWM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#uart">UART</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#adc">ADC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#can">CAN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#ethernet">Ethernet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#pcie">PCIE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#gpio">GPIO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#sdio">SDIO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#spi">SPI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#i2c">I2C</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#i2s">I2S</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#usb">USB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#display-common">Display Common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#display-mipi-dsi">Display MIPI DSI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#display-mipi-csi">Display MIPI CSI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#display-edp">Display eDP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#display-lvds">Display LVDS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#reserved">Reserved</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#vendor-defined">Vendor Defined</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#bring-up-notes">Bring-Up Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html">IMX8MM OSM Board</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#product-overview">Product Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#technical-specifications">Technical Specifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#document-figures">Document Figures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#module-outline-and-footprint-overview">Module Outline and Footprint Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#osm-l-mechanical-dimensions">OSM-L Mechanical Dimensions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#i-mx-8m-mini-functional-block-diagram">i.MX 8M Mini Functional Block Diagram</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#osm-imx8mm-module-block-diagram">OSM-IMX8MM Module Block Diagram</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#lga662-ball-map">LGA662 Ball Map</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#pin-definition">Pin Definition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#pwr-gnd-ctrl">PWR GND  CTRL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#jtag">JTAG</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#pwm">PWM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#uart">UART</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#ethernet">ETHERNET</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#pcie">PCIE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#gpio">GPIO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#sdio">SDIO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#spi">SPI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#i2c">I2C</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#i2s">I2S</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#usb">USB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#display-common">DISPLAY COMMON</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#display-mipi-dsi">DISPLAY MIPI DSI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#display-mipi-csi">DISPLAY MIPI CSI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#reserved">RESERVED</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#vendor-defined">VENDOR DEFINED</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../hardware_platforms/board_template.html">Board Page Template</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools/index.html">Tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tools/index.html#tool-categories">Tool Categories</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">支持与许可</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../support_license/index.html">Support and License</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../support_license/index.html#support-workflow">Support Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../support_license/index.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">HETOS Developer Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Linux Application SDK</a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Module Reference</a></li>
+      <li class="breadcrumb-item active">Communication API Reference</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/linux/application_sdk/modules/communication.rst.txt" rel="nofollow"> 查看页面源码</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="communication-api-reference">
+<h1>Communication API Reference<a class="headerlink" href="#communication-api-reference" title="Link to this heading"></a></h1>
+<p>This page is rendered from Doxygen XML through Breathe. Each exported
+SDK header is expanded separately so that public declarations, type
+definitions, and comments are not missed during manual editing.</p>
+<section id="exported-headers">
+<h2>Exported Headers<a class="headerlink" href="#exported-headers" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>SDK Header</p></th>
+<th class="head"><p>Source Header</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">communication/het_comm_client.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D:\hgfs\public_hetos\utility\communication\client\api\het_comm_client.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">communication/het_comm_types.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D:\hgfs\public_hetos\utility\communication\client\api\het_comm_types.h</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">communication/het_comm_coffee.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D:\hgfs\public_hetos\utility\communication\client\api\het_comm_coffee.h</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">communication/het_comm_oven.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D:\hgfs\public_hetos\utility\communication\client\api\het_comm_oven.h</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="communication-het-comm-client-h">
+<h2>communication/het_comm_client.h<a class="headerlink" href="#communication-het-comm-client-h" title="Link to this heading"></a></h2>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv413het_comm_initv">
+<span id="_CPPv313het_comm_initv"></span><span id="_CPPv213het_comm_initv"></span><span id="het_comm_init__void"></span><span class="target" id="het__comm__client_8h_1ab40aae9f4c2e065294bf2bd533cb5761"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_init</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv413het_comm_initv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv415het_comm_deinitv">
+<span id="_CPPv315het_comm_deinitv"></span><span id="_CPPv215het_comm_deinitv"></span><span id="het_comm_deinit__void"></span><span class="target" id="het__comm__client_8h_1a9b55874bd71c62191a62e9c70a9e749b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_deinit</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv415het_comm_deinitv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</section>
+<section id="communication-het-comm-types-h">
+<h2>communication/het_comm_types.h<a class="headerlink" href="#communication-het-comm-types-h" title="Link to this heading"></a></h2>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-defines">Defines</p>
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HET_COMM_NAME_MAX">
+<span class="target" id="het__comm__types_8h_1a2a44b82d481e600b9146b141fc07eede"></span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_NAME_MAX</span></span></span><a class="headerlink" href="#c.HET_COMM_NAME_MAX" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HET_COMM_ENDPOINT_MAX">
+<span class="target" id="het__comm__types_8h_1aae801f0058f1489e6c3e3febc6354790"></span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_ENDPOINT_MAX</span></span></span><a class="headerlink" href="#c.HET_COMM_ENDPOINT_MAX" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HET_COMM_MAX_PAYLOAD">
+<span class="target" id="het__comm__types_8h_1ad7d2123056dc7f85e5dd086a12fc8291"></span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_MAX_PAYLOAD</span></span></span><a class="headerlink" href="#c.HET_COMM_MAX_PAYLOAD" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HET_COMM_MAX_FRAME">
+<span class="target" id="het__comm__types_8h_1aef536acc19041ada20879040b8a6d41b"></span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_MAX_FRAME</span></span></span><a class="headerlink" href="#c.HET_COMM_MAX_FRAME" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv419het_comm_endpoint_t">
+<span id="_CPPv319het_comm_endpoint_t"></span><span id="_CPPv219het_comm_endpoint_t"></span><span id="het_comm_endpoint_t"></span><span class="target" id="structhet__comm__endpoint__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_endpoint_t</span></span></span><a class="headerlink" href="#_CPPv419het_comm_endpoint_t" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;het_comm_types.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N19het_comm_endpoint_t14transport_nameE">
+<span id="_CPPv3N19het_comm_endpoint_t14transport_nameE"></span><span id="_CPPv2N19het_comm_endpoint_t14transport_nameE"></span><span id="het_comm_endpoint_t::transport_name__cCP"></span><span class="target" id="structhet__comm__endpoint__t_1aab96ebd8f7a2efc72e6d9f4dc46ecc12"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">transport_name</span></span></span><a class="headerlink" href="#_CPPv4N19het_comm_endpoint_t14transport_nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N19het_comm_endpoint_t13protocol_nameE">
+<span id="_CPPv3N19het_comm_endpoint_t13protocol_nameE"></span><span id="_CPPv2N19het_comm_endpoint_t13protocol_nameE"></span><span id="het_comm_endpoint_t::protocol_name__cCP"></span><span class="target" id="structhet__comm__endpoint__t_1ac2793f2fd31f0c2f6781f998f41fea19"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">protocol_name</span></span></span><a class="headerlink" href="#_CPPv4N19het_comm_endpoint_t13protocol_nameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N19het_comm_endpoint_t8endpointE">
+<span id="_CPPv3N19het_comm_endpoint_t8endpointE"></span><span id="_CPPv2N19het_comm_endpoint_t8endpointE"></span><span id="het_comm_endpoint_t::endpoint__cCP"></span><span class="target" id="structhet__comm__endpoint__t_1a15b3a0eb05409e949c6ad0213afccbd7"></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">endpoint</span></span></span><a class="headerlink" href="#_CPPv4N19het_comm_endpoint_t8endpointE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N19het_comm_endpoint_t10speed_hintE">
+<span id="_CPPv3N19het_comm_endpoint_t10speed_hintE"></span><span id="_CPPv2N19het_comm_endpoint_t10speed_hintE"></span><span id="het_comm_endpoint_t::speed_hint__uint32_t"></span><span class="target" id="structhet__comm__endpoint__t_1ac949ddecdd129fa804fb081fcf4dcea6"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">speed_hint</span></span></span><a class="headerlink" href="#_CPPv4N19het_comm_endpoint_t10speed_hintE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="communication-het-comm-coffee-h">
+<h2>communication/het_comm_coffee.h<a class="headerlink" href="#communication-het-comm-coffee-h" title="Link to this heading"></a></h2>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv421het_comm_coffee_grindPK19het_comm_endpoint_tPK31het_comm_coffee_grind_request_t">
+<span id="_CPPv321het_comm_coffee_grindPK19het_comm_endpoint_tPK31het_comm_coffee_grind_request_t"></span><span id="_CPPv221het_comm_coffee_grindPK19het_comm_endpoint_tPK31het_comm_coffee_grind_request_t"></span><span id="het_comm_coffee_grind__het_comm_endpoint_tCP.het_comm_coffee_grind_request_tCP"></span><span class="target" id="het__comm__coffee_8h_1adf4447badbbd2f9286541e62b69db3bd"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_coffee_grind</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv419het_comm_endpoint_t" title="het_comm_endpoint_t"><span class="n"><span class="pre">het_comm_endpoint_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">endpoint</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv431het_comm_coffee_grind_request_t" title="het_comm_coffee_grind_request_t"><span class="n"><span class="pre">het_comm_coffee_grind_request_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">request</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421het_comm_coffee_grindPK19het_comm_endpoint_tPK31het_comm_coffee_grind_request_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv431het_comm_coffee_grind_request_t">
+<span id="_CPPv331het_comm_coffee_grind_request_t"></span><span id="_CPPv231het_comm_coffee_grind_request_t"></span><span id="het_comm_coffee_grind_request_t"></span><span class="target" id="structhet__comm__coffee__grind__request__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_coffee_grind_request_t</span></span></span><a class="headerlink" href="#_CPPv431het_comm_coffee_grind_request_t" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;het_comm_coffee.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N31het_comm_coffee_grind_request_t11grind_levelE">
+<span id="_CPPv3N31het_comm_coffee_grind_request_t11grind_levelE"></span><span id="_CPPv2N31het_comm_coffee_grind_request_t11grind_levelE"></span><span id="het_comm_coffee_grind_request_t::grind_level__uint8_t"></span><span class="target" id="structhet__comm__coffee__grind__request__t_1aa3f4bd8559bfde9940049a60f86d5750"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">grind_level</span></span></span><a class="headerlink" href="#_CPPv4N31het_comm_coffee_grind_request_t11grind_levelE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N31het_comm_coffee_grind_request_t13grind_secondsE">
+<span id="_CPPv3N31het_comm_coffee_grind_request_t13grind_secondsE"></span><span id="_CPPv2N31het_comm_coffee_grind_request_t13grind_secondsE"></span><span id="het_comm_coffee_grind_request_t::grind_seconds__uint16_t"></span><span class="target" id="structhet__comm__coffee__grind__request__t_1a6aed6f210e863b852c922db272a87bc1"></span><span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">grind_seconds</span></span></span><a class="headerlink" href="#_CPPv4N31het_comm_coffee_grind_request_t13grind_secondsE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="communication-het-comm-oven-h">
+<h2>communication/het_comm_oven.h<a class="headerlink" href="#communication-het-comm-oven-h" title="Link to this heading"></a></h2>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-typedefs">Typedefs</p>
+<dl class="cpp type">
+<dt class="sig sig-object cpp" id="_CPPv430het_comm_oven_status_handler_t">
+<span id="_CPPv330het_comm_oven_status_handler_t"></span><span id="_CPPv230het_comm_oven_status_handler_t"></span><span id="het_comm_oven_status_handler_t"></span><span class="target" id="het__comm__oven_8h_1a9212c9b2e290e3dbd57e545d0d0af223"></span><span class="k"><span class="pre">typedef</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_status_handler_t</span></span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv419het_comm_endpoint_t" title="het_comm_endpoint_t"><span class="n"><span class="pre">het_comm_endpoint_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">endpoint</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv422het_comm_oven_status_t" title="het_comm_oven_status_t"><span class="n"><span class="pre">het_comm_oven_status_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">user_data</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#_CPPv430het_comm_oven_status_handler_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv427het_comm_oven_packet_type_t">
+<span id="_CPPv327het_comm_oven_packet_type_t"></span><span id="_CPPv227het_comm_oven_packet_type_t"></span><span class="target" id="het__comm__oven_8h_1a31eb269b6c55d99544489978ee3dfd62"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_packet_type_t</span></span></span><a class="headerlink" href="#_CPPv427het_comm_oven_packet_type_t" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N27het_comm_oven_packet_type_t34HET_COMM_OVEN_PACKET_DATA_DOWNLINKE">
+<span id="_CPPv3N27het_comm_oven_packet_type_t34HET_COMM_OVEN_PACKET_DATA_DOWNLINKE"></span><span id="_CPPv2N27het_comm_oven_packet_type_t34HET_COMM_OVEN_PACKET_DATA_DOWNLINKE"></span><span class="target" id="het__comm__oven_8h_1a31eb269b6c55d99544489978ee3dfd62adad7a782701c2fa233a8b0a5b6b892d6"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_PACKET_DATA_DOWNLINK</span></span></span><a class="headerlink" href="#_CPPv4N27het_comm_oven_packet_type_t34HET_COMM_OVEN_PACKET_DATA_DOWNLINKE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N27het_comm_oven_packet_type_t32HET_COMM_OVEN_PACKET_DATA_UPLINKE">
+<span id="_CPPv3N27het_comm_oven_packet_type_t32HET_COMM_OVEN_PACKET_DATA_UPLINKE"></span><span id="_CPPv2N27het_comm_oven_packet_type_t32HET_COMM_OVEN_PACKET_DATA_UPLINKE"></span><span class="target" id="het__comm__oven_8h_1a31eb269b6c55d99544489978ee3dfd62af1a0b4018fbf5a79813512de237a9746"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_PACKET_DATA_UPLINK</span></span></span><a class="headerlink" href="#_CPPv4N27het_comm_oven_packet_type_t32HET_COMM_OVEN_PACKET_DATA_UPLINKE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv425het_comm_oven_main_mode_t">
+<span id="_CPPv325het_comm_oven_main_mode_t"></span><span id="_CPPv225het_comm_oven_main_mode_t"></span><span class="target" id="het__comm__oven_8h_1a3c380e22b6093fa8954fb17f9373547e"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_main_mode_t</span></span></span><a class="headerlink" href="#_CPPv425het_comm_oven_main_mode_t" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N25het_comm_oven_main_mode_t32HET_COMM_OVEN_MAIN_MODE_PRO_BAKEE">
+<span id="_CPPv3N25het_comm_oven_main_mode_t32HET_COMM_OVEN_MAIN_MODE_PRO_BAKEE"></span><span id="_CPPv2N25het_comm_oven_main_mode_t32HET_COMM_OVEN_MAIN_MODE_PRO_BAKEE"></span><span class="target" id="het__comm__oven_8h_1a3c380e22b6093fa8954fb17f9373547eaa10362e63a49bc2464939954d8a0786a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_MAIN_MODE_PRO_BAKE</span></span></span><a class="headerlink" href="#_CPPv4N25het_comm_oven_main_mode_t32HET_COMM_OVEN_MAIN_MODE_PRO_BAKEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N25het_comm_oven_main_mode_t36HET_COMM_OVEN_MAIN_MODE_HEALTH_STEAME">
+<span id="_CPPv3N25het_comm_oven_main_mode_t36HET_COMM_OVEN_MAIN_MODE_HEALTH_STEAME"></span><span id="_CPPv2N25het_comm_oven_main_mode_t36HET_COMM_OVEN_MAIN_MODE_HEALTH_STEAME"></span><span class="target" id="het__comm__oven_8h_1a3c380e22b6093fa8954fb17f9373547ea1a63fb2b3a7ed9f4377d3c5e4736e22f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_MAIN_MODE_HEALTH_STEAM</span></span></span><a class="headerlink" href="#_CPPv4N25het_comm_oven_main_mode_t36HET_COMM_OVEN_MAIN_MODE_HEALTH_STEAME" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N25het_comm_oven_main_mode_t33HET_COMM_OVEN_MAIN_MODE_MICROWAVEE">
+<span id="_CPPv3N25het_comm_oven_main_mode_t33HET_COMM_OVEN_MAIN_MODE_MICROWAVEE"></span><span id="_CPPv2N25het_comm_oven_main_mode_t33HET_COMM_OVEN_MAIN_MODE_MICROWAVEE"></span><span class="target" id="het__comm__oven_8h_1a3c380e22b6093fa8954fb17f9373547ea6bca159408d3c4e321f6faed01367d24"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_MAIN_MODE_MICROWAVE</span></span></span><a class="headerlink" href="#_CPPv4N25het_comm_oven_main_mode_t33HET_COMM_OVEN_MAIN_MODE_MICROWAVEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N25het_comm_oven_main_mode_t38HET_COMM_OVEN_MAIN_MODE_MULTI_FUNCTIONE">
+<span id="_CPPv3N25het_comm_oven_main_mode_t38HET_COMM_OVEN_MAIN_MODE_MULTI_FUNCTIONE"></span><span id="_CPPv2N25het_comm_oven_main_mode_t38HET_COMM_OVEN_MAIN_MODE_MULTI_FUNCTIONE"></span><span class="target" id="het__comm__oven_8h_1a3c380e22b6093fa8954fb17f9373547ea7e728b9bd3acb287d98bf1f56009d97b"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_MAIN_MODE_MULTI_FUNCTION</span></span></span><a class="headerlink" href="#_CPPv4N25het_comm_oven_main_mode_t38HET_COMM_OVEN_MAIN_MODE_MULTI_FUNCTIONE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N25het_comm_oven_main_mode_t31HET_COMM_OVEN_MAIN_MODE_AIR_FRYE">
+<span id="_CPPv3N25het_comm_oven_main_mode_t31HET_COMM_OVEN_MAIN_MODE_AIR_FRYE"></span><span id="_CPPv2N25het_comm_oven_main_mode_t31HET_COMM_OVEN_MAIN_MODE_AIR_FRYE"></span><span class="target" id="het__comm__oven_8h_1a3c380e22b6093fa8954fb17f9373547eaaf2dc622f34418fc6fd876da243da4ab"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_MAIN_MODE_AIR_FRY</span></span></span><a class="headerlink" href="#_CPPv4N25het_comm_oven_main_mode_t31HET_COMM_OVEN_MAIN_MODE_AIR_FRYE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N25het_comm_oven_main_mode_t34HET_COMM_OVEN_MAIN_MODE_SMART_MENUE">
+<span id="_CPPv3N25het_comm_oven_main_mode_t34HET_COMM_OVEN_MAIN_MODE_SMART_MENUE"></span><span id="_CPPv2N25het_comm_oven_main_mode_t34HET_COMM_OVEN_MAIN_MODE_SMART_MENUE"></span><span class="target" id="het__comm__oven_8h_1a3c380e22b6093fa8954fb17f9373547eadd006e27a258e894a47c9d4c88405496"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_MAIN_MODE_SMART_MENU</span></span></span><a class="headerlink" href="#_CPPv4N25het_comm_oven_main_mode_t34HET_COMM_OVEN_MAIN_MODE_SMART_MENUE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N25het_comm_oven_main_mode_t38HET_COMM_OVEN_MAIN_MODE_AI_RECOGNITIONE">
+<span id="_CPPv3N25het_comm_oven_main_mode_t38HET_COMM_OVEN_MAIN_MODE_AI_RECOGNITIONE"></span><span id="_CPPv2N25het_comm_oven_main_mode_t38HET_COMM_OVEN_MAIN_MODE_AI_RECOGNITIONE"></span><span class="target" id="het__comm__oven_8h_1a3c380e22b6093fa8954fb17f9373547eaf3c0c677a90b4cd387fab4b219b19601"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_MAIN_MODE_AI_RECOGNITION</span></span></span><a class="headerlink" href="#_CPPv4N25het_comm_oven_main_mode_t38HET_COMM_OVEN_MAIN_MODE_AI_RECOGNITIONE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv424het_comm_oven_sub_mode_t">
+<span id="_CPPv324het_comm_oven_sub_mode_t"></span><span id="_CPPv224het_comm_oven_sub_mode_t"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_sub_mode_t</span></span></span><a class="headerlink" href="#_CPPv424het_comm_oven_sub_mode_t" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t39HET_COMM_OVEN_SUB_MODE_PRO_BAKE_PREHEATE">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t39HET_COMM_OVEN_SUB_MODE_PRO_BAKE_PREHEATE"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t39HET_COMM_OVEN_SUB_MODE_PRO_BAKE_PREHEATE"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30ac04c2da0862ac8bbbffff1b06f4bfa8d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_PRO_BAKE_PREHEAT</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t39HET_COMM_OVEN_SUB_MODE_PRO_BAKE_PREHEATE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t35HET_COMM_OVEN_SUB_MODE_PRO_BAKE_FANE">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t35HET_COMM_OVEN_SUB_MODE_PRO_BAKE_FANE"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t35HET_COMM_OVEN_SUB_MODE_PRO_BAKE_FANE"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30a21a27c2a0f5964fdf73d035e76a6142e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_PRO_BAKE_FAN</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t35HET_COMM_OVEN_SUB_MODE_PRO_BAKE_FANE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t37HET_COMM_OVEN_SUB_MODE_PRO_BAKE_STEAME">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t37HET_COMM_OVEN_SUB_MODE_PRO_BAKE_STEAME"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t37HET_COMM_OVEN_SUB_MODE_PRO_BAKE_STEAME"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30a1e760205e7233059f5368f74ab94cdc9"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_PRO_BAKE_STEAM</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t37HET_COMM_OVEN_SUB_MODE_PRO_BAKE_STEAME" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t37HET_COMM_OVEN_SUB_MODE_PRO_BAKE_PROBEE">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t37HET_COMM_OVEN_SUB_MODE_PRO_BAKE_PROBEE"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t37HET_COMM_OVEN_SUB_MODE_PRO_BAKE_PROBEE"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30a7919b9076ff21b737792cd195523fdf4"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_PRO_BAKE_PROBE</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t37HET_COMM_OVEN_SUB_MODE_PRO_BAKE_PROBEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t38HET_COMM_OVEN_SUB_MODE_PRO_BAKE_NORMALE">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t38HET_COMM_OVEN_SUB_MODE_PRO_BAKE_NORMALE"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t38HET_COMM_OVEN_SUB_MODE_PRO_BAKE_NORMALE"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30a81b1b590b8717ca41fb434129fd4c46d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_PRO_BAKE_NORMAL</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t38HET_COMM_OVEN_SUB_MODE_PRO_BAKE_NORMALE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t43HET_COMM_OVEN_SUB_MODE_PRO_BAKE_TOP_HEATINGE">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t43HET_COMM_OVEN_SUB_MODE_PRO_BAKE_TOP_HEATINGE"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t43HET_COMM_OVEN_SUB_MODE_PRO_BAKE_TOP_HEATINGE"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30a9e4731ca1cc5f88935ddd3af08472bbb"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_PRO_BAKE_TOP_HEATING</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t43HET_COMM_OVEN_SUB_MODE_PRO_BAKE_TOP_HEATINGE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t46HET_COMM_OVEN_SUB_MODE_PRO_BAKE_BOTTOM_HEATINGE">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t46HET_COMM_OVEN_SUB_MODE_PRO_BAKE_BOTTOM_HEATINGE"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t46HET_COMM_OVEN_SUB_MODE_PRO_BAKE_BOTTOM_HEATINGE"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30a1d948a90b6adb98d865518f8d4d8c883"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_PRO_BAKE_BOTTOM_HEATING</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t46HET_COMM_OVEN_SUB_MODE_PRO_BAKE_BOTTOM_HEATINGE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t43HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_PREHEATE">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t43HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_PREHEATE"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t43HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_PREHEATE"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30a8a8a7de8517dddde4d2fc2309e6404b7"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_PREHEAT</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t43HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_PREHEATE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t40HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_PUREE">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t40HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_PUREE"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t40HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_PUREE"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30afe06c1ee7727aa8d46669a1fc1adc27d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_PURE</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t40HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_PUREE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t41HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_QUICKE">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t41HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_QUICKE"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t41HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_QUICKE"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30a60e91b4f2efde64b57bc8703b5cc3326"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_QUICK</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t41HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_QUICKE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t45HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_HIGH_TEMPE">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t45HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_HIGH_TEMPE"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t45HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_HIGH_TEMPE"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30a690de5511f22ec9b0d1f7d43747e3038"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_HIGH_TEMP</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t45HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_HIGH_TEMPE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t44HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_LOW_TEMPE">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t44HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_LOW_TEMPE"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t44HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_LOW_TEMPE"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30a3ac8c55b1bea8b11441dcc681f842485"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_LOW_TEMP</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t44HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_LOW_TEMPE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t32HET_COMM_OVEN_SUB_MODE_MICROWAVEE">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t32HET_COMM_OVEN_SUB_MODE_MICROWAVEE"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t32HET_COMM_OVEN_SUB_MODE_MICROWAVEE"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30a8957fa27326c1d939247f3997849463f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_MICROWAVE</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t32HET_COMM_OVEN_SUB_MODE_MICROWAVEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t40HET_COMM_OVEN_SUB_MODE_MICROWAVE_DEFROSTE">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t40HET_COMM_OVEN_SUB_MODE_MICROWAVE_DEFROSTE"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t40HET_COMM_OVEN_SUB_MODE_MICROWAVE_DEFROSTE"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30ae6dab2a46106667ef3b90b83dbe8daa3"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_MICROWAVE_DEFROST</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t40HET_COMM_OVEN_SUB_MODE_MICROWAVE_DEFROSTE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t38HET_COMM_OVEN_SUB_MODE_MICROWAVE_STEAME">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t38HET_COMM_OVEN_SUB_MODE_MICROWAVE_STEAME"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t38HET_COMM_OVEN_SUB_MODE_MICROWAVE_STEAME"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30ad8157ccb3f12866ae41f1e1c4759417f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_MICROWAVE_STEAM</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t38HET_COMM_OVEN_SUB_MODE_MICROWAVE_STEAME" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N24het_comm_oven_sub_mode_t37HET_COMM_OVEN_SUB_MODE_MICROWAVE_BAKEE">
+<span id="_CPPv3N24het_comm_oven_sub_mode_t37HET_COMM_OVEN_SUB_MODE_MICROWAVE_BAKEE"></span><span id="_CPPv2N24het_comm_oven_sub_mode_t37HET_COMM_OVEN_SUB_MODE_MICROWAVE_BAKEE"></span><span class="target" id="het__comm__oven_8h_1add2b6d68d2842372b416513ba9715f30a8d65f5c70723f245d278ee611aba81f3"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_SUB_MODE_MICROWAVE_BAKE</span></span></span><a class="headerlink" href="#_CPPv4N24het_comm_oven_sub_mode_t37HET_COMM_OVEN_SUB_MODE_MICROWAVE_BAKEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv434het_comm_oven_water_tank_control_t">
+<span id="_CPPv334het_comm_oven_water_tank_control_t"></span><span id="_CPPv234het_comm_oven_water_tank_control_t"></span><span class="target" id="het__comm__oven_8h_1a8257242009e4ef58e006c81fc3944a13"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_water_tank_control_t</span></span></span><a class="headerlink" href="#_CPPv434het_comm_oven_water_tank_control_t" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N34het_comm_oven_water_tank_control_t32HET_COMM_OVEN_WATER_TANK_ALL_OFFE">
+<span id="_CPPv3N34het_comm_oven_water_tank_control_t32HET_COMM_OVEN_WATER_TANK_ALL_OFFE"></span><span id="_CPPv2N34het_comm_oven_water_tank_control_t32HET_COMM_OVEN_WATER_TANK_ALL_OFFE"></span><span class="target" id="het__comm__oven_8h_1a8257242009e4ef58e006c81fc3944a13af82ba2326afe20dbd8fdd1463914c78a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_WATER_TANK_ALL_OFF</span></span></span><a class="headerlink" href="#_CPPv4N34het_comm_oven_water_tank_control_t32HET_COMM_OVEN_WATER_TANK_ALL_OFFE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N34het_comm_oven_water_tank_control_t33HET_COMM_OVEN_WATER_TANK_LIGHT_ONE">
+<span id="_CPPv3N34het_comm_oven_water_tank_control_t33HET_COMM_OVEN_WATER_TANK_LIGHT_ONE"></span><span id="_CPPv2N34het_comm_oven_water_tank_control_t33HET_COMM_OVEN_WATER_TANK_LIGHT_ONE"></span><span class="target" id="het__comm__oven_8h_1a8257242009e4ef58e006c81fc3944a13a9e85cbd2d920bb55a05fe5738a3716af"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_WATER_TANK_LIGHT_ON</span></span></span><a class="headerlink" href="#_CPPv4N34het_comm_oven_water_tank_control_t33HET_COMM_OVEN_WATER_TANK_LIGHT_ONE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N34het_comm_oven_water_tank_control_t30HET_COMM_OVEN_WATER_TANK_POPUPE">
+<span id="_CPPv3N34het_comm_oven_water_tank_control_t30HET_COMM_OVEN_WATER_TANK_POPUPE"></span><span id="_CPPv2N34het_comm_oven_water_tank_control_t30HET_COMM_OVEN_WATER_TANK_POPUPE"></span><span class="target" id="het__comm__oven_8h_1a8257242009e4ef58e006c81fc3944a13a5c684674f7f5f5c9c8fb166ce59769b2"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_WATER_TANK_POPUP</span></span></span><a class="headerlink" href="#_CPPv4N34het_comm_oven_water_tank_control_t30HET_COMM_OVEN_WATER_TANK_POPUPE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N34het_comm_oven_water_tank_control_t41HET_COMM_OVEN_WATER_TANK_POPUP_WITH_LIGHTE">
+<span id="_CPPv3N34het_comm_oven_water_tank_control_t41HET_COMM_OVEN_WATER_TANK_POPUP_WITH_LIGHTE"></span><span id="_CPPv2N34het_comm_oven_water_tank_control_t41HET_COMM_OVEN_WATER_TANK_POPUP_WITH_LIGHTE"></span><span class="target" id="het__comm__oven_8h_1a8257242009e4ef58e006c81fc3944a13a316049aed26429fc8cba2f73e729dbad"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_WATER_TANK_POPUP_WITH_LIGHT</span></span></span><a class="headerlink" href="#_CPPv4N34het_comm_oven_water_tank_control_t41HET_COMM_OVEN_WATER_TANK_POPUP_WITH_LIGHTE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv426het_comm_oven_start_flag_t">
+<span id="_CPPv326het_comm_oven_start_flag_t"></span><span id="_CPPv226het_comm_oven_start_flag_t"></span><span class="target" id="het__comm__oven_8h_1a04bb5d643d31551a58833f12cc979223"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_start_flag_t</span></span></span><a class="headerlink" href="#_CPPv426het_comm_oven_start_flag_t" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N26het_comm_oven_start_flag_t30HET_COMM_OVEN_START_STOP_PAUSEE">
+<span id="_CPPv3N26het_comm_oven_start_flag_t30HET_COMM_OVEN_START_STOP_PAUSEE"></span><span id="_CPPv2N26het_comm_oven_start_flag_t30HET_COMM_OVEN_START_STOP_PAUSEE"></span><span class="target" id="het__comm__oven_8h_1a04bb5d643d31551a58833f12cc979223a5d1deae8dc7a87d3483aae7b285b4f0e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_START_STOP_PAUSE</span></span></span><a class="headerlink" href="#_CPPv4N26het_comm_oven_start_flag_t30HET_COMM_OVEN_START_STOP_PAUSEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N26het_comm_oven_start_flag_t28HET_COMM_OVEN_START_CONTINUEE">
+<span id="_CPPv3N26het_comm_oven_start_flag_t28HET_COMM_OVEN_START_CONTINUEE"></span><span id="_CPPv2N26het_comm_oven_start_flag_t28HET_COMM_OVEN_START_CONTINUEE"></span><span class="target" id="het__comm__oven_8h_1a04bb5d643d31551a58833f12cc979223ac154011fb086899418fece76688643e9"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_START_CONTINUE</span></span></span><a class="headerlink" href="#_CPPv4N26het_comm_oven_start_flag_t28HET_COMM_OVEN_START_CONTINUEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv427het_comm_oven_action_flag_t">
+<span id="_CPPv327het_comm_oven_action_flag_t"></span><span id="_CPPv227het_comm_oven_action_flag_t"></span><span class="target" id="het__comm__oven_8h_1a926f35190432082613b080f5c020a20a"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_action_flag_t</span></span></span><a class="headerlink" href="#_CPPv427het_comm_oven_action_flag_t" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N27het_comm_oven_action_flag_t31HET_COMM_OVEN_ACTION_STOP_PAUSEE">
+<span id="_CPPv3N27het_comm_oven_action_flag_t31HET_COMM_OVEN_ACTION_STOP_PAUSEE"></span><span id="_CPPv2N27het_comm_oven_action_flag_t31HET_COMM_OVEN_ACTION_STOP_PAUSEE"></span><span class="target" id="het__comm__oven_8h_1a926f35190432082613b080f5c020a20aad84d43e0bfe0f82e846c8a2f672d42dc"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_ACTION_STOP_PAUSE</span></span></span><a class="headerlink" href="#_CPPv4N27het_comm_oven_action_flag_t31HET_COMM_OVEN_ACTION_STOP_PAUSEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N27het_comm_oven_action_flag_t33HET_COMM_OVEN_ACTION_NORMAL_STARTE">
+<span id="_CPPv3N27het_comm_oven_action_flag_t33HET_COMM_OVEN_ACTION_NORMAL_STARTE"></span><span id="_CPPv2N27het_comm_oven_action_flag_t33HET_COMM_OVEN_ACTION_NORMAL_STARTE"></span><span class="target" id="het__comm__oven_8h_1a926f35190432082613b080f5c020a20aa082ef3d1727c519391a4434c33a98564"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_ACTION_NORMAL_START</span></span></span><a class="headerlink" href="#_CPPv4N27het_comm_oven_action_flag_t33HET_COMM_OVEN_ACTION_NORMAL_STARTE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N27het_comm_oven_action_flag_t27HET_COMM_OVEN_ACTION_RESUMEE">
+<span id="_CPPv3N27het_comm_oven_action_flag_t27HET_COMM_OVEN_ACTION_RESUMEE"></span><span id="_CPPv2N27het_comm_oven_action_flag_t27HET_COMM_OVEN_ACTION_RESUMEE"></span><span class="target" id="het__comm__oven_8h_1a926f35190432082613b080f5c020a20aaa5f04354f6f6331f6c170c41d57e9ed3"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_ACTION_RESUME</span></span></span><a class="headerlink" href="#_CPPv4N27het_comm_oven_action_flag_t27HET_COMM_OVEN_ACTION_RESUMEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N27het_comm_oven_action_flag_t34HET_COMM_OVEN_ACTION_ABNORMAL_STOPE">
+<span id="_CPPv3N27het_comm_oven_action_flag_t34HET_COMM_OVEN_ACTION_ABNORMAL_STOPE"></span><span id="_CPPv2N27het_comm_oven_action_flag_t34HET_COMM_OVEN_ACTION_ABNORMAL_STOPE"></span><span class="target" id="het__comm__oven_8h_1a926f35190432082613b080f5c020a20aa18ebddd98b5400ba3a0e5f5aa476df56"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_ACTION_ABNORMAL_STOP</span></span></span><a class="headerlink" href="#_CPPv4N27het_comm_oven_action_flag_t34HET_COMM_OVEN_ACTION_ABNORMAL_STOPE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv428het_comm_oven_buzzer_level_t">
+<span id="_CPPv328het_comm_oven_buzzer_level_t"></span><span id="_CPPv228het_comm_oven_buzzer_level_t"></span><span class="target" id="het__comm__oven_8h_1a4b5736b1e39fa96bda6e9eee0bb8e993"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_buzzer_level_t</span></span></span><a class="headerlink" href="#_CPPv428het_comm_oven_buzzer_level_t" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_0E">
+<span id="_CPPv3N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_0E"></span><span id="_CPPv2N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_0E"></span><span class="target" id="het__comm__oven_8h_1a4b5736b1e39fa96bda6e9eee0bb8e993a99a4a231c3a92e97b38ca432311bf73e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_BUZZER_LEVEL_0</span></span></span><a class="headerlink" href="#_CPPv4N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_0E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_1E">
+<span id="_CPPv3N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_1E"></span><span id="_CPPv2N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_1E"></span><span class="target" id="het__comm__oven_8h_1a4b5736b1e39fa96bda6e9eee0bb8e993a8449ffcaf1e5bd817e0e0776e74d6e6c"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_BUZZER_LEVEL_1</span></span></span><a class="headerlink" href="#_CPPv4N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_1E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_2E">
+<span id="_CPPv3N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_2E"></span><span id="_CPPv2N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_2E"></span><span class="target" id="het__comm__oven_8h_1a4b5736b1e39fa96bda6e9eee0bb8e993a570784798d3cfee835f66a3de8758914"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_BUZZER_LEVEL_2</span></span></span><a class="headerlink" href="#_CPPv4N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_2E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_3E">
+<span id="_CPPv3N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_3E"></span><span id="_CPPv2N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_3E"></span><span class="target" id="het__comm__oven_8h_1a4b5736b1e39fa96bda6e9eee0bb8e993afe281456bd9584e2dee81d0dcf1725b2"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_BUZZER_LEVEL_3</span></span></span><a class="headerlink" href="#_CPPv4N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_3E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_4E">
+<span id="_CPPv3N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_4E"></span><span id="_CPPv2N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_4E"></span><span class="target" id="het__comm__oven_8h_1a4b5736b1e39fa96bda6e9eee0bb8e993ae64b2ae6ed07062db5fa2fb4a4c75e1f"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_BUZZER_LEVEL_4</span></span></span><a class="headerlink" href="#_CPPv4N28het_comm_oven_buzzer_level_t28HET_COMM_OVEN_BUZZER_LEVEL_4E" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv4Ut48_135145232135162023341357171265000121361102332110">
+<span id="_CPPv3Ut48_135145232135162023341357171265000121361102332110"></span><span class="target" id="het__comm__oven_8h_1a8b502d2811031d5b8f8f993706ac167b"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">[anonymous]</span></span></span><a class="headerlink" href="#_CPPv4Ut48_135145232135162023341357171265000121361102332110" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4NUt48_13514523213516202334135717126500012136110233211037HET_COMM_OVEN_FILM_LIGHT_MODULE_COUNTE">
+<span id="_CPPv3NUt48_13514523213516202334135717126500012136110233211037HET_COMM_OVEN_FILM_LIGHT_MODULE_COUNTE"></span><span class="target" id="het__comm__oven_8h_1a8b502d2811031d5b8f8f993706ac167ba922df1244f3b2125a908150f0bf69194"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_FILM_LIGHT_MODULE_COUNT</span></span></span><a class="headerlink" href="#_CPPv4NUt48_13514523213516202334135717126500012136110233211037HET_COMM_OVEN_FILM_LIGHT_MODULE_COUNTE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv434het_comm_oven_film_light_control_t">
+<span id="_CPPv334het_comm_oven_film_light_control_t"></span><span id="_CPPv234het_comm_oven_film_light_control_t"></span><span class="target" id="het__comm__oven_8h_1a462689a925c8b3a9bdb310207f4c84b9"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_film_light_control_t</span></span></span><a class="headerlink" href="#_CPPv434het_comm_oven_film_light_control_t" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N34het_comm_oven_film_light_control_t28HET_COMM_OVEN_FILM_LIGHT_OFFE">
+<span id="_CPPv3N34het_comm_oven_film_light_control_t28HET_COMM_OVEN_FILM_LIGHT_OFFE"></span><span id="_CPPv2N34het_comm_oven_film_light_control_t28HET_COMM_OVEN_FILM_LIGHT_OFFE"></span><span class="target" id="het__comm__oven_8h_1a462689a925c8b3a9bdb310207f4c84b9a97c50a1a3c58d4383f29d4855604b34c"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_FILM_LIGHT_OFF</span></span></span><a class="headerlink" href="#_CPPv4N34het_comm_oven_film_light_control_t28HET_COMM_OVEN_FILM_LIGHT_OFFE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N34het_comm_oven_film_light_control_t27HET_COMM_OVEN_FILM_LIGHT_ONE">
+<span id="_CPPv3N34het_comm_oven_film_light_control_t27HET_COMM_OVEN_FILM_LIGHT_ONE"></span><span id="_CPPv2N34het_comm_oven_film_light_control_t27HET_COMM_OVEN_FILM_LIGHT_ONE"></span><span class="target" id="het__comm__oven_8h_1a462689a925c8b3a9bdb310207f4c84b9afad3c6a5a9f93763afabf706482c1d84"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">HET_COMM_OVEN_FILM_LIGHT_ON</span></span></span><a class="headerlink" href="#_CPPv4N34het_comm_oven_film_light_control_t27HET_COMM_OVEN_FILM_LIGHT_ONE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv432het_comm_oven_water_tank_controlPK19het_comm_endpoint_tPK34het_comm_oven_water_tank_request_t">
+<span id="_CPPv332het_comm_oven_water_tank_controlPK19het_comm_endpoint_tPK34het_comm_oven_water_tank_request_t"></span><span id="_CPPv232het_comm_oven_water_tank_controlPK19het_comm_endpoint_tPK34het_comm_oven_water_tank_request_t"></span><span id="het_comm_oven_water_tank_control__het_comm_endpoint_tCP.het_comm_oven_water_tank_request_tCP"></span><span class="target" id="het__comm__oven_8h_1a00072f4a9c4c385fdb8c8bfdb8f8b1c5"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_water_tank_control</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv419het_comm_endpoint_t" title="het_comm_endpoint_t"><span class="n"><span class="pre">het_comm_endpoint_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">endpoint</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv434het_comm_oven_water_tank_request_t" title="het_comm_oven_water_tank_request_t"><span class="n"><span class="pre">het_comm_oven_water_tank_request_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">request</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv432het_comm_oven_water_tank_controlPK19het_comm_endpoint_tPK34het_comm_oven_water_tank_request_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv432het_comm_oven_film_light_controlPK19het_comm_endpoint_tPK34het_comm_oven_film_light_request_t">
+<span id="_CPPv332het_comm_oven_film_light_controlPK19het_comm_endpoint_tPK34het_comm_oven_film_light_request_t"></span><span id="_CPPv232het_comm_oven_film_light_controlPK19het_comm_endpoint_tPK34het_comm_oven_film_light_request_t"></span><span id="het_comm_oven_film_light_control__het_comm_endpoint_tCP.het_comm_oven_film_light_request_tCP"></span><span class="target" id="het__comm__oven_8h_1a38de094f118cb3b9b1cdd0340c754103"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_film_light_control</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv419het_comm_endpoint_t" title="het_comm_endpoint_t"><span class="n"><span class="pre">het_comm_endpoint_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">endpoint</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv434het_comm_oven_film_light_request_t" title="het_comm_oven_film_light_request_t"><span class="n"><span class="pre">het_comm_oven_film_light_request_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">request</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv432het_comm_oven_film_light_controlPK19het_comm_endpoint_tPK34het_comm_oven_film_light_request_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv426het_comm_oven_mode_controlPK19het_comm_endpoint_tPK36het_comm_oven_mode_control_request_t">
+<span id="_CPPv326het_comm_oven_mode_controlPK19het_comm_endpoint_tPK36het_comm_oven_mode_control_request_t"></span><span id="_CPPv226het_comm_oven_mode_controlPK19het_comm_endpoint_tPK36het_comm_oven_mode_control_request_t"></span><span id="het_comm_oven_mode_control__het_comm_endpoint_tCP.het_comm_oven_mode_control_request_tCP"></span><span class="target" id="het__comm__oven_8h_1ad81ad68af42fd1a69439c143130ffaee"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_mode_control</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv419het_comm_endpoint_t" title="het_comm_endpoint_t"><span class="n"><span class="pre">het_comm_endpoint_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">endpoint</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv436het_comm_oven_mode_control_request_t" title="het_comm_oven_mode_control_request_t"><span class="n"><span class="pre">het_comm_oven_mode_control_request_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">request</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv426het_comm_oven_mode_controlPK19het_comm_endpoint_tPK36het_comm_oven_mode_control_request_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv426het_comm_oven_query_statusPK19het_comm_endpoint_t">
+<span id="_CPPv326het_comm_oven_query_statusPK19het_comm_endpoint_t"></span><span id="_CPPv226het_comm_oven_query_statusPK19het_comm_endpoint_t"></span><span id="het_comm_oven_query_status__het_comm_endpoint_tCP"></span><span class="target" id="het__comm__oven_8h_1aa213357431cb563c7e91b2c14ff2527d"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_query_status</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv419het_comm_endpoint_t" title="het_comm_endpoint_t"><span class="n"><span class="pre">het_comm_endpoint_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">endpoint</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv426het_comm_oven_query_statusPK19het_comm_endpoint_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv430het_comm_oven_subscribe_statusPK19het_comm_endpoint_t30het_comm_oven_status_handler_tPv">
+<span id="_CPPv330het_comm_oven_subscribe_statusPK19het_comm_endpoint_t30het_comm_oven_status_handler_tPv"></span><span id="_CPPv230het_comm_oven_subscribe_statusPK19het_comm_endpoint_t30het_comm_oven_status_handler_tPv"></span><span id="het_comm_oven_subscribe_status__het_comm_endpoint_tCP.het_comm_oven_status_handler_t.voidP"></span><span class="target" id="het__comm__oven_8h_1abaf6dd7a6fe0099cb5b246c80735d742"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_subscribe_status</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv419het_comm_endpoint_t" title="het_comm_endpoint_t"><span class="n"><span class="pre">het_comm_endpoint_t</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">endpoint</span></span>, <a class="reference internal" href="#_CPPv430het_comm_oven_status_handler_t" title="het_comm_oven_status_handler_t"><span class="n"><span class="pre">het_comm_oven_status_handler_t</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">handler</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">user_data</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv430het_comm_oven_subscribe_statusPK19het_comm_endpoint_t30het_comm_oven_status_handler_tPv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv434het_comm_oven_water_tank_request_t">
+<span id="_CPPv334het_comm_oven_water_tank_request_t"></span><span id="_CPPv234het_comm_oven_water_tank_request_t"></span><span id="het_comm_oven_water_tank_request_t"></span><span class="target" id="structhet__comm__oven__water__tank__request__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_water_tank_request_t</span></span></span><a class="headerlink" href="#_CPPv434het_comm_oven_water_tank_request_t" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;het_comm_oven.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N34het_comm_oven_water_tank_request_t7controlE">
+<span id="_CPPv3N34het_comm_oven_water_tank_request_t7controlE"></span><span id="_CPPv2N34het_comm_oven_water_tank_request_t7controlE"></span><span id="het_comm_oven_water_tank_request_t::control__het_comm_oven_water_tank_control_t"></span><span class="target" id="structhet__comm__oven__water__tank__request__t_1a0a74ebbe8223ebb68cc98af1e6c182dc"></span><a class="reference internal" href="#_CPPv434het_comm_oven_water_tank_control_t" title="het_comm_oven_water_tank_control_t"><span class="n"><span class="pre">het_comm_oven_water_tank_control_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">control</span></span></span><a class="headerlink" href="#_CPPv4N34het_comm_oven_water_tank_request_t7controlE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv434het_comm_oven_film_light_request_t">
+<span id="_CPPv334het_comm_oven_film_light_request_t"></span><span id="_CPPv234het_comm_oven_film_light_request_t"></span><span id="het_comm_oven_film_light_request_t"></span><span class="target" id="structhet__comm__oven__film__light__request__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_film_light_request_t</span></span></span><a class="headerlink" href="#_CPPv434het_comm_oven_film_light_request_t" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;het_comm_oven.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N34het_comm_oven_film_light_request_t13module_valuesE">
+<span id="_CPPv3N34het_comm_oven_film_light_request_t13module_valuesE"></span><span id="_CPPv2N34het_comm_oven_film_light_request_t13module_valuesE"></span><span id="het_comm_oven_film_light_request_t::module_values__uint8_tA"></span><span class="target" id="structhet__comm__oven__film__light__request__t_1a4c256fa0f754bfa68f14a52718da13ad"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">module_values</span></span></span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#_CPPv4NUt48_13514523213516202334135717126500012136110233211037HET_COMM_OVEN_FILM_LIGHT_MODULE_COUNTE" title="[anonymous]::HET_COMM_OVEN_FILM_LIGHT_MODULE_COUNT"><span class="n"><span class="pre">HET_COMM_OVEN_FILM_LIGHT_MODULE_COUNT</span></span></a><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N34het_comm_oven_film_light_request_t13module_valuesE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv436het_comm_oven_mode_control_request_t">
+<span id="_CPPv336het_comm_oven_mode_control_request_t"></span><span id="_CPPv236het_comm_oven_mode_control_request_t"></span><span id="het_comm_oven_mode_control_request_t"></span><span class="target" id="structhet__comm__oven__mode__control__request__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_mode_control_request_t</span></span></span><a class="headerlink" href="#_CPPv436het_comm_oven_mode_control_request_t" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;het_comm_oven.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N36het_comm_oven_mode_control_request_t10start_flagE">
+<span id="_CPPv3N36het_comm_oven_mode_control_request_t10start_flagE"></span><span id="_CPPv2N36het_comm_oven_mode_control_request_t10start_flagE"></span><span id="het_comm_oven_mode_control_request_t::start_flag__het_comm_oven_start_flag_t"></span><span class="target" id="structhet__comm__oven__mode__control__request__t_1ae99ec5da1b32206b92aa19b3991ff0cd"></span><a class="reference internal" href="#_CPPv426het_comm_oven_start_flag_t" title="het_comm_oven_start_flag_t"><span class="n"><span class="pre">het_comm_oven_start_flag_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">start_flag</span></span></span><a class="headerlink" href="#_CPPv4N36het_comm_oven_mode_control_request_t10start_flagE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N36het_comm_oven_mode_control_request_t11action_flagE">
+<span id="_CPPv3N36het_comm_oven_mode_control_request_t11action_flagE"></span><span id="_CPPv2N36het_comm_oven_mode_control_request_t11action_flagE"></span><span id="het_comm_oven_mode_control_request_t::action_flag__het_comm_oven_action_flag_t"></span><span class="target" id="structhet__comm__oven__mode__control__request__t_1ab97594491707e8c408d51b41f3f29478"></span><a class="reference internal" href="#_CPPv427het_comm_oven_action_flag_t" title="het_comm_oven_action_flag_t"><span class="n"><span class="pre">het_comm_oven_action_flag_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">action_flag</span></span></span><a class="headerlink" href="#_CPPv4N36het_comm_oven_mode_control_request_t11action_flagE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N36het_comm_oven_mode_control_request_t9main_modeE">
+<span id="_CPPv3N36het_comm_oven_mode_control_request_t9main_modeE"></span><span id="_CPPv2N36het_comm_oven_mode_control_request_t9main_modeE"></span><span id="het_comm_oven_mode_control_request_t::main_mode__het_comm_oven_main_mode_t"></span><span class="target" id="structhet__comm__oven__mode__control__request__t_1a67d47c85a2652b9da3463962e3b43d60"></span><a class="reference internal" href="#_CPPv425het_comm_oven_main_mode_t" title="het_comm_oven_main_mode_t"><span class="n"><span class="pre">het_comm_oven_main_mode_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">main_mode</span></span></span><a class="headerlink" href="#_CPPv4N36het_comm_oven_mode_control_request_t9main_modeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N36het_comm_oven_mode_control_request_t8sub_modeE">
+<span id="_CPPv3N36het_comm_oven_mode_control_request_t8sub_modeE"></span><span id="_CPPv2N36het_comm_oven_mode_control_request_t8sub_modeE"></span><span id="het_comm_oven_mode_control_request_t::sub_mode__het_comm_oven_sub_mode_t"></span><span class="target" id="structhet__comm__oven__mode__control__request__t_1aedcd55e127136c3dce8b4038e9716624"></span><a class="reference internal" href="#_CPPv424het_comm_oven_sub_mode_t" title="het_comm_oven_sub_mode_t"><span class="n"><span class="pre">het_comm_oven_sub_mode_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">sub_mode</span></span></span><a class="headerlink" href="#_CPPv4N36het_comm_oven_mode_control_request_t8sub_modeE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N36het_comm_oven_mode_control_request_t13setting_valueE">
+<span id="_CPPv3N36het_comm_oven_mode_control_request_t13setting_valueE"></span><span id="_CPPv2N36het_comm_oven_mode_control_request_t13setting_valueE"></span><span id="het_comm_oven_mode_control_request_t::setting_value__uint8_t"></span><span class="target" id="structhet__comm__oven__mode__control__request__t_1acd388edc7fe2684aceebead5fac3da51"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">setting_value</span></span></span><a class="headerlink" href="#_CPPv4N36het_comm_oven_mode_control_request_t13setting_valueE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N36het_comm_oven_mode_control_request_t12buzzer_levelE">
+<span id="_CPPv3N36het_comm_oven_mode_control_request_t12buzzer_levelE"></span><span id="_CPPv2N36het_comm_oven_mode_control_request_t12buzzer_levelE"></span><span id="het_comm_oven_mode_control_request_t::buzzer_level__het_comm_oven_buzzer_level_t"></span><span class="target" id="structhet__comm__oven__mode__control__request__t_1a8932ed827ef0aeeee016f4fafcf0af8a"></span><a class="reference internal" href="#_CPPv428het_comm_oven_buzzer_level_t" title="het_comm_oven_buzzer_level_t"><span class="n"><span class="pre">het_comm_oven_buzzer_level_t</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">buzzer_level</span></span></span><a class="headerlink" href="#_CPPv4N36het_comm_oven_mode_control_request_t12buzzer_levelE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv422het_comm_oven_status_t">
+<span id="_CPPv322het_comm_oven_status_t"></span><span id="_CPPv222het_comm_oven_status_t"></span><span id="het_comm_oven_status_t"></span><span class="target" id="structhet__comm__oven__status__t"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_comm_oven_status_t</span></span></span><a class="headerlink" href="#_CPPv422het_comm_oven_status_t" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;het_comm_oven.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N22het_comm_oven_status_t9door_openE">
+<span id="_CPPv3N22het_comm_oven_status_t9door_openE"></span><span id="_CPPv2N22het_comm_oven_status_t9door_openE"></span><span id="het_comm_oven_status_t::door_open__uint8_t"></span><span class="target" id="structhet__comm__oven__status__t_1ad95fc8ce6b1fa422dc337dd457f262d9"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">door_open</span></span></span><a class="headerlink" href="#_CPPv4N22het_comm_oven_status_t9door_openE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N22het_comm_oven_status_t7lamp_onE">
+<span id="_CPPv3N22het_comm_oven_status_t7lamp_onE"></span><span id="_CPPv2N22het_comm_oven_status_t7lamp_onE"></span><span id="het_comm_oven_status_t::lamp_on__uint8_t"></span><span class="target" id="structhet__comm__oven__status__t_1ad085b9dec1b20195ba990e3f8940cde6"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">lamp_on</span></span></span><a class="headerlink" href="#_CPPv4N22het_comm_oven_status_t7lamp_onE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N22het_comm_oven_status_t17water_tank_poppedE">
+<span id="_CPPv3N22het_comm_oven_status_t17water_tank_poppedE"></span><span id="_CPPv2N22het_comm_oven_status_t17water_tank_poppedE"></span><span id="het_comm_oven_status_t::water_tank_popped__uint8_t"></span><span class="target" id="structhet__comm__oven__status__t_1a5bb9d1a3b971df857fd7d75fb4f0f251"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">water_tank_popped</span></span></span><a class="headerlink" href="#_CPPv4N22het_comm_oven_status_t17water_tank_poppedE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N22het_comm_oven_status_t14water_shortageE">
+<span id="_CPPv3N22het_comm_oven_status_t14water_shortageE"></span><span id="_CPPv2N22het_comm_oven_status_t14water_shortageE"></span><span id="het_comm_oven_status_t::water_shortage__uint8_t"></span><span class="target" id="structhet__comm__oven__status__t_1a8b08dc9a6003329ca4730306e1642893"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">water_shortage</span></span></span><a class="headerlink" href="#_CPPv4N22het_comm_oven_status_t14water_shortageE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N22het_comm_oven_status_t22oven_heating_ntc_faultE">
+<span id="_CPPv3N22het_comm_oven_status_t22oven_heating_ntc_faultE"></span><span id="_CPPv2N22het_comm_oven_status_t22oven_heating_ntc_faultE"></span><span id="het_comm_oven_status_t::oven_heating_ntc_fault__uint8_t"></span><span class="target" id="structhet__comm__oven__status__t_1a783a38aa363839ddeb22d0d1ba283519"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">oven_heating_ntc_fault</span></span></span><a class="headerlink" href="#_CPPv4N22het_comm_oven_status_t22oven_heating_ntc_faultE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N22het_comm_oven_status_t15stove_ntc_faultE">
+<span id="_CPPv3N22het_comm_oven_status_t15stove_ntc_faultE"></span><span id="_CPPv2N22het_comm_oven_status_t15stove_ntc_faultE"></span><span id="het_comm_oven_status_t::stove_ntc_fault__uint8_t"></span><span class="target" id="structhet__comm__oven__status__t_1ac0514dded80b565c37ee6b419131419f"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">stove_ntc_fault</span></span></span><a class="headerlink" href="#_CPPv4N22het_comm_oven_status_t15stove_ntc_faultE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N22het_comm_oven_status_t27board_temperature_ntc_faultE">
+<span id="_CPPv3N22het_comm_oven_status_t27board_temperature_ntc_faultE"></span><span id="_CPPv2N22het_comm_oven_status_t27board_temperature_ntc_faultE"></span><span id="het_comm_oven_status_t::board_temperature_ntc_fault__uint8_t"></span><span class="target" id="structhet__comm__oven__status__t_1a6b6d797dc0922924c0f94213fb9d07f1"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">board_temperature_ntc_fault</span></span></span><a class="headerlink" href="#_CPPv4N22het_comm_oven_status_t27board_temperature_ntc_faultE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N22het_comm_oven_status_t16software_versionE">
+<span id="_CPPv3N22het_comm_oven_status_t16software_versionE"></span><span id="_CPPv2N22het_comm_oven_status_t16software_versionE"></span><span id="het_comm_oven_status_t::software_version__uint8_t"></span><span class="target" id="structhet__comm__oven__status__t_1a82bd03e5d745a65c0a0bac8c85ba623b"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">software_version</span></span></span><a class="headerlink" href="#_CPPv4N22het_comm_oven_status_t16software_versionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N22het_comm_oven_status_t16hardware_versionE">
+<span id="_CPPv3N22het_comm_oven_status_t16hardware_versionE"></span><span id="_CPPv2N22het_comm_oven_status_t16hardware_versionE"></span><span id="het_comm_oven_status_t::hardware_version__uint8_t"></span><span class="target" id="structhet__comm__oven__status__t_1a511696a7de05fba892367bbf7ef72439"></span><span class="n"><span class="pre">uint8_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">hardware_version</span></span></span><a class="headerlink" href="#_CPPv4N22het_comm_oven_status_t16hardware_versionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="common.html" class="btn btn-neutral float-left" title="Common Definitions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="crypto.html" class="btn btn-neutral float-right" title="Crypto API Reference" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      &#169; Copyright 2026, Szhittech. Eletronic Control Technology Research Institute.</p>
+  </div>
+
+  利用 <a href="https://www.sphinx-doc.org/">Sphinx</a> 构建，使用的 
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">主题</a>
+    由 <a href="https://readthedocs.org">Read the Docs</a> 开发.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

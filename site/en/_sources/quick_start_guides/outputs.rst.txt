@@ -1,0 +1,26 @@
+:orphan:
+
+Build Outputs
+=============
+
+Build outputs should be organized by filesystem layout and release target.
+This makes the package easier to understand, automate, and version.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Directory
+     - Content
+     - Audience
+   * - ``rootfs/``
+     - Runtime files such as ``usr/bin``, ``usr/lib``, and ``etc``.
+     - System integration engineers.
+   * - ``sdk/``
+     - Public headers, libraries, examples, and API documentation.
+     - Application developers.
+   * - ``symbols/``
+     - Unstripped binaries or debug symbol files.
+     - Internal debugging and issue analysis.
+   * - ``logs/``
+     - Build logs and test logs.
+     - CI, test, and maintenance teams.

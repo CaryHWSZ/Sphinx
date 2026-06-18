@@ -1,0 +1,23 @@
+Kernel Development
+==================
+
+This section describes Linux kernel and device tree development.
+
+Kernel Configuration
+--------------------
+
+Document the baseline defconfig, required driver options, debug options,
+and production build restrictions.
+
+Device Tree
+-----------
+
+Board device tree pages should describe pinctrl, regulator, clock, reset,
+storage, display, camera, audio, network, Bluetooth, Wi-Fi, sensor, and
+peripheral nodes.
+
+Driver Validation
+-----------------
+
+Each driver should provide boot log checks, sysfs or debugfs checks,
+userspace service checks, and module-specific validation commands.

@@ -1,0 +1,18 @@
+:orphan:
+
+Rootfs Layout
+=============
+
+HETOS runtime files should be delivered using a standard Linux filesystem
+layout.
+
+.. code-block:: text
+
+   rootfs/
+     usr/bin/
+     usr/lib/
+     etc/
+     lib/systemd/system/
+
+Application development files should be delivered in ``sdk/`` instead of
+being mixed into the target runtime filesystem.

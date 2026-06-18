@@ -1,0 +1,17 @@
+Releases
+========
+
+This page records Linux release history and compatibility.
+
+Release Entry Format
+--------------------
+
+Each release should include version, date, supported products, Linux
+baseline, kernel baseline, rootfs package, SDK package, validation status,
+fixed issues, known issues, and upgrade notes.
+
+Compatibility
+-------------
+
+Document which board revisions, display panels, camera modules, wireless
+modules, and external peripherals are covered by each release.

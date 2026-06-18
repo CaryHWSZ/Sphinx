@@ -1,0 +1,18 @@
+Modifying Board Assets
+======================
+
+Board assets include product configuration, boot logo, init scripts,
+permissions, SELinux policy, properties, overlays, and application
+preloads.
+
+Product Assets
+--------------
+
+Document where each product asset is stored, how it is selected by the
+product configuration, and which image contains the final generated file.
+
+Validation
+----------
+
+Every asset change should include a build verification item and a runtime
+verification item so that customer projects can reproduce the result.

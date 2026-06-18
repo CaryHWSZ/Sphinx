@@ -1,0 +1,762 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Device Information API Reference &mdash; HETOS Developer Guide</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/custom.css?v=cffe10be" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/brand.css?v=871df5d4" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=34cd777e"></script>
+      <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="OTA API Reference" href="ota.html" />
+    <link rel="prev" title="Crypto API Reference" href="crypto.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            HETOS Developer Guide
+              <img src="../../../_static/het_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Quick Start Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../quick_start_guides/mt8365_evk.html">MT8365 Evaluation Kit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/mt8365_evk.html#demo-requirements">Demo Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/mt8365_evk.html#setup-pc-environment">Setup PC Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/mt8365_evk.html#kit-hardware-installation">Kit Hardware Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/mt8365_evk.html#connect-to-the-serial-console">Connect to the Serial Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/mt8365_evk.html#flash-the-software">Flash the Software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/mt8365_evk.html#basic-feature-checks">Basic Feature Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quick_start_guides/rk3566_evk.html">RK3566 Evaluation Kit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/rk3566_evk.html#demo-requirements">Demo Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/rk3566_evk.html#setup-pc-environment">Setup PC Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/rk3566_evk.html#kit-hardware-installation">Kit Hardware Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/rk3566_evk.html#connect-to-the-serial-console">Connect to the Serial Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/rk3566_evk.html#flash-the-software">Flash the Software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/rk3566_evk.html#basic-feature-checks">Basic Feature Checks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../quick_start_guides/imx8mm_evk.html">i.MX8MM Evaluation Kit</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/imx8mm_evk.html#demo-requirements">Demo Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/imx8mm_evk.html#setup-pc-environment">Setup PC Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/imx8mm_evk.html#kit-hardware-installation">Kit Hardware Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/imx8mm_evk.html#connect-to-the-serial-console">Connect to the Serial Console</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/imx8mm_evk.html#flash-the-software">Flash the Software</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../quick_start_guides/imx8mm_evk.html#basic-feature-checks">Basic Feature Checks</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Android</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/overview.html#platform-scope">Platform Scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/overview.html#delivery-model">Delivery Model</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/get_started.html">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/get_started.html#preparation">Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/get_started.html#build-and-flash">Build and Flash</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/get_started.html#validation">Validation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/android_development.html">Android Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/android_development.html#hal-integration">HAL Integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/android_development.html#framework-services">Framework Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/android_development.html#application-access">Application Access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/android_development.html#debug-workflow">Debug Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/faq.html">FAQ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/faq.html#build">Build</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/faq.html#flash-and-boot">Flash and Boot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/faq.html#runtime">Runtime</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/boot_architecture.html">Boot Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/boot_architecture.html#boot-flow">Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/boot_architecture.html#image-layout">Image Layout</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../android/boot_architecture/image_layout/mt8365_partition_layout.html">MT8365 Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../android/boot_architecture/image_layout/rk3566_partition_layout.html">RK3566 Partition Layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/boot_architecture.html#security">Security</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../android/boot_architecture/Security/mt8365_secure_boot/index.html">MT8365 Secure Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../android/boot_architecture/Security/mt8365_secure_boot/boot_flow.html">MT8365 Boot Flow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../android/boot_architecture/Security/mt8365_secure_boot/configuration.html">MT8365 Secure Boot Configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../android/boot_architecture/Security/mt8385_secure_boot/index.html">MT8385 Secure Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../android/boot_architecture/Security/mt8385_secure_boot/boot_flow.html">MT8385 Boot Flow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../android/boot_architecture/Security/mt8385_secure_boot/configuration.html">MT8385 Secure Boot Configuration</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/kernel_development.html">Kernel Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/kernel_development.html#kernel-configuration">Kernel Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/kernel_development.html#device-tree">Device Tree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/kernel_development.html#driver-validation">Driver Validation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/board_bring_up.html">Board Bring-Up</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/board_bring_up.html#bring-up-order">Bring-Up Order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/board_bring_up.html#required-evidence">Required Evidence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/modifying_board_assets.html">Modifying Board Assets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/modifying_board_assets.html#product-assets">Product Assets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/modifying_board_assets.html#validation">Validation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/bsp_user_guide.html">BSP User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/bsp_user_guide.html#recommended-topics">Recommended Topics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/board_porting_guide.html">Board Porting Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/board_porting_guide.html#porting-checklist">Porting Checklist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/board_porting_guide.html#acceptance-criteria">Acceptance Criteria</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/application_sdk/index.html">Android Application SDK</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/application_sdk/index.html#planned-structure">Planned Structure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/download.html">Download</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/download.html#release-assets">Release Assets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/download.html#access-control">Access Control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../android/releases.html">Releases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/releases.html#release-entry-format">Release Entry Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../android/releases.html#compatibility">Compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Linux</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../overview.html#platform-scope">Platform Scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../overview.html#delivery-model">Delivery Model</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../get_started.html">Get Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started.html#preparation">Preparation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started.html#build-and-deploy">Build and Deploy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../get_started.html#validation">Validation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../linux_development.html">Linux Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../linux_development.html#system-services">System Services</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../linux_development.html#application-sdk">Application SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../linux_development.html#yocto-and-buildroot">Yocto and Buildroot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../linux_development.html#debug-workflow">Debug Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">FAQ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../faq.html#build">Build</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../faq.html#runtime">Runtime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../faq.html#sdk">SDK</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../boot_architecture.html">Boot Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../boot_architecture.html#boot-flow">Boot Flow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../boot_architecture.html#image-layout">Image Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../boot_architecture.html#update-strategy">Update Strategy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../kernel_development.html">Kernel Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../kernel_development.html#kernel-configuration">Kernel Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../kernel_development.html#device-tree">Device Tree</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../kernel_development.html#driver-validation">Driver Validation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../board_bring_up.html">Board Bring-Up</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../board_bring_up.html#bring-up-order">Bring-Up Order</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../board_bring_up.html#required-evidence">Required Evidence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../modifying_board_assets.html">Modifying Board Assets</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../modifying_board_assets.html#product-assets">Product Assets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../modifying_board_assets.html#validation">Validation</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../bsp_user_guide.html">BSP User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../bsp_user_guide.html#recommended-topics">Recommended Topics</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../board_porting_guide.html">Board Porting Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../board_porting_guide.html#porting-checklist">Porting Checklist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../board_porting_guide.html#acceptance-criteria">Acceptance Criteria</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Linux Application SDK</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../layout.html">SDK Package Layout</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../layout.html#packaging-principles">Packaging Principles</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../hetosapi.html">HETOS API Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../hetosapi.html#documentation-scope">Documentation Scope</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sdk_headers_manifest.html">Public Header Manifest</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">API Module Reference</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="backlight.html">Backlight API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="backlight.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="backlight.html#backlight-hetbacklight-h">backlight/hetbacklight.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bt.html">Bluetooth API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="bt.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bt.html#bt-het-bt-h">bt/het_bt.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bt.html#bt-het-bt-gatt-h">bt/het_bt_gatt.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="bt.html#bt-het-bt-types-h">bt/het_bt_types.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="camera.html">Camera API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="camera.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="camera.html#camera-het-camera-app-h">camera/het_camera_app.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="camera.html#camera-het-camera-datatype-h">camera/het_camera_datatype.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="camera.html#camera-het-camera-h">camera/het_camera.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="camera.html#camera-het-camera-internal-h">camera/het_camera_internal.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="camera.html#camera-hetv4l2-h">camera/hetv4l2.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="common.html">Common Definitions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="common.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="common.html#common-hetos-errno-h">common/hetos_errno.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="common.html#common-hetos-proto-h">common/hetos_proto.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="communication.html">Communication API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="communication.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="communication.html#communication-het-comm-client-h">communication/het_comm_client.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="communication.html#communication-het-comm-types-h">communication/het_comm_types.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="communication.html#communication-het-comm-coffee-h">communication/het_comm_coffee.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="communication.html#communication-het-comm-oven-h">communication/het_comm_oven.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="crypto.html">Crypto API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="crypto.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="crypto.html#crypto-hetcrypto-h">crypto/hetcrypto.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Device Information API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deviceinfo-hetdeviceinfo-h">deviceinfo/hetdeviceinfo.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="ota.html">OTA API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="ota.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="ota.html#ota-het-ota-h">ota/het_ota.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="power.html">Power Management API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="power.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power.html#power-het-power-h">power/het_power.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="power.html#power-het-power-types-h">power/het_power_types.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="sensor.html">Sensor API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="sensor.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sensor.html#sensor-het-sensor-h">sensor/het_sensor.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sensor.html#sensor-het-sensor-datatype-h">sensor/het_sensor_datatype.h</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="wlan.html">WLAN API Reference</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="wlan.html#exported-headers">Exported Headers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="wlan.html#wlan-het-wlan-h">wlan/het_wlan.h</a></li>
+<li class="toctree-l4"><a class="reference internal" href="wlan.html#wlan-het-wlan-datatype-h">wlan/het_wlan_datatype.h</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api_template.html">API Documentation Template</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../examples.html">Sample Applications</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../examples.html#example-directory">Example Directory</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../download.html">Download</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../download.html#release-assets">Release Assets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../download.html#access-control">Access Control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../releases.html">Releases</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#release-entry-format">Release Entry Format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../releases.html#compatibility">Compatibility</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Hardware Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../hardware_platforms/index.html">Hardware Platforms</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html">RK3566 OSM Board</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#product-overview">Product Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#technical-specifications">Technical Specifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#document-figures">Document Figures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#rk3566-soc-functional-block-diagram">RK3566 SoC Functional Block Diagram</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#lga662-ball-map">LGA662 Ball Map</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#osm-rk3566-module-block-diagram">OSM-RK3566 Module Block Diagram</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#module-outline-and-footprint-overview">Module Outline and Footprint Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#osm-l-mechanical-dimensions">OSM-L Mechanical Dimensions</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#pin-definition">Pin Definition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#pwr-gnd-ctrl">PWR GND CTRL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#jtag">JTAG</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#pwm">PWM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#uart">UART</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#adc">ADC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#can">CAN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#ethernet">Ethernet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#pcie">PCIE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#gpio">GPIO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#sdio">SDIO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#spi">SPI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#i2c">I2C</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#i2s">I2S</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#usb">USB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#display-common">Display Common</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#display-mipi-dsi">Display MIPI DSI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#display-mipi-csi">Display MIPI CSI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#display-edp">Display eDP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#display-lvds">Display LVDS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#reserved">Reserved</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#vendor-defined">Vendor Defined</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/rk3566_osm.html#bring-up-notes">Bring-Up Notes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html">IMX8MM OSM Board</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#product-overview">Product Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#technical-specifications">Technical Specifications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#document-figures">Document Figures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#module-outline-and-footprint-overview">Module Outline and Footprint Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#osm-l-mechanical-dimensions">OSM-L Mechanical Dimensions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#i-mx-8m-mini-functional-block-diagram">i.MX 8M Mini Functional Block Diagram</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#osm-imx8mm-module-block-diagram">OSM-IMX8MM Module Block Diagram</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#lga662-ball-map">LGA662 Ball Map</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#pin-definition">Pin Definition</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#pwr-gnd-ctrl">PWR GND  CTRL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#jtag">JTAG</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#pwm">PWM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#uart">UART</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#ethernet">ETHERNET</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#pcie">PCIE</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#gpio">GPIO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#sdio">SDIO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#spi">SPI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#i2c">I2C</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#i2s">I2S</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#usb">USB</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#display-common">DISPLAY COMMON</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#display-mipi-dsi">DISPLAY MIPI DSI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#display-mipi-csi">DISPLAY MIPI CSI</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#reserved">RESERVED</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../hardware_platforms/imx8mm_osm.html#vendor-defined">VENDOR DEFINED</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../../hardware_platforms/board_template.html">Board Page Template</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../tools/index.html">Tools</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../tools/index.html#tool-categories">Tool Categories</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Support and License</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../support_license/index.html">Support and License</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../support_license/index.html#support-workflow">Support Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../support_license/index.html#license">License</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">HETOS Developer Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Linux Application SDK</a></li>
+          <li class="breadcrumb-item"><a href="index.html">API Module Reference</a></li>
+      <li class="breadcrumb-item active">Device Information API Reference</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../../_sources/linux/application_sdk/modules/deviceinfo.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="device-information-api-reference">
+<h1>Device Information API Reference<a class="headerlink" href="#device-information-api-reference" title="Link to this heading"></a></h1>
+<p>This page is rendered from Doxygen XML through Breathe. Each exported
+SDK header is expanded separately so that public declarations, type
+definitions, and comments are not missed during manual editing.</p>
+<section id="exported-headers">
+<h2>Exported Headers<a class="headerlink" href="#exported-headers" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>SDK Header</p></th>
+<th class="head"><p>Source Header</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deviceinfo/hetdeviceinfo.h</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D:\hgfs\public_hetos\utility\deviceinfo\hetdeviceinfo.h</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="deviceinfo-hetdeviceinfo-h">
+<h2>deviceinfo/hetdeviceinfo.h<a class="headerlink" href="#deviceinfo-hetdeviceinfo-h" title="Link to this heading"></a></h2>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-defines">Defines</p>
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HET_DEVICEINFO_IFNAME_LEN">
+<span class="target" id="hetdeviceinfo_8h_1a704e009e5704e478f3ea11f429d0d3a5"></span><span class="sig-name descname"><span class="n"><span class="pre">HET_DEVICEINFO_IFNAME_LEN</span></span></span><a class="headerlink" href="#c.HET_DEVICEINFO_IFNAME_LEN" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HET_DEVICEINFO_MAC_LEN">
+<span class="target" id="hetdeviceinfo_8h_1af4c5e77603e606e32907b9b38c62b46c"></span><span class="sig-name descname"><span class="n"><span class="pre">HET_DEVICEINFO_MAC_LEN</span></span></span><a class="headerlink" href="#c.HET_DEVICEINFO_MAC_LEN" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HET_DEVICEINFO_ADDR_LEN">
+<span class="target" id="hetdeviceinfo_8h_1a74a5780424ec2b6af7d5262e3001cf98"></span><span class="sig-name descname"><span class="n"><span class="pre">HET_DEVICEINFO_ADDR_LEN</span></span></span><a class="headerlink" href="#c.HET_DEVICEINFO_ADDR_LEN" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HET_DEVICEINFO_CPU_MODEL_LEN">
+<span class="target" id="hetdeviceinfo_8h_1af0f037b25274fe25ff4baf692b67bfa0"></span><span class="sig-name descname"><span class="n"><span class="pre">HET_DEVICEINFO_CPU_MODEL_LEN</span></span></span><a class="headerlink" href="#c.HET_DEVICEINFO_CPU_MODEL_LEN" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HET_DEVICEINFO_VERSION_FIELD_LEN">
+<span class="target" id="hetdeviceinfo_8h_1ab26622eaf3a22ebab25adb7099b28d48"></span><span class="sig-name descname"><span class="n"><span class="pre">HET_DEVICEINFO_VERSION_FIELD_LEN</span></span></span><a class="headerlink" href="#c.HET_DEVICEINFO_VERSION_FIELD_LEN" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HET_DEVICEINFO_KERNEL_VERSION_LEN">
+<span class="target" id="hetdeviceinfo_8h_1a21cc8d9447b732e321389ca2c5a93942"></span><span class="sig-name descname"><span class="n"><span class="pre">HET_DEVICEINFO_KERNEL_VERSION_LEN</span></span></span><a class="headerlink" href="#c.HET_DEVICEINFO_KERNEL_VERSION_LEN" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HET_DEVICEINFO_STORAGE_PATH_LEN">
+<span class="target" id="hetdeviceinfo_8h_1a29a9a7de1e5508876e03afdd15b6e69a"></span><span class="sig-name descname"><span class="n"><span class="pre">HET_DEVICEINFO_STORAGE_PATH_LEN</span></span></span><a class="headerlink" href="#c.HET_DEVICEINFO_STORAGE_PATH_LEN" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HET_DEVICEINFO_MAX_INTERFACES">
+<span class="target" id="hetdeviceinfo_8h_1ac939698415545c6891f5e1c08fda575d"></span><span class="sig-name descname"><span class="n"><span class="pre">HET_DEVICEINFO_MAX_INTERFACES</span></span></span><a class="headerlink" href="#c.HET_DEVICEINFO_MAX_INTERFACES" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp macro">
+<dt class="sig sig-object cpp" id="c.HET_DEVICEINFO_MAX_ADDRS_PER_IF">
+<span class="target" id="hetdeviceinfo_8h_1acc3ac63a5a552e47adc8ec2828860461"></span><span class="sig-name descname"><span class="n"><span class="pre">HET_DEVICEINFO_MAX_ADDRS_PER_IF</span></span></span><a class="headerlink" href="#c.HET_DEVICEINFO_MAX_ADDRS_PER_IF" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-enums">Enums</p>
+<dl class="cpp enum">
+<dt class="sig sig-object cpp" id="_CPPv417deviceinfo_status">
+<span id="_CPPv317deviceinfo_status"></span><span id="_CPPv217deviceinfo_status"></span><span class="target" id="hetdeviceinfo_8h_1a17c474c73b64e9eec7eda0024fd7d342"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">deviceinfo_status</span></span></span><a class="headerlink" href="#_CPPv417deviceinfo_status" title="Link to this definition"></a><br /></dt>
+<dd><p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N17deviceinfo_status18DEVICEINFO_SUCCESSE">
+<span id="_CPPv3N17deviceinfo_status18DEVICEINFO_SUCCESSE"></span><span id="_CPPv2N17deviceinfo_status18DEVICEINFO_SUCCESSE"></span><span class="target" id="hetdeviceinfo_8h_1a17c474c73b64e9eec7eda0024fd7d342a822ab955ef03f8ed975425ca5fbff31a"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DEVICEINFO_SUCCESS</span></span></span><a class="headerlink" href="#_CPPv4N17deviceinfo_status18DEVICEINFO_SUCCESSE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N17deviceinfo_status28DEVICEINFO_ERR_INVALID_PARAME">
+<span id="_CPPv3N17deviceinfo_status28DEVICEINFO_ERR_INVALID_PARAME"></span><span id="_CPPv2N17deviceinfo_status28DEVICEINFO_ERR_INVALID_PARAME"></span><span class="target" id="hetdeviceinfo_8h_1a17c474c73b64e9eec7eda0024fd7d342a056d5d0eac9ea77f79653b9056022716"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DEVICEINFO_ERR_INVALID_PARAM</span></span></span><a class="headerlink" href="#_CPPv4N17deviceinfo_status28DEVICEINFO_ERR_INVALID_PARAME" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N17deviceinfo_status24DEVICEINFO_ERR_NOT_FOUNDE">
+<span id="_CPPv3N17deviceinfo_status24DEVICEINFO_ERR_NOT_FOUNDE"></span><span id="_CPPv2N17deviceinfo_status24DEVICEINFO_ERR_NOT_FOUNDE"></span><span class="target" id="hetdeviceinfo_8h_1a17c474c73b64e9eec7eda0024fd7d342a87b6e975c1343cc0029f24f981327e71"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DEVICEINFO_ERR_NOT_FOUND</span></span></span><a class="headerlink" href="#_CPPv4N17deviceinfo_status24DEVICEINFO_ERR_NOT_FOUNDE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N17deviceinfo_status17DEVICEINFO_ERR_IOE">
+<span id="_CPPv3N17deviceinfo_status17DEVICEINFO_ERR_IOE"></span><span id="_CPPv2N17deviceinfo_status17DEVICEINFO_ERR_IOE"></span><span class="target" id="hetdeviceinfo_8h_1a17c474c73b64e9eec7eda0024fd7d342a1dd14b47f588db319463737f6df6f33d"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DEVICEINFO_ERR_IO</span></span></span><a class="headerlink" href="#_CPPv4N17deviceinfo_status17DEVICEINFO_ERR_IOE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N17deviceinfo_status26DEVICEINFO_ERR_NO_RESOURCEE">
+<span id="_CPPv3N17deviceinfo_status26DEVICEINFO_ERR_NO_RESOURCEE"></span><span id="_CPPv2N17deviceinfo_status26DEVICEINFO_ERR_NO_RESOURCEE"></span><span class="target" id="hetdeviceinfo_8h_1a17c474c73b64e9eec7eda0024fd7d342a168eb53b641c076890e93509398f44bb"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DEVICEINFO_ERR_NO_RESOURCE</span></span></span><a class="headerlink" href="#_CPPv4N17deviceinfo_status26DEVICEINFO_ERR_NO_RESOURCEE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N17deviceinfo_status26DEVICEINFO_ERR_UNSUPPORTEDE">
+<span id="_CPPv3N17deviceinfo_status26DEVICEINFO_ERR_UNSUPPORTEDE"></span><span id="_CPPv2N17deviceinfo_status26DEVICEINFO_ERR_UNSUPPORTEDE"></span><span class="target" id="hetdeviceinfo_8h_1a17c474c73b64e9eec7eda0024fd7d342aca2b13771dd299525f74a716fa3e5a3e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DEVICEINFO_ERR_UNSUPPORTED</span></span></span><a class="headerlink" href="#_CPPv4N17deviceinfo_status26DEVICEINFO_ERR_UNSUPPORTEDE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-functions">Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv419het_deviceinfo_initv">
+<span id="_CPPv319het_deviceinfo_initv"></span><span id="_CPPv219het_deviceinfo_initv"></span><span id="het_deviceinfo_init__void"></span><span class="target" id="hetdeviceinfo_8h_1af0ca9ddaf44bbb61f6bbaef06e9982cd"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_deviceinfo_init</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv419het_deviceinfo_initv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv419het_deviceinfo_pingv">
+<span id="_CPPv319het_deviceinfo_pingv"></span><span id="_CPPv219het_deviceinfo_pingv"></span><span id="het_deviceinfo_ping__void"></span><span class="target" id="hetdeviceinfo_8h_1a956fd0cb91c54c6ced72f1d910de9dc4"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_deviceinfo_ping</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv419het_deviceinfo_pingv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv421het_deviceinfo_uninitv">
+<span id="_CPPv321het_deviceinfo_uninitv"></span><span id="_CPPv221het_deviceinfo_uninitv"></span><span id="het_deviceinfo_uninit__void"></span><span class="target" id="hetdeviceinfo_8h_1a383bf85586cd29a06a2b1a2c309ba0c7"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_deviceinfo_uninit</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv421het_deviceinfo_uninitv" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv427het_deviceinfo_get_networksP21het_device_netif_info6size_tP6size_t">
+<span id="_CPPv327het_deviceinfo_get_networksP21het_device_netif_info6size_tP6size_t"></span><span id="_CPPv227het_deviceinfo_get_networksP21het_device_netif_info6size_tP6size_t"></span><span id="het_deviceinfo_get_networks__het_device_netif_infoP.s.sP"></span><span class="target" id="hetdeviceinfo_8h_1a8e538d5c430faf66d5a90fadce2e14ac"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_deviceinfo_get_networks</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv421het_device_netif_info" title="het_device_netif_info"><span class="n"><span class="pre">het_device_netif_info</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">ifaces</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">max_ifaces</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">actual_ifaces</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv427het_deviceinfo_get_networksP21het_device_netif_info6size_tP6size_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv422het_deviceinfo_get_cpuPc6size_tPi">
+<span id="_CPPv322het_deviceinfo_get_cpuPc6size_tPi"></span><span id="_CPPv222het_deviceinfo_get_cpuPc6size_tPi"></span><span id="het_deviceinfo_get_cpu__cP.s.iP"></span><span class="target" id="hetdeviceinfo_8h_1a2eb28928d78c5c4532838d4502654a54"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_deviceinfo_get_cpu</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">cpu_model</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">cpu_model_len</span></span>, <span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">cpu_cores</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv422het_deviceinfo_get_cpuPc6size_tPi" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv425het_deviceinfo_get_memoryP8uint64_tP8uint64_t">
+<span id="_CPPv325het_deviceinfo_get_memoryP8uint64_tP8uint64_t"></span><span id="_CPPv225het_deviceinfo_get_memoryP8uint64_tP8uint64_t"></span><span id="het_deviceinfo_get_memory__uint64_tP.uint64_tP"></span><span class="target" id="hetdeviceinfo_8h_1a70d4180c66fdb7842db0a31f2b80da61"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_deviceinfo_get_memory</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">ram_total_mb</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">ram_available_mb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv425het_deviceinfo_get_memoryP8uint64_tP8uint64_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv426het_deviceinfo_get_storagePKcP8uint64_tP8uint64_t">
+<span id="_CPPv326het_deviceinfo_get_storagePKcP8uint64_tP8uint64_t"></span><span id="_CPPv226het_deviceinfo_get_storagePKcP8uint64_tP8uint64_t"></span><span id="het_deviceinfo_get_storage__cCP.uint64_tP.uint64_tP"></span><span class="target" id="hetdeviceinfo_8h_1a4b62308f271a0e58e2294ef55244378b"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_deviceinfo_get_storage</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">mount_point</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">storage_total_mb</span></span>, <span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">storage_available_mb</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv426het_deviceinfo_get_storagePKcP8uint64_tP8uint64_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv426het_deviceinfo_get_versionP23het_device_version_info">
+<span id="_CPPv326het_deviceinfo_get_versionP23het_device_version_info"></span><span id="_CPPv226het_deviceinfo_get_versionP23het_device_version_info"></span><span id="het_deviceinfo_get_version__het_device_version_infoP"></span><span class="target" id="hetdeviceinfo_8h_1a01cfb65c918f1953ee3888a4de202206"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_deviceinfo_get_version</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv423het_device_version_info" title="het_device_version_info"><span class="n"><span class="pre">het_device_version_info</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">version</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv426het_deviceinfo_get_versionP23het_device_version_info" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv433het_deviceinfo_get_kernel_versionPc6size_t">
+<span id="_CPPv333het_deviceinfo_get_kernel_versionPc6size_t"></span><span id="_CPPv233het_deviceinfo_get_kernel_versionPc6size_t"></span><span id="het_deviceinfo_get_kernel_version__cP.s"></span><span class="target" id="hetdeviceinfo_8h_1ab1519481b317564d5b7c187b7ac49512"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_deviceinfo_get_kernel_version</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">kernel_version</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n sig-param"><span class="pre">kernel_version_len</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv433het_deviceinfo_get_kernel_versionPc6size_t" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv423het_deviceinfo_get_infoP15het_device_info">
+<span id="_CPPv323het_deviceinfo_get_infoP15het_device_info"></span><span id="_CPPv223het_deviceinfo_get_infoP15het_device_info"></span><span id="het_deviceinfo_get_info__het_device_infoP"></span><span class="target" id="hetdeviceinfo_8h_1a0ae184a97d7dc51f97644b78377cd538"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_deviceinfo_get_info</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#_CPPv415het_device_info" title="het_device_info"><span class="n"><span class="pre">het_device_info</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n sig-param"><span class="pre">info</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv423het_deviceinfo_get_infoP15het_device_info" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv423het_device_version_info">
+<span id="_CPPv323het_device_version_info"></span><span id="_CPPv223het_device_version_info"></span><span id="het_device_version_info"></span><span class="target" id="structhet__device__version__info"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_device_version_info</span></span></span><a class="headerlink" href="#_CPPv423het_device_version_info" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;hetdeviceinfo.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N23het_device_version_info5modelE">
+<span id="_CPPv3N23het_device_version_info5modelE"></span><span id="_CPPv2N23het_device_version_info5modelE"></span><span id="het_device_version_info::model__cA"></span><span class="target" id="structhet__device__version__info_1a6f06d2884730ecf132b42a868dc63413"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">model</span></span></span><span class="p"><span class="pre">[</span></span><span class="n"><span class="pre">HET_DEVICEINFO_VERSION_FIELD_LEN</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N23het_device_version_info5modelE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N23het_device_version_info6serialE">
+<span id="_CPPv3N23het_device_version_info6serialE"></span><span id="_CPPv2N23het_device_version_info6serialE"></span><span id="het_device_version_info::serial__cA"></span><span class="target" id="structhet__device__version__info_1aab0842e62fe89674260af4475fab3776"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">serial</span></span></span><span class="p"><span class="pre">[</span></span><span class="n"><span class="pre">HET_DEVICEINFO_VERSION_FIELD_LEN</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N23het_device_version_info6serialE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N23het_device_version_info14system_versionE">
+<span id="_CPPv3N23het_device_version_info14system_versionE"></span><span id="_CPPv2N23het_device_version_info14system_versionE"></span><span id="het_device_version_info::system_version__cA"></span><span class="target" id="structhet__device__version__info_1a4674c2a561d6027c423bbd017157e1a5"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">system_version</span></span></span><span class="p"><span class="pre">[</span></span><span class="n"><span class="pre">HET_DEVICEINFO_VERSION_FIELD_LEN</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N23het_device_version_info14system_versionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N23het_device_version_info10build_dateE">
+<span id="_CPPv3N23het_device_version_info10build_dateE"></span><span id="_CPPv2N23het_device_version_info10build_dateE"></span><span id="het_device_version_info::build_date__cA"></span><span class="target" id="structhet__device__version__info_1aeb1b3d195c229c792a256929e3ab5de3"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">build_date</span></span></span><span class="p"><span class="pre">[</span></span><span class="n"><span class="pre">HET_DEVICEINFO_VERSION_FIELD_LEN</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N23het_device_version_info10build_dateE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv421het_device_netif_info">
+<span id="_CPPv321het_device_netif_info"></span><span id="_CPPv221het_device_netif_info"></span><span id="het_device_netif_info"></span><span class="target" id="structhet__device__netif__info"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_device_netif_info</span></span></span><a class="headerlink" href="#_CPPv421het_device_netif_info" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;hetdeviceinfo.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N21het_device_netif_info6ifnameE">
+<span id="_CPPv3N21het_device_netif_info6ifnameE"></span><span id="_CPPv2N21het_device_netif_info6ifnameE"></span><span id="het_device_netif_info::ifname__cA"></span><span class="target" id="structhet__device__netif__info_1afc11b940ddfb447d95a2c5390f6e87a6"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ifname</span></span></span><span class="p"><span class="pre">[</span></span><span class="n"><span class="pre">HET_DEVICEINFO_IFNAME_LEN</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N21het_device_netif_info6ifnameE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N21het_device_netif_info3macE">
+<span id="_CPPv3N21het_device_netif_info3macE"></span><span id="_CPPv2N21het_device_netif_info3macE"></span><span id="het_device_netif_info::mac__cA"></span><span class="target" id="structhet__device__netif__info_1ae09adfabe6cea1dacedca820c549474a"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">mac</span></span></span><span class="p"><span class="pre">[</span></span><span class="n"><span class="pre">HET_DEVICEINFO_MAC_LEN</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N21het_device_netif_info3macE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N21het_device_netif_info2ipE">
+<span id="_CPPv3N21het_device_netif_info2ipE"></span><span id="_CPPv2N21het_device_netif_info2ipE"></span><span id="het_device_netif_info::ip__cA"></span><span class="target" id="structhet__device__netif__info_1ad7209f77a016e2d1e881aaf4a3631e35"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ip</span></span></span><span class="p"><span class="pre">[</span></span><span class="n"><span class="pre">HET_DEVICEINFO_ADDR_LEN</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N21het_device_netif_info2ipE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv415het_device_info">
+<span id="_CPPv315het_device_info"></span><span id="_CPPv215het_device_info"></span><span id="het_device_info"></span><span class="target" id="structhet__device__info"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">het_device_info</span></span></span><a class="headerlink" href="#_CPPv415het_device_info" title="Link to this definition"></a><br /></dt>
+<dd><div class="docutils container">
+<em>#include &lt;hetdeviceinfo.h&gt;</em></div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N15het_device_info9cpu_modelE">
+<span id="_CPPv3N15het_device_info9cpu_modelE"></span><span id="_CPPv2N15het_device_info9cpu_modelE"></span><span id="het_device_info::cpu_model__cA"></span><span class="target" id="structhet__device__info_1abb11348e2ffc27a4c03ae9074df5a7d0"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cpu_model</span></span></span><span class="p"><span class="pre">[</span></span><span class="n"><span class="pre">HET_DEVICEINFO_CPU_MODEL_LEN</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N15het_device_info9cpu_modelE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N15het_device_info9cpu_coresE">
+<span id="_CPPv3N15het_device_info9cpu_coresE"></span><span id="_CPPv2N15het_device_info9cpu_coresE"></span><span id="het_device_info::cpu_cores__i"></span><span class="target" id="structhet__device__info_1a961b6a13926a8247c2a7ddc2a56b56f8"></span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">cpu_cores</span></span></span><a class="headerlink" href="#_CPPv4N15het_device_info9cpu_coresE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N15het_device_info12ram_total_mbE">
+<span id="_CPPv3N15het_device_info12ram_total_mbE"></span><span id="_CPPv2N15het_device_info12ram_total_mbE"></span><span id="het_device_info::ram_total_mb__uint64_t"></span><span class="target" id="structhet__device__info_1a0adc1f6a41f78901aaebae1573fe4fcf"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ram_total_mb</span></span></span><a class="headerlink" href="#_CPPv4N15het_device_info12ram_total_mbE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N15het_device_info16ram_available_mbE">
+<span id="_CPPv3N15het_device_info16ram_available_mbE"></span><span id="_CPPv2N15het_device_info16ram_available_mbE"></span><span id="het_device_info::ram_available_mb__uint64_t"></span><span class="target" id="structhet__device__info_1a344a00e096a8720ea79ed437bf3729bc"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">ram_available_mb</span></span></span><a class="headerlink" href="#_CPPv4N15het_device_info16ram_available_mbE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N15het_device_info16storage_total_mbE">
+<span id="_CPPv3N15het_device_info16storage_total_mbE"></span><span id="_CPPv2N15het_device_info16storage_total_mbE"></span><span id="het_device_info::storage_total_mb__uint64_t"></span><span class="target" id="structhet__device__info_1a3e2c2ff2e5f8d18db49ea4823fa4242a"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">storage_total_mb</span></span></span><a class="headerlink" href="#_CPPv4N15het_device_info16storage_total_mbE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N15het_device_info20storage_available_mbE">
+<span id="_CPPv3N15het_device_info20storage_available_mbE"></span><span id="_CPPv2N15het_device_info20storage_available_mbE"></span><span id="het_device_info::storage_available_mb__uint64_t"></span><span class="target" id="structhet__device__info_1a253b52bd0cb5dd374d0164e54dd7d66e"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">storage_available_mb</span></span></span><a class="headerlink" href="#_CPPv4N15het_device_info20storage_available_mbE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N15het_device_info13storage_mountE">
+<span id="_CPPv3N15het_device_info13storage_mountE"></span><span id="_CPPv2N15het_device_info13storage_mountE"></span><span id="het_device_info::storage_mount__cA"></span><span class="target" id="structhet__device__info_1a3ba0a9306c380ad37c33ef4080fd7931"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">storage_mount</span></span></span><span class="p"><span class="pre">[</span></span><span class="n"><span class="pre">HET_DEVICEINFO_STORAGE_PATH_LEN</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N15het_device_info13storage_mountE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N15het_device_info14kernel_versionE">
+<span id="_CPPv3N15het_device_info14kernel_versionE"></span><span id="_CPPv2N15het_device_info14kernel_versionE"></span><span id="het_device_info::kernel_version__cA"></span><span class="target" id="structhet__device__info_1af9c894d2a481315b2e7b66f649c76d03"></span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">kernel_version</span></span></span><span class="p"><span class="pre">[</span></span><span class="n"><span class="pre">HET_DEVICEINFO_KERNEL_VERSION_LEN</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N15het_device_info14kernel_versionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N15het_device_info7versionE">
+<span id="_CPPv3N15het_device_info7versionE"></span><span id="_CPPv2N15het_device_info7versionE"></span><span id="het_device_info::version__het_device_version_info"></span><span class="target" id="structhet__device__info_1a411d62b8c8dbb0e09946e1dfb0539aa9"></span><a class="reference internal" href="#_CPPv423het_device_version_info" title="het_device_version_info"><span class="n"><span class="pre">het_device_version_info</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">version</span></span></span><a class="headerlink" href="#_CPPv4N15het_device_info7versionE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N15het_device_info11netif_countE">
+<span id="_CPPv3N15het_device_info11netif_countE"></span><span id="_CPPv2N15het_device_info11netif_countE"></span><span id="het_device_info::netif_count__s"></span><span class="target" id="structhet__device__info_1a974791944f2a59941a7d69eaf0c62a47"></span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">netif_count</span></span></span><a class="headerlink" href="#_CPPv4N15het_device_info11netif_countE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N15het_device_info6netifsE">
+<span id="_CPPv3N15het_device_info6netifsE"></span><span id="_CPPv2N15het_device_info6netifsE"></span><span id="het_device_info::netifs__het_device_netif_infoA"></span><span class="target" id="structhet__device__info_1ae719986c6879b9846807ea6aaec5715c"></span><a class="reference internal" href="#_CPPv421het_device_netif_info" title="het_device_netif_info"><span class="n"><span class="pre">het_device_netif_info</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">netifs</span></span></span><span class="p"><span class="pre">[</span></span><span class="n"><span class="pre">HET_DEVICEINFO_MAX_INTERFACES</span></span><span class="p"><span class="pre">]</span></span><a class="headerlink" href="#_CPPv4N15het_device_info6netifsE" title="Link to this definition"></a><br /></dt>
+<dd></dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="crypto.html" class="btn btn-neutral float-left" title="Crypto API Reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ota.html" class="btn btn-neutral float-right" title="OTA API Reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+      &#169; Copyright 2026, Szhittech. Eletronic Control Technology Research Institute.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

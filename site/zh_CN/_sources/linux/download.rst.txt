@@ -1,0 +1,21 @@
+Download
+========
+
+This page records Linux download resources for each release.
+
+Release Assets
+--------------
+
+- Source package or manifest tag
+- Rootfs package
+- SDK package
+- Toolchain package
+- Flash tool package
+- Test package
+- Release notes and known issues
+
+Access Control
+--------------
+
+Customer-facing links, internal links, and restricted partner links should
+be separated clearly in the final release documentation.

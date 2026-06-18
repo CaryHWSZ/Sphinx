@@ -1,0 +1,23 @@
+Backlight API Reference
+=======================
+
+This page is rendered from Doxygen XML through Breathe. Each exported
+SDK header is expanded separately so that public declarations, type
+definitions, and comments are not missed during manual editing.
+
+Exported Headers
+----------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - SDK Header
+     - Source Header
+   * - ``backlight/hetbacklight.h``
+     - ``D:\hgfs\public_hetos\utility\backlight\hetbacklight.h``
+
+backlight/hetbacklight.h
+------------------------
+
+.. doxygenfile:: hetbacklight.h
+   :project: hetos_sdk

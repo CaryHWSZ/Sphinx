@@ -1,0 +1,37 @@
+:orphan:
+
+Environment Setup
+=================
+
+Use a Linux build host for product builds and keep the Windows PC for source
+editing, ADB, serial console, log capture, and documentation preview.
+
+Required Tools
+--------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - Tool
+     - Purpose
+   * - Git
+     - Fetch the HETOS source tree and documentation source.
+   * - Python
+     - Run Sphinx, helper scripts, and API documentation generators.
+   * - Sphinx
+     - Build this documentation site.
+   * - Doxygen
+     - Extract API reference data from SDK headers.
+   * - ADB
+     - Debug Android devices or Linux devices with ADB enabled.
+   * - Serial Console
+     - Inspect boot logs, kernel logs, and service logs.
+
+Build The Documentation Site
+----------------------------
+
+.. code-block:: powershell
+
+   cd F:\Projects\SphinxDemo
+   pip install -r requirements.txt
+   sphinx-build -b html source build/html

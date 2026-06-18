@@ -1,0 +1,36 @@
+MT8365 Boot Flow
+================
+
+This page summarizes the MT8365 secure boot path and certificate chain.
+It is intended for platform bring-up, security review, and production
+readiness checks before secure boot configuration is fused.
+
+Boot Flow
+---------
+
+The boot chain starts from the immutable Boot ROM and progressively loads and verifies each boot stage before Android Verified Boot continues the integrity check for Android partitions.
+
+.. image:: ../../../../_static/android/security/mt8365/boot_flow/boot_flow_01.png
+   :alt: MT8365 secure boot and AVB boot flow
+   :width: 100%
+   :class: secure-boot-image
+
+Certificate Chain
+-----------------
+
+The image signing model uses a root key pair and an image key pair. The root private key signs Cert1, Cert1 carries the image public key, and the image private key signs Cert2. The final image hash is verified through the certificate chain during boot.
+
+.. image:: ../../../../_static/android/security/mt8365/boot_flow/boot_flow_02.png
+   :alt: MT8365 certificate chain overview
+   :width: 100%
+   :class: secure-boot-image
+
+Verification Sequence
+---------------------
+
+During verification, the platform authenticates the root public key, verifies Cert1 with the root public key, verifies Cert2 with the image public key, and then authenticates the boot image with the image hash.
+
+.. image:: ../../../../_static/android/security/mt8365/boot_flow/boot_flow_03.png
+   :alt: MT8365 certificate verification sequence
+   :width: 100%
+   :class: secure-boot-image

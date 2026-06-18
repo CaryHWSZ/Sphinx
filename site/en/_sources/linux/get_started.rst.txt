@@ -1,0 +1,28 @@
+Get Started
+===========
+
+Use this page as the entry point for a new Linux project.
+
+Preparation
+-----------
+
+1. Confirm the target evaluation kit and product configuration.
+2. Prepare the Linux build host, cross toolchain, serial console, ADB or
+   network debug channel, and flash tools.
+3. Obtain the HETOS source package, product configuration, toolchain, and
+   release notes.
+
+Build and Deploy
+----------------
+
+1. Source the build environment.
+2. Select the product with ``lunch``.
+3. Build the selected product packages.
+4. Deploy the generated rootfs and SDK artifacts to the target release
+   package.
+
+Validation
+----------
+
+Verify boot, serial console, rootfs layout, service startup, SDK library
+loading, module API behavior, and customer-specific peripherals.

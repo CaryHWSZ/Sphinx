@@ -1,0 +1,23 @@
+Support and License
+===================
+
+This chapter documents the support workflow, version compatibility policy,
+issue report template, and license information.
+
+Support Workflow
+----------------
+
+When reporting an issue, include:
+
+- Project name.
+- Hardware version.
+- Software version.
+- Reproduction steps.
+- Logs and screenshots.
+- Expected behavior and actual behavior.
+
+License
+-------
+
+Before official release, add license statements for the HETOS SDK, third-party
+libraries, sample code, and documentation content.

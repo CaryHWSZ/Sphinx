@@ -1,0 +1,31 @@
+Sensor API Reference
+====================
+
+This page is rendered from Doxygen XML through Breathe. Each exported
+SDK header is expanded separately so that public declarations, type
+definitions, and comments are not missed during manual editing.
+
+Exported Headers
+----------------
+
+.. list-table::
+   :header-rows: 1
+
+   * - SDK Header
+     - Source Header
+   * - ``sensor/het_sensor.h``
+     - ``D:\hgfs\public_hetos\utility\sensor\client\include\het_sensor.h``
+   * - ``sensor/het_sensor_datatype.h``
+     - ``D:\hgfs\public_hetos\utility\sensor\client\include\het_sensor_datatype.h``
+
+sensor/het_sensor.h
+-------------------
+
+.. doxygenfile:: het_sensor.h
+   :project: hetos_sdk
+
+sensor/het_sensor_datatype.h
+----------------------------
+
+.. doxygenfile:: het_sensor_datatype.h
+   :project: hetos_sdk

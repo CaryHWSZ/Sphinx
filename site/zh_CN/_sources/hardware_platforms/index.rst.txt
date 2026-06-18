@@ -1,0 +1,12 @@
+Hardware Platforms
+==================
+
+This chapter presents chip platforms, hardware boards, schematics, module
+locations, wiring methods, and debug commands.
+
+.. toctree::
+   :maxdepth: 2
+
+   rk3566_osm
+   imx8mm_osm
+   board_template

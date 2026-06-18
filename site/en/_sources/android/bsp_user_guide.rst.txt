@@ -1,0 +1,21 @@
+BSP User Guide
+==============
+
+The Android BSP User Guide describes reusable system functions delivered
+with each Android product.
+
+Recommended Topics
+------------------
+
+- Camera
+- Display and touch
+- Audio
+- GPU and video
+- Storage
+- Ethernet, Wi-Fi, and Bluetooth
+- USB and serial peripherals
+- Power management and thermal
+- Security and update
+
+Each topic should include feature scope, supported boards, configuration
+files, validation commands, logs, limitations, and release notes.

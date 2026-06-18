@@ -1,0 +1,1278 @@
+RK3566 OSM Board
+================
+
+Product Overview
+----------------
+
+The OSM_RK3566 is a compact core module designed around the SGeT OSM
+(Open Standard Modules) V1.1 specification. It is based on the Rockchip
+RK3566 platform and integrates a quad-core Arm Cortex-A55 CPU, Mali-G52
+GPU, and an NPU with up to 1 TOPS computing performance.
+
+The standard configuration provides 2 GB LPDDR4 memory and 16 GB eMMC
+storage, with storage capacity scalable for product requirements. The
+module follows the OSM-L form factor, measures 45 mm x 45 mm, and exposes
+662 LGA pins. The connectorless LGA design allows the module to be soldered
+directly onto a carrier board for better mechanical reliability and a
+smaller system footprint.
+
+The module can be paired with different carrier boards to support IoT,
+AIoT, industrial control, edge device, and embedded Linux or Android product
+scenarios.
+
+.. list-table::
+   :widths: 50 50
+   :class: rk3566-osm-table rk3566-osm-photos
+
+   * - .. image:: ../_static/hardware/rk3566_osm/osm_rk3566_photo_top.jpg
+          :alt: OSM RK3566 module top side
+          :width: 100%
+
+       Top side
+     - .. image:: ../_static/hardware/rk3566_osm/osm_rk3566_photo_bottom.jpg
+          :alt: OSM RK3566 module bottom side
+          :width: 100%
+
+       Bottom side
+
+Technical Specifications
+------------------------
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 8 22 22 48
+
+   * - No.
+     - Item
+     - Sub Item
+     - Parameter
+   * - 1
+     - Chipset
+     - Processor Platform
+     - Rockchip RK3566
+   * - 2
+     - Processor
+     - CPU
+     - Quad-core Arm Cortex-A55, up to 1.8 GHz
+   * - 2
+     - Processor
+     - GPU
+     - Arm Mali-G52
+   * - 2
+     - Processor
+     - NPU
+     - Up to 1 TOPS
+   * - 3
+     - Memory and Storage
+     - RAM
+     - 2 GB LPDDR4, scalable by project requirement
+   * - 3
+     - Memory and Storage
+     - Flash
+     - 16 GB eMMC, scalable by project requirement
+   * - 4
+     - Network Connectivity
+     - Ethernet
+     - RGMII 10/100/1000 Mbps
+   * - 4
+     - Network Connectivity
+     - Wireless
+     - Wi-Fi and Bluetooth expansion supported
+   * - 5
+     - Display Output
+     - Display Interfaces
+     - MIPI DSI, LVDS, eDP, and HDMI supported
+   * - 6
+     - Camera Input
+     - Camera Interfaces
+     - MIPI CSI camera input supported
+   * - 7
+     - USB
+     - USB Interfaces
+     - 1 x USB 2.0 OTG, 2 x USB 2.0 Host, 1 x USB 3.0 Host
+   * - 8
+     - Expansion Interfaces
+     - Peripheral Interfaces
+     - GPIO x20, UART x3 including one debug port, I2C x3 including one camera bus,
+       I2S x1, PWM x3 including one display PWM, ADC x2, SDIO x2, SPI x1, JTAG x1,
+       and PCIe support
+   * - 9
+     - Operating System
+     - Default Software Platform
+     - Android 11
+   * - 10
+     - Certifications
+     - EMC and Safety
+     - CE and FCC
+   * - 11
+     - Environmental Compliance
+     - Restricted Substances
+     - RoHS
+   * - 12
+     - Power
+     - Rated Input Voltage
+     - 5 V DC
+   * - 13
+     - Power
+     - Rated Power
+     - TBD
+   * - 14
+     - Environmental Conditions
+     - Operating Temperature
+     - 0 degC to 60 degC
+   * - 14
+     - Environmental Conditions
+     - Storage Temperature
+     - -20 degC to 70 degC
+   * - 14
+     - Environmental Conditions
+     - Operating Humidity
+     - 5% to 85% RH, non-condensing
+   * - 15
+     - Mechanical
+     - Dimensions
+     - 45.0 x 45.0 x 1.5 mm without shield cover; 45.0 x 45.0 x 4.0 mm with
+       shield cover; tolerance +/-0.2 mm
+   * - 16
+     - Mechanical
+     - Package
+     - LGA 662
+   * - 17
+     - Mechanical
+     - Weight
+     - TBD
+   * - 18
+     - Packaging
+     - Delivery Format
+     - Tape and reel or tray
+
+Document Figures
+----------------
+
+The following diagrams provide a customer-facing view of the RK3566 OSM module
+architecture, pin layout, and mechanical footprint. They are intended to support
+platform evaluation, carrier-board design, and early product integration planning.
+
+RK3566 SoC Functional Block Diagram
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: ../_static/hardware/rk3566_osm/docx_figure_02.png
+   :alt: RK3566 SoC functional block diagram
+   :width: 80%
+
+LGA662 Ball Map
+~~~~~~~~~~~~~~~
+
+.. image:: ../_static/hardware/rk3566_osm/docx_figure_03.png
+   :alt: OSM RK3566 LGA662 ball map
+   :width: 80%
+
+OSM-RK3566 Module Block Diagram
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: ../_static/hardware/rk3566_osm/docx_figure_05.png
+   :alt: OSM RK3566 module block diagram
+   :width: 80%
+
+Module Outline and Footprint Overview
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: ../_static/hardware/rk3566_osm/docx_figure_08.png
+   :alt: OSM RK3566 module outline and footprint overview
+   :width: 80%
+
+OSM-L Mechanical Dimensions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: ../_static/hardware/rk3566_osm/docx_figure_11.png
+   :alt: OSM-L 45 mm mechanical dimensions and footprint
+   :width: 80%
+
+Pin Definition
+--------------
+
+The following tables are converted from the OSM_RK3566 module specification. They keep
+the OSM standard pin name, OSM ball designator, and RK3566 signal definition.
+
+PWR GND CTRL
+~~~~~~~~~~~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - VCC\_IN\_5V
+     - Y17,Y8,Y9,Y10,Y11,AE4,AF4,AG4,AH3,AH4,AJ3,AJ4,AK4,Y25,Y26,Y27,Y28
+     - VCC5V0\_SYS
+   * - VCC\_IN\_3V3
+     - Y19
+     - NC
+   * - GND
+     - D18,E15,E21,F16,F20,J16,J20,L18,M16,M20,P18,R16,R20,V16,V20,Y18,AA14,AA19,AA17,AA22,AB15,AB21,A4,A7,A10,B2,B5,B8,B9,C11,D1,D5,D8,E2,H2,H4,L2,L4,P2,P4,R1,U2,U4,V1,AA1,AA4,AA7,AA8,AA10,AA11,AB3,AB6,AB9,AC4,AC7,AC10,W3,Y2,A26,A29,A32,B27,B28,B30,D34,F33,F35,G34,H32,J33,J35,K34,AA25,AA26,AA27,AA28,AA32,AB28,AB31,AB34,AC27,AC30,AC33,W34,B33,C25,C32,C35,D28,AE2,AE34,AF35,AG3,AH2,AH34,AJ35,AK3,AL2,AL34,AM13,AM16,AM19,AM22,AM35,AN3,AN6,AN9,AN11,AN15,AN18,AN21,AN33,AP2,AP5,AP8,AP13,AP16,AP19,AP22,AP25,AP28,AP31,AP34,AR14,AR17,AR20,AR26,AR29,AR32,M35,N34,T34,
+     - GND
+   * - V\_BAT
+     - AB18,AA18
+     - V\_BAT
+   * - VCC\_2\_TEST
+     - M19
+     - VDD\_NPU
+   * - VCC\_3\_TEST
+     - Y16
+     - VDD\_LOGIC
+   * - VCC\_4\_TEST
+     - Y20
+     - VCCA1V8\_PMU
+   * - VCC\_5\_TEST
+     - Y3
+     - VCC\_3V3
+   * - VCC\_6\_TEST
+     - C5
+     - VCC\_DDR
+   * - VCC\_7\_TEST
+     - AA33
+     - VDD\_GPU
+   * - VCC\_8\_TEST
+     - B29
+     - VDDA0V9\_PMU
+   * - VCC\_OUT\_IO
+     - U18
+     - RSV
+   * - RTC\_PWR
+     - W17
+     - NC
+   * - PWR\_BTN#
+     - AA9
+     - PMIC\_PWRON
+   * - SYS\_RST#
+     - U17
+     - RESETn
+   * - CARRIER\_PWR\_EN
+     - V17
+     - PMIC\_EXT\_EN
+   * - BOOT\_SEL0#
+     - U19
+     - RECOVER
+   * - BOOT\_SEL1#
+     - R18
+     - NC
+   * - FORCE\_RECOVERY#
+     - T17
+     - NC
+
+JTAG
+~~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - JTAG\_TCK(SWCLK)
+     - N17
+     - NC
+   * - JTAG\_TMS(SWDIO)
+     - N19
+     - MCU\_JTAG\_TCK
+   * - JTAG\_TDI
+     - P17
+     - MCU\_JTAG\_TMS
+   * - JTAG\_RTCK
+     - P19
+     - MCU\_JTAG\_TDI
+   * - TEST\_GENERIC
+     - C18
+     - NC
+   * - JTAG\_TDO(SWO)
+     - R17
+     - MCU\_JTAG\_TDO
+   * - JTAG\_nTRST
+     - R19
+     - MCU\_JTAG\_TRSTn
+   * - DEBUG\_EN
+     - AC18
+     - NC
+
+PWM
+~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - PWM\_1
+     - F18
+     - NC
+   * - PWM\_2
+     - G18
+     - GPIO4\_C5\_PWM12\_M1
+   * - PWM\_3
+     - H18
+     - GPIO4\_C6\_PWM13\_M1
+   * - PWM\_4
+     - J18
+     - NC
+   * - PWM\_5
+     - K18
+     - NC
+
+UART
+~~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - UART\_A\_RX
+     - A14
+     - UART1\_RX\_M0
+   * - UART\_A\_TX
+     - B13
+     - UART1\_TX\_M0
+   * - UART\_A\_RTS
+     - C13
+     - UART1\_RTSn\_M0
+   * - UART\_A\_CTS
+     - C14
+     - UART1\_CTSn\_M0
+   * - UART\_B\_RX
+     - D14
+     - GPIO4\_A3\_UART7\_RX\_M2
+   * - UART\_B\_TX
+     - D13
+     - GPIO4\_A2\_UART7\_TX\_M2
+   * - UART\_B\_RTS
+     - D15
+     - NC
+   * - UART\_B\_CTS
+     - D16
+     - NC
+   * - UART\_C\_RX
+     - A22
+     - NC
+   * - UART\_C\_TX
+     - B23
+     - NC
+   * - UART\_D\_RX
+     - C22
+     - NC
+   * - UART\_D\_TX
+     - C23
+     - NC
+   * - UART\_CON\_RX
+     - D22
+     - UART2\_RX\_M0\_DEBUG
+   * - UART\_CON\_TX
+     - D23
+     - UART2\_TX\_M0\_DEBUG
+
+ADC
+~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - ADC\_0
+     - M18
+     - SARADC\_VIN2
+   * - ADC\_1
+     - N18
+     - SARADC\_VIN3
+
+CAN
+~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - CAN\_A\_RX
+     - AB17
+     - NC
+   * - CAN\_A\_TX
+     - AC17
+     - NC
+   * - CAN\_B\_RX
+     - AB19
+     - NC
+   * - CAN\_B\_TX
+     - AC19
+     - NC
+
+Ethernet
+~~~~~~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - ETH\_A\_(R)(G)MII\_CRS
+     - E16
+     - NC
+   * - ETH\_A\_(R)(G)MII\_COL
+     - F15
+     - NC
+   * - ETH\_A\_(S)(R)(G)MII\_TXD0
+     - H15
+     - GMAC1\_TXD0\_M0
+   * - ETH\_A\_(S)(R)(G)MII\_TXD1
+     - G15
+     - GMAC1\_TXD1\_M0
+   * - ETH\_A\_(S)(R)(G)MII\_TXD2
+     - H16
+     - GMAC1\_TXD2\_M0
+   * - ETH\_A\_(S)(R)(G)MII\_TXD3
+     - G16
+     - GMAC1\_TXD3\_M0
+   * - ETH\_A\_(R)(G)MII\_TX\_EN(\_ER)
+     - K16
+     - GMAC1\_TXEN\_M0
+   * - ETH\_A\_(R)(G)MII\_TX\_CLK
+     - J15
+     - GMAC1\_TXCLK\_M0
+   * - ETH\_A\_(S)(R)(G)MII\_RXD0
+     - K15
+     - GMAC1\_RXD0\_M0
+   * - ETH\_A\_(S)(R)(G)MII\_RXD1
+     - L15
+     - GMAC1\_RXD1\_M0
+   * - ETH\_A\_(R)(G)MII\_RXD2
+     - N15
+     - GMAC1\_RXD2\_M0
+   * - ETH\_A\_(R)(G)MII\_RXD3
+     - P15
+     - GMAC1\_RXD3\_M0
+   * - ETH\_A\_(R)(G)MII\_RX\_ER
+     - L16
+     - NC
+   * - ETH\_A\_(R)(G)MII\_RX\_DV(\_ER)
+     - M15
+     - GMAC1\_RXDV\_CRS\_M0
+   * - ETH\_A\_(R)(G)MII\_RX\_CLK
+     - R15
+     - GMAC1\_RXCLK\_M0
+   * - ETH\_A\_SDP
+     - N16
+     - NC
+   * - ETH\_MDIO
+     - T15
+     - GMAC1\_MDIO\_M0
+   * - ETH\_MDC
+     - T16
+     - GMAC1\_MDC\_M0
+   * - ETH\_IOPWR
+     - M17
+     - NC
+   * - Others
+     - Others
+     - NC
+
+PCIE
+~~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - PCIe\_A\_HSI0\_P
+     - AB1
+     - PCIE20\_RXP
+   * - PCIe\_A\_HSI0\_N
+     - AB2
+     - PCIE20\_RXN
+   * - PCIe\_A\_HSO0\_P
+     - AC2
+     - PCIE20\_TXP
+   * - PCIe\_A\_HSO0\_N
+     - AC3
+     - PCIE20\_TXN
+   * - PCIe\_CLKREQ#
+     - W2
+     - PCIE20\_CLKREQn\_M2
+   * - PCIe\_A\_PERST#
+     - V2
+     - PCIE20\_PERSTn\_M2
+   * - PCIe\_REFCLK\_P
+     - W1
+     - PCIE20\_REFCLKP
+   * - PCIe\_REFCLK\_N
+     - Y1
+     - PCIE20\_REFCLKN
+   * - PCIe\_WAKE#
+     - T2
+     - PCIE20\_WAKEn\_M2
+   * - PCIe\_SMDAT
+     - U1
+     - NC
+   * - PCIe\_SMCLK
+     - T1
+     - NC
+   * - PCIe\_SM\_ALERT#
+     - R2
+     - NC
+   * - Others
+     - Others
+     - NC
+
+GPIO
+~~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - GPIO\_A\_0
+     - D17
+     - GPIO0\_D4
+   * - GPIO\_A\_1
+     - E17
+     - GPIO3\_C7
+   * - GPIO\_A\_2
+     - F17
+     - GPIO0\_B7
+   * - GPIO\_A\_3
+     - G17
+     - GPIO2\_B7
+   * - GPIO\_A\_4
+     - H17
+     - GPIO0\_C0
+   * - GPIO\_A\_5
+     - J17
+     - GPIO2\_C0
+   * - GPIO\_B\_0
+     - D19
+     - GPIO0\_D6
+   * - GPIO\_B\_1
+     - E19
+     - GPIO4\_C2
+   * - GPIO\_B\_2
+     - F19
+     - GPIO4\_C3
+   * - GPIO\_B\_3
+     - G19
+     - GPIO3\_D1
+   * - GPIO\_B\_4
+     - H19
+     - GPIO0\_D3
+   * - GPIO\_B\_5
+     - J19
+     - GPIO0\_B6
+   * - GPIO\_B\_6
+     - K19
+     - GPIO0\_B5
+   * - GPIO\_B\_7
+     - L19
+     - GPIO4\_C4
+   * - GPIO\_C\_0
+     - D3
+     - GPIO3\_D2
+   * - GPIO\_C\_1
+     - D4
+     - GPIO3\_D3
+   * - GPIO\_C\_2
+     - E3
+     - GPIO3\_D4
+   * - GPIO\_C\_3
+     - E4
+     - GPIO3\_D5
+   * - Others
+     - Others
+     - NC
+
+SDIO
+~~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - SDIO\_A\_CLK
+     - F21
+     - SDMMC1\_CLK
+   * - SDIO\_A\_CMD
+     - E20
+     - SDMMC1\_CMD
+   * - SDIO\_A\_D0
+     - G20
+     - SDMMC1\_D0
+   * - SDIO\_A\_D1
+     - G21
+     - SDMMC1\_D1
+   * - SDIO\_A\_D2
+     - H20
+     - SDMMC1\_D2
+   * - SDIO\_A\_D3
+     - H21
+     - SDMMC1\_D3
+   * - SDIO\_A\_CD#
+     - J21
+     - SDMMC1\_DET
+   * - SDIO\_A\_WP
+     - D20
+     - NC
+   * - SDIO\_A\_PWR\_EN
+     - D21
+     - SDMMC1\_PWREN
+   * - SDIO\_A\_IOPWR
+     - C20
+     - NC
+   * - SDIO\_B\_CLK
+     - K20
+     - SDMMC0\_CLK
+   * - SDIO\_B\_CMD
+     - K21
+     - SDMMC0\_CMD
+   * - SDIO\_B\_D0
+     - L20
+     - SDMMC0\_D0
+   * - SDIO\_B\_D1
+     - L21
+     - SDMMC0\_D1
+   * - SDIO\_B\_D2
+     - M21
+     - SDMMC0\_D2
+   * - SDIO\_B\_D3
+     - N20
+     - SDMMC0\_D3
+   * - SDIO\_B\_D4
+     - N21
+     - NC
+   * - SDIO\_B\_D5
+     - P20
+     - NC
+   * - SDIO\_B\_D6
+     - P21
+     - NC
+   * - SDIO\_B\_D7
+     - R21
+     - NC
+   * - SDIO\_B\_CD#
+     - T21
+     - SDMMC0\_DET
+   * - SDIO\_B\_WP
+     - U20
+     - NC
+   * - SDIO\_B\_PWR\_EN
+     - U21
+     - SDMMC0\_PWREN
+   * - SDIO\_B\_IOPWR
+     - T20
+     - NC
+
+SPI
+~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - SPI\_A\_SCK
+     - U16
+     - NC
+   * - SPI\_A\_SDI\_(IO0)
+     - U15
+     - NC
+   * - SPI\_A\_SDO\_(IO1)
+     - V15
+     - NC
+   * - SPI\_A\_/WP\_(IO2)
+     - W16
+     - NC
+   * - SPI\_A\_/HOLD\_(IO3)
+     - W15
+     - NC
+   * - SPI\_A\_CS0#
+     - Y15
+     - NC
+   * - GPIO\_A\_6
+     - K17
+     - GPIO0\_B0
+   * - SPI\_B\_SCK
+     - Y21
+     - SPI1\_CLK\_M1
+   * - SPI\_B\_SDI
+     - Y22
+     - SPI1\_MISO\_M1
+   * - SPI\_B\_SDO
+     - Y23
+     - SPI1\_MOSI\_M1
+   * - SPI\_B\_CS0#
+     - AA23
+     - SPI1\_CS0\_M1
+   * - GPIO\_A\_7
+     - L17
+     - GPIO0\_C7
+   * - SPI\_C\_SCK
+     - D29
+     - NC
+   * - SPI\_C\_SDI
+     - C29
+     - NC
+   * - SPI\_C\_SDO
+     - D30
+     - NC
+   * - SPI\_C\_CS0#
+     - C30
+     - NC
+   * - GPIO\_D\_7
+     - Y33
+     - NC
+
+I2C
+~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - I2C\_A\_SCL
+     - AA15
+     - I2C3\_SCL
+   * - I2C\_A\_SDA
+     - AA16
+     - I2C3\_SDA
+   * - I2C\_B\_SCL
+     - AA20
+     - I2C4\_SCL\_M0
+   * - I2C\_B\_SDA
+     - AA21
+     - I2C4\_SDA\_M0
+
+I2S
+~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - I2S\_A\_DATA\_IN
+     - V21
+     - NC
+   * - I2S\_A\_DATA\_OUT
+     - W21
+     - NC
+   * - I2S\_B\_DATA\_IN
+     - V19
+     - I2S2\_SDI\_M0
+   * - I2S\_B\_DATA\_OUT
+     - W19
+     - I2S2\_SDO\_M0
+   * - I2S\_MCLK
+     - V18
+     - I2S2\_MCLK\_M0
+   * - I2S\_LRCLK
+     - W18
+     - I2S2\_LRCK\_TX\_M0
+   * - I2S\_BITCLK
+     - W20
+     - I2S2\_SCLK\_TX\_M0
+
+USB
+~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - USB\_A\_D\_N
+     - AB13
+     - USB\_OTG0\_DM
+   * - USB\_A\_D\_P
+     - AC14
+     - USB\_OTG0\_DP
+   * - USB\_A\_ID
+     - AB14
+     - USB\_OTG0\_ID
+   * - USB\_A\_OC#
+     - AC15
+     - NC
+   * - USB\_A\_VBUS
+     - AB16
+     - USB\_A\_VBUS
+   * - USB\_A\_EN
+     - AC16
+     - USB\_OTG\_PWREN\_H
+   * - USB\_B\_D\_N
+     - AB23
+     - USB3\_HOST1\_DM
+   * - USB\_B\_D\_P
+     - AC22
+     - USB3\_HOST1\_DP
+   * - USB\_B\_ID
+     - AB22
+     - NC
+   * - USB\_B\_OC#
+     - AC21
+     - NC
+   * - USB\_B\_VBUS
+     - AB20
+     - NC
+   * - USB\_B\_EN
+     - AC20
+     - GPIO1\_A2
+   * - USB\_C\_D\_N
+     - D11
+     - USB2\_HOST2\_DM
+   * - USB\_C\_D\_P
+     - D10
+     - USB2\_HOST2\_DP
+   * - USB\_C\_ID
+     - D9
+     - NC
+   * - USB\_C\_OC#
+     - C8
+     - NC
+   * - USB\_C\_VBUS
+     - C9
+     - NC
+   * - USB\_C\_EN
+     - C10
+     - USB\_HOST\_PWREN3\_H
+   * - USB\_C\_SSTX\_N
+     - A9
+     - USB3\_HOST1\_SSTXN
+   * - USB\_C\_SSTX\_P
+     - A8
+     - USB3\_HOST1\_SSTXP
+   * - USB\_C\_SSRX\_N
+     - B11
+     - USB3\_HOST1\_SSRXN
+   * - USB\_C\_SSRX\_P
+     - B10
+     - USB3\_HOST1\_SSRXP
+   * - USB\_D\_D\_N
+     - D26
+     - USB2\_HOST3\_DM
+   * - USB\_D\_D\_P
+     - D25
+     - USB2\_HOST3\_DP
+   * - USB\_D\_ID
+     - D27
+     - NC
+   * - USB\_D\_OC#
+     - C28
+     - NC
+   * - USB\_D\_VBUS
+     - C27
+     - NC
+   * - USB\_D\_EN
+     - C26
+     - NC
+   * - USB\_D\_SSTX\_N
+     - A28
+     - NC
+   * - USB\_D\_SSTX\_P
+     - A27
+     - NC
+   * - USB\_D\_SSRX\_N
+     - B26
+     - NC
+   * - USB\_D\_SSRX\_P
+     - B25
+     - NC
+
+Display Common
+~~~~~~~~~~~~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - DISP\_VDD\_EN / GPIO\_C\_4
+     - F3
+     - GPIO3\_D6
+   * - DISP\_BL\_EN / GPIO\_C\_5
+     - F4
+     - GPIO3\_D7
+   * - DISP\_BL\_PWM / PWM\_0
+     - E18
+     - GPIO0\_C6\_PWM7\_IR
+
+Display MIPI DSI
+~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - DSI\_DATA0\_N
+     - AB11
+     - MIPI\_DSI\_TX1\_D0N
+   * - DSI\_DATA0\_P
+     - AB10
+     - MIPI\_DSI\_TX1\_D0P
+   * - DSI\_DATA1\_N
+     - AC9
+     - MIPI\_DSI\_TX1\_D1N
+   * - DSI\_DATA1\_P
+     - AC8
+     - MIPI\_DSI\_TX1\_D1P
+   * - DSI\_DATA2\_N
+     - AC6
+     - MIPI\_DSI\_TX1\_D2N
+   * - DSI\_DATA2\_P
+     - AC5
+     - MIPI\_DSI\_TX1\_D2P
+   * - DSI\_DATA3\_N
+     - AB5
+     - MIPI\_DSI\_TX1\_D3N
+   * - DSI\_DATA3\_P
+     - AB4
+     - MIPI\_DSI\_TX1\_D3P
+   * - DSI\_CLOCK\_N
+     - AB8
+     - MIPI\_DSI\_TX1\_CLKN
+   * - DSI\_CLOCK\_P
+     - AB7
+     - MIPI\_DSI\_TX1\_CLKP
+   * - DSI\_TE
+     - AA3
+     - NC
+
+Display MIPI CSI
+~~~~~~~~~~~~~~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - CSI\_DATA0\_N
+     - C1
+     - MIPI\_CSI\_RX\_D0N
+   * - CSI\_DATA0\_P
+     - B1
+     - MIPI\_CSI\_RX\_D0P
+   * - CSI\_DATA1\_N
+     - A2
+     - MIPI\_CSI\_RX\_D1N
+   * - CSI\_DATA1\_P
+     - A3
+     - MIPI\_CSI\_RX\_D1P
+   * - CSI\_DATA2\_N
+     - A5
+     - MIPI\_CSI\_RX\_D2N
+   * - CSI\_DATA2\_P
+     - A6
+     - MIPI\_CSI\_RX\_D2P
+   * - CSI\_DATA3\_N
+     - B6
+     - MIPI\_CSI\_RX\_D3N
+   * - CSI\_DATA3\_P
+     - B7
+     - MIPI\_CSI\_RX\_D3P
+   * - CSI\_CLOCK\_N
+     - B3
+     - MIPI\_CSI\_RX\_CLK0N
+   * - CSI\_CLOCK\_P
+     - B4
+     - MIPI\_CSI\_RX\_CLK0P
+   * - CAM\_MCK
+     - C2
+     - MIPI\_MCLK\_B
+   * - I2C\_CAM\_SDA / CSI\_TX\_N
+     - C3
+     - I2C2\_SDA\_M1
+   * - I2C\_CAM\_SCL / CSI\_TX\_P
+     - C4
+     - I2C2\_SCL\_M1
+   * - CAM\_PWR / GPIO\_C\_6
+     - G3
+     - CAMERAB\_PDN\_L
+   * - CAM\_RST# / GPIO\_C\_7
+     - G4
+     - CAMERAB\_RST\_L
+
+Display eDP
+~~~~~~~~~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - eDP\_A\_LANE0\_P
+     - A30
+     - EDP\_TX\_D0P
+   * - eDP\_A\_LANE0\_N
+     - A31
+     - EDP\_TX\_D0N
+   * - eDP\_A\_LANE1\_P
+     - B31
+     - EDP\_TX\_D1P
+   * - eDP\_A\_LANE1\_N
+     - B32
+     - EDP\_TX\_D1N
+   * - eDP\_A\_LANE2\_P
+     - A33
+     - EDP\_TX\_D2P
+   * - eDP\_A\_LANE2\_N
+     - A34
+     - EDP\_TX\_D2N
+   * - eDP\_A\_LANE3\_P
+     - B34
+     - EDP\_TX\_D3P
+   * - eDP\_A\_LANE3\_N
+     - B35
+     - EDP\_TX\_D3N
+   * - eDP\_A\_AUX\_P
+     - C33
+     - EDP\_TX\_AUXP
+   * - eDP\_A\_AUX\_N
+     - C34
+     - EDP\_TX\_AUXN
+   * - eDP\_A\_AUX\_SEL
+     - D32
+     - NC
+   * - eDP\_A\_BL\_HPD
+     - D33
+     - NC
+   * - eDP\_A\_BL\_EN
+     - D31
+     - GPIO3\_C6
+   * - eDP\_A\_BL\_PWM
+     - C31
+     - eDP\_BL\_PWM
+   * - Others
+     - Others
+     - NC
+
+Display LVDS
+~~~~~~~~~~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - LVDS\_I2C\_CLK
+     - AM11
+     - NC
+   * - LVDS\_I2C\_DAT
+     - AM12
+     - NC
+   * - LVDS\_VDD\_EN
+     - AN14
+     - GPIO4\_B6
+   * - LVDS\_BL\_PWM
+     - AN22
+     - LCD\_BL\_PWM
+   * - LVDS\_BL\_EN
+     - AN23
+     - GPIO0\_D5
+   * - LVDS\_A\_CLK\_P
+     - AN13
+     - LVDS\_TX0\_CLKP
+   * - LVDS\_A\_CLK\_N
+     - AN12
+     - LVDS\_TX0\_CLKN
+   * - LVDS\_A\_LANE0\_P
+     - AP18
+     - LVDS\_TX0\_D0P
+   * - LVDS\_A\_LANE0\_N
+     - AP17
+     - LVDS\_TX0\_D0N
+   * - LVDS\_A\_LANE1\_P
+     - AR16
+     - LVDS\_TX0\_D1P
+   * - LVDS\_A\_LANE1\_N
+     - AR15
+     - LVDS\_TX0\_D1N
+   * - LVDS\_A\_LANE2\_P
+     - AP15
+     - LVDS\_TX0\_D2P
+   * - LVDS\_A\_LANE2\_N
+     - AP14
+     - LVDS\_TX0\_D2N
+   * - LVDS\_A\_LANE3\_P
+     - AP12
+     - LVDS\_TX0\_D3P
+   * - LVDS\_A\_LANE3\_N
+     - AP11
+     - LVDS\_TX0\_D3N
+   * - Others
+     - Others
+     - NC
+
+Reserved
+~~~~~~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - RESERVED
+     - Y13
+     - ETH1\_REFCLKO\_25M\_M0
+   * - RESERVED
+     - Y14
+     - GMAC1\_MCLKINOUT\_M0
+   * - RESERVED
+     - AM7
+     - HDMI\_TXCLKP\_PORT
+   * - RESERVED
+     - AM8
+     - HDMI\_TXCLKN\_PORT
+   * - RESERVED
+     - AM9
+     - HDMI\_TX\_HPDIN
+   * - RESERVED
+     - AM10
+     - HDMI\_CEC\_M0
+   * - RESERVED
+     - AM23
+     - HDMI\_TX\_SDA
+   * - RESERVED
+     - AM24
+     - HDMI\_TX\_SCL
+   * - RESERVED
+     - AL3
+     - HDMI\_TX2P\_PORT
+   * - RESERVED
+     - AL4
+     - HDMI\_TX2N\_PORT
+   * - RESERVED
+     - AM3
+     - HDMI\_TX1P\_PORT
+   * - RESERVED
+     - AM4
+     - HDMI\_TX1N\_PORT
+   * - RESERVED
+     - AM5
+     - HDMI\_TX0P\_PORT
+   * - RESERVED
+     - AM6
+     - HDMI\_TX0N\_PORT
+   * - Others
+     - Others
+     - NC
+
+Vendor Defined
+~~~~~~~~~~~~~~
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 30 35 35
+
+   * - Pin name（OSM Standard）
+     - Pin Designator（OSM Standard）
+     - Pin Definition（OSM\_RK3566）
+   * - VDC
+     - B22
+     - PMIC\_32KOUT\_WIFI
+   * - Others
+     - Others
+     - NC
+
+Bring-Up Notes
+--------------
+
+.. list-table::
+   :class: rk3566-osm-table
+   :header-rows: 1
+   :widths: 22 34 44
+
+   * - Module
+     - Related Signals
+     - Debug Notes
+   * - UART Debug
+     - UART\_CON\_RX / UART\_CON\_TX
+     - Use the debug UART pins for early boot logs and kernel console
+       validation.
+   * - Ethernet
+     - GMAC1 RGMII / MDIO / MDC
+     - Validate link state, DHCP/static IP, ping, and throughput after carrier
+       board bring-up.
+   * - USB
+     - USB2.0 OTG, USB2.0 Host, USB3.0 Host
+     - Check VBUS control, device enumeration, mass storage, and ADB where
+       applicable.
+   * - Display
+     - MIPI DSI, LVDS, eDP, HDMI-related reserved pins
+     - Confirm panel power, backlight enable, PWM, timing, and connector
+       mapping on the carrier board.
+   * - Camera
+     - MIPI CSI and camera I2C/MCLK/control pins
+     - Validate sensor power, reset, MCLK, I2C probing, and frame capture.
+   * - Storage
+     - eMMC onboard, SDIO\_A/SDIO\_B interfaces
+     - Verify boot storage, removable card detection, and block device nodes.
+
