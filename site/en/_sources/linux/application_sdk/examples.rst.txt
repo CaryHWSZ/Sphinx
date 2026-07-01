@@ -1,7 +1,7 @@
-Sample Applications
-===================
+Integration Examples
+====================
 
-SDK sample applications should meet three requirements:
+SDK integration examples should meet three requirements:
 
 - They can be built independently.
 - They only depend on public headers and public libraries.

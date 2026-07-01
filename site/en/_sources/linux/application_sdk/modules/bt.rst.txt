@@ -1,9 +1,9 @@
-Bluetooth API Reference
-=======================
+Bluetooth
+=========
 
-This page is rendered from Doxygen XML through Breathe. Each exported
-SDK header is expanded separately so that public declarations, type
-definitions, and comments are not missed during manual editing.
+The Bluetooth SDK exposes adapter lifecycle control, local adapter status, device discovery, pairing, connection management, and GATT-related public types for product applications.
+
+Use this module to integrate Bluetooth features through the HETOS service interface while keeping controller and stack details isolated from the application layer.
 
 Exported Headers
 ----------------
@@ -12,28 +12,2834 @@ Exported Headers
    :header-rows: 1
 
    * - SDK Header
-     - Source Header
    * - ``bt/het_bt.h``
-     - ``D:\hgfs\public_hetos\utility\bt\client\include\het_bt.h``
    * - ``bt/het_bt_gatt.h``
-     - ``D:\hgfs\public_hetos\utility\bt\client\include\het_bt_gatt.h``
    * - ``bt/het_bt_types.h``
-     - ``D:\hgfs\public_hetos\utility\bt\client\include\het_bt_types.h``
 
 bt/het_bt.h
 -----------
 
-.. doxygenfile:: het_bt.h
-   :project: hetos_sdk
+.. container:: hetos-api-section hetos-api-section-description
+
+   .. rubric:: Description
+
+   HetOS Bluetooth APP API
+
+.. container:: hetos-api-section hetos-api-section-details
+
+   .. rubric:: Details
+
+   This header exposes the normal product-APP Bluetooth API: synchronous
+   snapshot getters, request-style control APIs, and typed callbacks for
+   asynchronous state changes.
+
+.. container:: hetos-api-section hetos-api-section-warning
+
+   .. warning::
+
+      All callbacks registered by het\_bt\_init() are invoked on the Bluetooth client event thread. Do not block in callbacks; copy required data and post work to the APP/UI thread.
+
+Functions
+^^^^^^^^^
+
+.. _hetos-sdk-bt-function-het-bt-init:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_init(const :ref:`het_bt_callbacks_t <hetos-sdk-bt-data-type-het-bt-callbacks-t>` \*callbacks, void \*user\_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Initialize the Bluetooth client
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Connects to the Bluetooth system service and optionally starts the event
+         subscription thread when callbacks are provided.
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         If callbacks->ready is set, readiness status is delivered through
+         callbacks.ready after the event subscription is active. Other callbacks are
+         enabled according to the non-NULL members in het\_bt\_callbacks\_t.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         Does not itself create an adapter/device event. It may deliver the initial
+         ready callback with status HET\_BT\_STATUS\_OK.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``callbacks``
+              - const :ref:`het_bt_callbacks_t <hetos-sdk-bt-data-type-het-bt-callbacks-t>` \*
+              - in
+              - Optional callback table. NULL is valid for tools that only use synchronous snapshot APIs.
+            * - ``user_data``
+              - void \*
+              - in
+              - User pointer passed back to every callback.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 on success; negative errno/service code on failure.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Do not call het\_bt\_init() repeatedly without het\_bt\_deinit().
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Callback payload pointers are only valid during the callback.
+
+.. _hetos-sdk-bt-function-het-bt-deinit:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_deinit(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Release Bluetooth client resources
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Unregisters normal and diagnostic callbacks and stops the event thread owned
+         by this process.
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         No callback is intentionally delivered by this function.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         No public Bluetooth event is generated.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 on success; negative errno/service code on failure.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Do not call from inside a Bluetooth callback if the implementation may need to join the event thread. Prefer posting deinit work to another thread.
+
+.. _hetos-sdk-bt-function-het-bt-get-adapter-status:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_get\_adapter\_status(:ref:`het_bt_adapter_status_t <hetos-sdk-bt-data-type-het-bt-adapter-status-t>` \*status);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get adapter status snapshot
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Returns the public adapter view: lifecycle state, scan mode, local address
+         and local name. Product apps should use this public view instead of relying
+         on implementation-owned controller details.
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         This is a synchronous getter and does not trigger callbacks.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         No event is generated. Future state changes are reported through
+         callbacks.adapter\_state\_changed and callbacks.adapter\_properties\_changed.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``status``
+              - :ref:`het_bt_adapter_status_t <hetos-sdk-bt-data-type-het-bt-adapter-status-t>` \*
+              - out
+              - Receives the adapter snapshot. Must not be NULL.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 on success; negative errno/service code on failure.
+
+.. _hetos-sdk-bt-function-het-bt-set-enabled:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_set\_enabled(bool enabled);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Enable or disable the Bluetooth adapter
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Requests the adapter lifecycle state to become ON or OFF.
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         Completion is reported through callbacks.adapter\_state\_changed.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         callbacks.adapter\_state\_changed carries het\_bt\_adapter\_state\_event\_t with
+         HET\_BT\_ADAPTER\_STATE\_ON or HET\_BT\_ADAPTER\_STATE\_OFF. If disabling clears
+         visibility, callbacks.adapter\_properties\_changed may also be delivered with
+         HET\_BT\_ADAPTER\_CHANGE\_SCAN\_MODE.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``enabled``
+              - bool
+              - in
+              - true to enable Bluetooth; false to disable Bluetooth.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 if the request is accepted or already satisfied; negative errno/service code if rejected.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            A return value of 0 does not mean the adapter has already changed state; wait for callbacks.adapter\_state\_changed or poll het\_bt\_get\_adapter\_status().
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Disabling Bluetooth may disconnect devices and clear transient pairing requests.
+
+.. _hetos-sdk-bt-function-het-bt-set-discoverable:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_set\_discoverable(bool discoverable);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Set adapter discoverable scan mode
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Requests scan mode CONNECTABLE or CONNECTABLE\_DISCOVERABLE. When
+         discoverable is false and Bluetooth is enabled, the adapter remains
+         connectable but not discoverable.
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         Completion is reported through callbacks.adapter\_properties\_changed.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         callbacks.adapter\_properties\_changed carries
+         HET\_BT\_ADAPTER\_CHANGE\_SCAN\_MODE in changed\_fields.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``discoverable``
+              - bool
+              - in
+              - true for CONNECTABLE\_DISCOVERABLE; false for CONNECTABLE.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 if the request is accepted or already satisfied; negative errno/service code if rejected.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            This is not discovery. It controls whether this adapter is visible to other devices. Use het\_bt\_start\_discovery() to scan for remote devices.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            If Bluetooth is OFF, the public scan mode is HET\_BT\_ADAPTER\_SCAN\_MODE\_NONE.
+
+.. _hetos-sdk-bt-function-het-bt-start-discovery:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_start\_discovery(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Start remote device discovery
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Starts a discovery session and refreshes the current discovered-device list.
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         callbacks.discovery\_state\_changed reports HET\_BT\_DISCOVERY\_EVENT\_STARTED.
+         callbacks.device reports HET\_BT\_DEVICE\_EVENT\_FOUND for visible devices.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         HET\_BT\_DISCOVERY\_EVENT\_STARTED and zero or more
+         HET\_BT\_DEVICE\_EVENT\_FOUND events.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 if the request is accepted or discovery is already active; negative errno/service code if rejected.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Discovery is asynchronous. Use het\_bt\_get\_discovered\_devices() to read the current scan-session snapshot.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Discovery may temporarily interfere with reconnect policy on some controllers.
+
+.. _hetos-sdk-bt-function-het-bt-stop-discovery:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_stop\_discovery(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Stop remote device discovery
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         callbacks.discovery\_state\_changed reports HET\_BT\_DISCOVERY\_EVENT\_FINISHED.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         HET\_BT\_DISCOVERY\_EVENT\_FINISHED.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 if the request is accepted or discovery is already stopped; negative errno/service code if rejected.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Device results already reported in this discovery session remain available through het\_bt\_get\_discovered\_devices() until the service starts a new session or clears its cache.
+
+.. _hetos-sdk-bt-function-het-bt-get-discovered-devices:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_get\_discovered\_devices(:ref:`het_bt_device_list_t <hetos-sdk-bt-data-type-het-bt-device-list-t>` \*devices);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get discovered devices snapshot
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Returns the current discovery-session list in a fixed-capacity array.
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         This getter only reads the current discovery-session snapshot and does not
+         trigger callbacks. The snapshot is populated by a discovery session started
+         with het\_bt\_start\_discovery(): discovery start/finish is reported through
+         callbacks.discovery\_state\_changed, and devices found or updated during that
+         session are reported through callbacks.device.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         No event is generated.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``devices``
+              - :ref:`het_bt_device_list_t <hetos-sdk-bt-data-type-het-bt-device-list-t>` \*
+              - out
+              - Receives the discovered-device list. Must not be NULL.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 on success; -ENOSPC if the service had more devices than the public array can hold but the returned prefix is valid; otherwise negative errno/service code.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            The list is a snapshot, not an iterator and not a live view. Re-query after receiving device events if the UI needs current data.
+
+.. _hetos-sdk-bt-function-het-bt-get-bonded-devices:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_get\_bonded\_devices(:ref:`het_bt_device_list_t <hetos-sdk-bt-data-type-het-bt-device-list-t>` \*devices);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get bonded devices snapshot
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         This getter does not trigger callbacks. Bond changes arrive through
+         callbacks.device with HET\_BT\_DEVICE\_EVENT\_BOND\_CHANGED.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         No event is generated.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``devices``
+              - :ref:`het_bt_device_list_t <hetos-sdk-bt-data-type-het-bt-device-list-t>` \*
+              - out
+              - Receives the bonded-device list. Must not be NULL.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 on success; -ENOSPC if the service had more devices than the public array can hold but the returned prefix is valid; otherwise negative errno/service code.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Treat this as a snapshot list. Do not keep array indexes as persistent device identity; use Bluetooth address.
+
+.. _hetos-sdk-bt-function-het-bt-get-device:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_get\_device(const char \*address, :ref:`het_bt_device_t <hetos-sdk-bt-data-type-het-bt-device-t>` \*device);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get one device snapshot
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         This getter does not trigger callbacks. Device changes arrive through
+         callbacks.device.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         No event is generated.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``address``
+              - const char \*
+              - in
+              - Bluetooth address, for example "01:23:45:67:89:AB".
+            * - ``device``
+              - :ref:`het_bt_device_t <hetos-sdk-bt-data-type-het-bt-device-t>` \*
+              - out
+              - Receives the device snapshot. Must not be NULL.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 on success; negative errno/service code on failure.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Callback device events already carry a device snapshot, but this getter is still useful when the APP needs to refresh state after handling an event or before entering a view.
+
+.. _hetos-sdk-bt-function-het-bt-set-device-alias:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_set\_device\_alias(const char \*address, const char \*alias);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Set device alias
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         A later callbacks.device may be delivered if the device snapshot changes.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         May produce HET\_BT\_DEVICE\_EVENT\_FOUND or another device update carrying the
+         new alias context, depending on service state.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``address``
+              - const char \*
+              - in
+              - Remote Bluetooth address.
+            * - ``alias``
+              - const char \*
+              - in
+              - User-visible alias. Empty string clears or sets an empty alias according to service policy.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 if accepted; negative errno/service code if rejected.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Do not assume alias is immediately visible after return. Re-query het\_bt\_get\_device() after the device callback if exact UI state matters.
+
+.. _hetos-sdk-bt-function-het-bt-pair:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_pair(const char \*address);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Start bonding with a remote device
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         callbacks.pairing reports UI requests such as
+         HET\_BT\_PAIRING\_EVENT\_REQUEST\_PIN, HET\_BT\_PAIRING\_EVENT\_REQUEST\_PASSKEY,
+         HET\_BT\_PAIRING\_EVENT\_REQUEST\_CONFIRMATION or
+         HET\_BT\_PAIRING\_EVENT\_AUTHORIZE\_SERVICE. Final bond result is reported
+         through callbacks.device with HET\_BT\_DEVICE\_EVENT\_BOND\_CHANGED.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         May produce HET\_BT\_PAIRING\_EVENT\_\* events, HET\_BT\_PAIRING\_EVENT\_CLEARED, and
+         HET\_BT\_DEVICE\_EVENT\_BOND\_CHANGED.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``address``
+              - const char \*
+              - in
+              - Remote Bluetooth address.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 if the request is accepted or already satisfied; negative errno/service code if rejected.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Pairing request\_id is process-local. Reply from the same process that received callbacks.pairing.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Pairing success is not reported by callbacks.pairing; check callbacks.device and event->device.bond\_state.
+
+.. _hetos-sdk-bt-function-het-bt-unpair:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_unpair(const char \*address);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Remove bonding for a remote device
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         callbacks.device reports HET\_BT\_DEVICE\_EVENT\_BOND\_CHANGED when bond state
+         becomes HET\_BT\_BOND\_STATE\_NONE. A device removal event may also be delivered
+         if the service removes the cached device.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         HET\_BT\_DEVICE\_EVENT\_BOND\_CHANGED and possibly HET\_BT\_DEVICE\_EVENT\_REMOVED.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``address``
+              - const char \*
+              - in
+              - Remote Bluetooth address.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 if the request is accepted or already satisfied; negative errno/service code if rejected.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Removing a bond may disconnect active profiles.
+
+.. _hetos-sdk-bt-function-het-bt-connect:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_connect(const char \*address);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Connect classic/profile transport
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         The current product implementation uses this API to connect the local A2DP
+         Source profile to a remote Audio Sink, such as a Bluetooth speaker or
+         headset. Use het\_bt\_gatt\_connect() for BLE/GATT service access.
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         callbacks.device reports HET\_BT\_DEVICE\_EVENT\_PROFILE\_CHANGED as profiles
+         connect. Request failures are reported by the return value or typed callback
+         status when a completion event is available.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         HET\_BT\_DEVICE\_EVENT\_PROFILE\_CHANGED with changed\_profiles set to the affected
+         profile mask.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``address``
+              - const char \*
+              - in
+              - Remote Bluetooth address.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 if the request is accepted or already satisfied; negative errno/service code if rejected.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            A successful request does not guarantee an immediately usable audio route. For A2DP Source playback, wait until hetosaudiod reports that its BT\_A2DP output route is available before starting playback.
+
+.. _hetos-sdk-bt-function-het-bt-disconnect:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_disconnect(const char \*address);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Disconnect classic/profile transport
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         callbacks.device reports HET\_BT\_DEVICE\_EVENT\_PROFILE\_CHANGED as profiles
+         disconnect.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         HET\_BT\_DEVICE\_EVENT\_PROFILE\_CHANGED with changed\_profiles set to the affected
+         profile mask.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``address``
+              - const char \*
+              - in
+              - Remote Bluetooth address.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 if the request is accepted or already satisfied; negative errno/service code if rejected.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            This disconnects app-visible profile state; it is not the same as removing the bond. Use het\_bt\_unpair() to remove bonding.
 
 bt/het_bt_gatt.h
 ----------------
 
-.. doxygenfile:: het_bt_gatt.h
-   :project: hetos_sdk
+.. container:: hetos-api-section hetos-api-section-description
+
+   .. rubric:: Description
+
+   HetOS Bluetooth GATT APP API
+
+.. container:: hetos-api-section hetos-api-section-details
+
+   .. rubric:: Details
+
+   The GATT API flow is: connect by device address, wait for services-ready,
+   query service/characteristic snapshots, then operate by app-facing handles.
+
+.. container:: hetos-api-section hetos-api-section-warning
+
+   .. warning::
+
+      Handles are cache tokens, not internal object identifiers or persistent storage IDs. Reacquire handles after reconnect or services-ready events.
+
+Functions
+^^^^^^^^^
+
+.. _hetos-sdk-bt-function-het-bt-gatt-connect:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_gatt\_connect(const char \*address);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Connect the BLE/GATT path
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         The address selects the remote device. After the link is ready and services
+         are resolved, the APP receives HET\_BT\_GATT\_EVENT\_SERVICES\_READY.
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         callbacks.gatt reports HET\_BT\_GATT\_EVENT\_SERVICES\_READY. Pairing may be
+         requested through callbacks.pairing if the device requires authentication.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         HET\_BT\_GATT\_EVENT\_SERVICES\_READY on success. Authentication flows may also
+         produce HET\_BT\_PAIRING\_EVENT\_\* and HET\_BT\_DEVICE\_EVENT\_BOND\_CHANGED.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``address``
+              - const char \*
+              - in
+              - Remote Bluetooth address.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 if the request is accepted or already satisfied; negative errno/service code if rejected.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            A return value of 0 means the request was accepted, not that services are ready. Wait for HET\_BT\_GATT\_EVENT\_SERVICES\_READY before calling service/characteristic getters.
+
+.. _hetos-sdk-bt-function-het-bt-gatt-disconnect:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_gatt\_disconnect(const char \*address);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Disconnect the BLE/GATT path
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         callbacks.device may report HET\_BT\_DEVICE\_EVENT\_PROFILE\_CHANGED for the GATT
+         profile state. callbacks.gatt is not guaranteed for disconnect completion.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         May produce HET\_BT\_DEVICE\_EVENT\_PROFILE\_CHANGED with HET\_BT\_PROFILE\_GATT in
+         changed\_profiles.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``address``
+              - const char \*
+              - in
+              - Remote Bluetooth address.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 if the request is accepted or already satisfied; negative errno/service code if rejected.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Cached handles for this device should be considered stale after disconnect.
+
+.. _hetos-sdk-bt-function-het-bt-gatt-get-services:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_gatt\_get\_services(const char \*address, :ref:`het_bt_gatt_service_list_t <hetos-sdk-bt-data-type-het-bt-gatt-service-list-t>` \*services);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get GATT service snapshot
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         This getter does not trigger callbacks. Call after callbacks.gatt delivers
+         HET\_BT\_GATT\_EVENT\_SERVICES\_READY.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         No event is generated.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``address``
+              - const char \*
+              - in
+              - Remote Bluetooth address.
+            * - ``services``
+              - :ref:`het_bt_gatt_service_list_t <hetos-sdk-bt-data-type-het-bt-gatt-service-list-t>` \*
+              - out
+              - Receives the service list. Must not be NULL.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 on success; -ENOSPC if the service list was truncated but the returned prefix is valid; otherwise negative errno/service code.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Calling before services are ready may return an empty list or a service error.
+
+.. _hetos-sdk-bt-function-het-bt-gatt-get-characteristics:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_gatt\_get\_characteristics(:ref:`het_bt_gatt_attr_handle_t <hetos-sdk-bt-data-type-het-bt-gatt-attr-handle-t>` service\_handle, :ref:`het_bt_gatt_characteristic_list_t <hetos-sdk-bt-data-type-het-bt-gatt-characteristic-list-t>` \*characteristics);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get characteristics under a service
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         This getter does not trigger callbacks.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         No event is generated.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``service_handle``
+              - :ref:`het_bt_gatt_attr_handle_t <hetos-sdk-bt-data-type-het-bt-gatt-attr-handle-t>`
+              - in
+              - Service handle from het\_bt\_gatt\_get\_services().
+            * - ``characteristics``
+              - :ref:`het_bt_gatt_characteristic_list_t <hetos-sdk-bt-data-type-het-bt-gatt-characteristic-list-t>` \*
+              - out
+              - Receives the characteristic list. Must not be NULL.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 on success; -ENOSPC if the list was truncated but the returned prefix is valid; otherwise negative errno/service code.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            service\_handle must belong to the current cached GATT database. Reacquire it after reconnect.
+
+.. _hetos-sdk-bt-function-het-bt-gatt-read:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_gatt\_read(:ref:`het_bt_gatt_attr_handle_t <hetos-sdk-bt-data-type-het-bt-gatt-attr-handle-t>` characteristic\_handle);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Read a characteristic by handle
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         Completion is reported through callbacks.gatt.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         callbacks.gatt carries HET\_BT\_GATT\_EVENT\_READ\_COMPLETE. If a value is
+         present, event->value\_present is true and event->value is valid only during
+         the callback.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``characteristic_handle``
+              - :ref:`het_bt_gatt_attr_handle_t <hetos-sdk-bt-data-type-het-bt-gatt-attr-handle-t>`
+              - in
+              - Characteristic handle from the current cache.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 if the request is accepted; negative errno/service code if rejected.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            A return value of 0 means the read was queued, not completed.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Reading a protected characteristic may trigger callbacks.pairing.
+
+.. _hetos-sdk-bt-function-het-bt-gatt-write:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_gatt\_write(:ref:`het_bt_gatt_attr_handle_t <hetos-sdk-bt-data-type-het-bt-gatt-attr-handle-t>` characteristic\_handle, :ref:`het_bt_byte_view_t <hetos-sdk-bt-data-type-het-bt-byte-view-t>` value, :ref:`het_bt_gatt_write_mode_t <hetos-sdk-bt-data-type-het-bt-gatt-write-mode-t>` mode);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Write a characteristic by handle
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         Completion is reported through callbacks.gatt.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         callbacks.gatt carries HET\_BT\_GATT\_EVENT\_WRITE\_COMPLETE.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``characteristic_handle``
+              - :ref:`het_bt_gatt_attr_handle_t <hetos-sdk-bt-data-type-het-bt-gatt-attr-handle-t>`
+              - in
+              - Characteristic handle from the current cache.
+            * - ``value``
+              - :ref:`het_bt_byte_view_t <hetos-sdk-bt-data-type-het-bt-byte-view-t>`
+              - in
+              - Byte view to write. value.data may be NULL only when value.len is 0.
+            * - ``mode``
+              - :ref:`het_bt_gatt_write_mode_t <hetos-sdk-bt-data-type-het-bt-gatt-write-mode-t>`
+              - in
+              - Write mode.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 if the request is accepted; negative errno/service code if rejected.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            HET\_BT\_GATT\_WRITE\_COMMAND maps to write-without-response. Some devices do not report a reliable remote completion for command writes.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Do not free or modify stack data before this function returns. The library copies the bytes during request construction.
+
+.. _hetos-sdk-bt-function-het-bt-gatt-set-notification:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_bt\_gatt\_set\_notification(:ref:`het_bt_gatt_attr_handle_t <hetos-sdk-bt-data-type-het-bt-gatt-attr-handle-t>` characteristic\_handle, bool enable);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Enable or disable characteristic notification
+
+      .. container:: hetos-api-section hetos-api-section-callbacks
+
+         .. rubric:: Callbacks
+
+         Notify state completion and incoming values are reported through
+         callbacks.gatt.
+
+      .. container:: hetos-api-section hetos-api-section-events
+
+         .. rubric:: Events
+
+         HET\_BT\_GATT\_EVENT\_NOTIFY\_CHANGED reports notify state. Incoming remote
+         updates use HET\_BT\_GATT\_EVENT\_VALUE\_CHANGED.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``characteristic_handle``
+              - :ref:`het_bt_gatt_attr_handle_t <hetos-sdk-bt-data-type-het-bt-gatt-attr-handle-t>`
+              - in
+              - Characteristic handle from the current cache.
+            * - ``enable``
+              - bool
+              - in
+              - true to enable notifications/indications; false to disable.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 if the request is accepted; negative errno/service code if rejected.
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Enable notification only after services are ready and the characteristic properties include HET\_BT\_GATT\_PROP\_NOTIFY or HET\_BT\_GATT\_PROP\_INDICATE.
 
 bt/het_bt_types.h
 -----------------
 
-.. doxygenfile:: het_bt_types.h
-   :project: hetos_sdk
+.. container:: hetos-api-section hetos-api-section-description
+
+   .. rubric:: Description
+
+   Common public Bluetooth types
+
+.. container:: hetos-api-section hetos-api-section-details
+
+   .. rubric:: Details
+
+   This file defines the APP-visible data model shared by het\_bt.h,
+   het\_bt\_gatt.h, het\_bt\_pairing.h and het\_bt\_diagnostic.h. The types are kept
+   small on purpose: APP code sees public states, snapshots and typed events,
+   not implementation details or service-private structures.
+
+.. container:: hetos-api-section hetos-api-section-warning
+
+   .. warning::
+
+      Callback payload pointers and byte views are valid only during the callback that delivers them.
+
+Macros
+^^^^^^
+
+.. _hetos-sdk-bt-macro-het-bt-max-addr-len:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_BT\_MAX\_ADDR\_LEN
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_BT_MAX_ADDR_LEN 18
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum Bluetooth address string length including NUL
+
+.. _hetos-sdk-bt-macro-het-bt-max-name-len:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_BT\_MAX\_NAME\_LEN
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_BT_MAX_NAME_LEN 64
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum local or remote name length including NUL
+
+.. _hetos-sdk-bt-macro-het-bt-max-alias-len:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_BT\_MAX\_ALIAS\_LEN
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_BT_MAX_ALIAS_LEN 64
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum alias length including NUL
+
+.. _hetos-sdk-bt-macro-het-bt-max-device-num:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_BT\_MAX\_DEVICE\_NUM
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_BT_MAX_DEVICE_NUM 64
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum devices returned by one snapshot
+
+.. _hetos-sdk-bt-macro-het-bt-max-uuid-len:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_BT\_MAX\_UUID\_LEN
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_BT_MAX_UUID_LEN 40
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum UUID string length including NUL
+
+.. _hetos-sdk-bt-macro-het-bt-max-pin-len:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_BT\_MAX\_PIN\_LEN
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_BT_MAX_PIN_LEN 17
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum PIN string length including NUL
+
+.. _hetos-sdk-bt-macro-het-bt-max-gatt-service-num:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_BT\_MAX\_GATT\_SERVICE\_NUM
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_BT_MAX_GATT_SERVICE_NUM 32
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum GATT services returned by one snapshot
+
+.. _hetos-sdk-bt-macro-het-bt-max-gatt-characteristic-num:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_BT\_MAX\_GATT\_CHARACTERISTIC\_NUM
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_BT_MAX_GATT_CHARACTERISTIC_NUM 64
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum GATT characteristics returned by one snapshot
+
+.. _hetos-sdk-bt-macro-het-bt-max-gatt-value-len:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_BT\_MAX\_GATT\_VALUE\_LEN
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_BT_MAX_GATT_VALUE_LEN 512
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum GATT value bytes carried by callback
+
+Data Types
+^^^^^^^^^^
+
+.. _hetos-sdk-bt-data-type-het-bt-status-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_status\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum {
+             HET_BT_STATUS_OK = 0,                 /**< Success */
+             HET_BT_STATUS_UNKNOWN = -1,           /**< Unknown failure */
+             HET_BT_STATUS_BUSY = -2,              /**< Service or controller is busy */
+             HET_BT_STATUS_TIMEOUT = -3,           /**< Operation timed out */
+             HET_BT_STATUS_AUTH_FAILED = -4,       /**< Authentication failed */
+             HET_BT_STATUS_REJECTED = -5,          /**< Request rejected */
+             HET_BT_STATUS_NOT_SUPPORTED = -6,     /**< Feature not supported */
+             HET_BT_STATUS_SYSTEM_ERROR = -7,      /**< System or service error */
+             HET_BT_STATUS_NOT_READY = -8,         /**< Adapter or service not ready */
+             HET_BT_STATUS_NOT_FOUND = -9,         /**< Requested object not found */
+             HET_BT_STATUS_INVALID_ARGUMENT = -10, /**< Invalid argument */
+             HET_BT_STATUS_ALREADY_EXISTS = -11,   /**< Object already exists */
+             HET_BT_STATUS_TRANSPORT_ERROR = -12   /**< Service transport error */
+         } het_bt_status_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Public status values
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         API functions return 0 on success or a negative errno/service code. Callback
+         payloads use this enum to report asynchronous completion or failure.
+
+.. _hetos-sdk-bt-data-type-het-bt-adapter-state-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_adapter\_state\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum {
+             HET_BT_ADAPTER_STATE_OFF = 0,     /**< Adapter is off */
+             HET_BT_ADAPTER_STATE_TURNING_ON,  /**< Adapter is turning on */
+             HET_BT_ADAPTER_STATE_ON,          /**< Adapter is on */
+             HET_BT_ADAPTER_STATE_TURNING_OFF  /**< Adapter is turning off */
+         } het_bt_adapter_state_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Adapter lifecycle state
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Reported by het\_bt\_get\_adapter\_status() and callbacks.adapter\_state\_changed.
+
+.. _hetos-sdk-bt-data-type-het-bt-adapter-scan-mode-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_adapter\_scan\_mode\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum {
+             HET_BT_ADAPTER_SCAN_MODE_NONE = 0,                  /**< Not connectable/discoverable */
+             HET_BT_ADAPTER_SCAN_MODE_CONNECTABLE,               /**< Connectable, not discoverable */
+             HET_BT_ADAPTER_SCAN_MODE_CONNECTABLE_DISCOVERABLE   /**< Connectable and discoverable */
+         } het_bt_adapter_scan_mode_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Adapter scan mode
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         CONNECTABLE means remote bonded or addressed devices can connect, but this
+         adapter is not discoverable. CONNECTABLE\_DISCOVERABLE means connectable and
+         visible to remote discovery. NONE means Bluetooth is off from APP view.
+
+.. _hetos-sdk-bt-data-type-het-bt-device-type-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_device\_type\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum {
+             HET_BT_DEVICE_TYPE_UNKNOWN = 0, /**< Unknown */
+             HET_BT_DEVICE_TYPE_CLASSIC,     /**< BR/EDR classic device */
+             HET_BT_DEVICE_TYPE_LE,          /**< BLE device */
+             HET_BT_DEVICE_TYPE_DUAL         /**< Dual-mode device */
+         } het_bt_device_type_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Remote device type
+
+.. _hetos-sdk-bt-data-type-het-bt-connection-state-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_connection\_state\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum {
+             HET_BT_CONNECTION_STATE_DISCONNECTED = 0, /**< Disconnected */
+             HET_BT_CONNECTION_STATE_CONNECTING,       /**< Connecting */
+             HET_BT_CONNECTION_STATE_CONNECTED,        /**< Connected */
+             HET_BT_CONNECTION_STATE_DISCONNECTING     /**< Disconnecting */
+         } het_bt_connection_state_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Device or profile connection state
+
+.. _hetos-sdk-bt-data-type-het-bt-bond-state-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_bond\_state\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum {
+             HET_BT_BOND_STATE_NONE = 0, /**< Not bonded */
+             HET_BT_BOND_STATE_BONDING,  /**< Bonding in progress */
+             HET_BT_BOND_STATE_BONDED    /**< Bonded */
+         } het_bt_bond_state_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Bluetooth bond state
+
+.. _hetos-sdk-bt-data-type-het-bt-profile-mask-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_profile\_mask\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum {
+             HET_BT_PROFILE_NONE = 0,               /**< No profile */
+             HET_BT_PROFILE_A2DP_SOURCE = 1u << 0, /**< Local A2DP Source to remote Audio Sink */
+             HET_BT_PROFILE_HFP  = 1u << 1,         /**< HFP hands-free profile */
+             HET_BT_PROFILE_HID  = 1u << 2,         /**< HID profile */
+             HET_BT_PROFILE_SPP  = 1u << 3,         /**< SPP profile */
+             HET_BT_PROFILE_PAN  = 1u << 4,         /**< PAN profile */
+             HET_BT_PROFILE_GATT = 1u << 5          /**< GATT profile route */
+         } het_bt_profile_mask_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Bluetooth profile mask
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Combine values with bitwise OR. Device callbacks use changed\_profiles to
+         indicate affected profiles.
+
+.. _hetos-sdk-bt-data-type-het-bt-gatt-property-mask-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_gatt\_property\_mask\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum {
+             HET_BT_GATT_PROP_NONE = 0,                    /**< No property */
+             HET_BT_GATT_PROP_READ = 1u << 0,              /**< Read supported */
+             HET_BT_GATT_PROP_WRITE = 1u << 1,             /**< Write request supported */
+             HET_BT_GATT_PROP_WRITE_NO_RESPONSE = 1u << 2, /**< Write command supported */
+             HET_BT_GATT_PROP_NOTIFY = 1u << 3,            /**< Notify supported */
+             HET_BT_GATT_PROP_INDICATE = 1u << 4           /**< Indicate supported */
+         } het_bt_gatt_property_mask_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         GATT characteristic property mask
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Combine values with bitwise OR. For example:
+         HET\_BT\_GATT\_PROP\_READ \| HET\_BT\_GATT\_PROP\_NOTIFY.
+
+.. _hetos-sdk-bt-data-type-het-bt-gatt-write-mode-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_gatt\_write\_mode\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum {
+             HET_BT_GATT_WRITE_DEFAULT = 0, /**< Service default write type */
+             HET_BT_GATT_WRITE_REQUEST,     /**< Write request with response */
+             HET_BT_GATT_WRITE_COMMAND      /**< Write command without response */
+         } het_bt_gatt_write_mode_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         GATT write mode
+
+.. _hetos-sdk-bt-data-type-het-bt-byte-view-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_byte\_view\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             const uint8_t *data; /**< Byte pointer */
+             uint16_t len;        /**< Byte length */
+         } het_bt_byte_view_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Non-owning byte view
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            For callback values, data is valid only during the callback. For write APIs, data only needs to remain valid until the API returns.
+
+.. _hetos-sdk-bt-data-type-het-bt-adapter-status-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_adapter\_status\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             het_bt_adapter_state_t state;         /**< Lifecycle state */
+             het_bt_adapter_scan_mode_t scan_mode; /**< Adapter scan mode */
+             char address[HET_BT_MAX_ADDR_LEN];    /**< Local adapter address */
+             char name[HET_BT_MAX_NAME_LEN];       /**< Local adapter name */
+         } het_bt_adapter_status_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Public adapter status snapshot
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Returned by het\_bt\_get\_adapter\_status() and carried by
+         het\_bt\_adapter\_properties\_event\_t.
+
+.. _hetos-sdk-bt-data-type-het-bt-adapter-change-mask-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_adapter\_change\_mask\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum {
+             HET_BT_ADAPTER_CHANGE_NONE = 0,              /**< No field changed */
+             HET_BT_ADAPTER_CHANGE_STATE = 1u << 0,       /**< Lifecycle state changed */
+             HET_BT_ADAPTER_CHANGE_SCAN_MODE = 1u << 1,   /**< Scan mode changed */
+             HET_BT_ADAPTER_CHANGE_LOCAL_ADDRESS = 1u << 2, /**< Local address changed */
+             HET_BT_ADAPTER_CHANGE_LOCAL_NAME = 1u << 3,  /**< Local name changed */
+             HET_BT_ADAPTER_CHANGE_ALL = HET_BT_ADAPTER_CHANGE_STATE |
+                                         HET_BT_ADAPTER_CHANGE_SCAN_MODE |
+                                         HET_BT_ADAPTER_CHANGE_LOCAL_ADDRESS |
+                                         HET_BT_ADAPTER_CHANGE_LOCAL_NAME /**< All public adapter fields */
+         } het_bt_adapter_change_mask_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Adapter changed-field mask
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         HET\_BT\_ADAPTER\_CHANGE\_STATE is used by state events. Property events mask it
+         out and use only scan mode, local address and local name.
+
+.. _hetos-sdk-bt-data-type-het-bt-device-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_device\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             char address[HET_BT_MAX_ADDR_LEN];                 /**< Remote address */
+             char name[HET_BT_MAX_NAME_LEN];                    /**< Remote name */
+             char alias[HET_BT_MAX_ALIAS_LEN];                  /**< User-visible alias */
+             int16_t rssi;                                      /**< RSSI when known */
+             het_bt_device_type_t device_type;                  /**< Device type */
+             het_bt_bond_state_t bond_state;                    /**< Bond state */
+             het_bt_connection_state_t connection_state;        /**< Public connection state */
+             uint32_t supported_profiles;                       /**< Supported profile mask */
+             uint32_t connected_profiles;                       /**< Connected profile mask */
+         } het_bt_device_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Full public device snapshot
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Returned by device snapshot getters. Use address as stable identity.
+
+.. _hetos-sdk-bt-data-type-het-bt-adapter-state-event-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_adapter\_state\_event\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             het_bt_status_t status;             /**< Event status */
+             het_bt_adapter_state_t state;       /**< Current adapter state */
+         } het_bt_adapter_state_event_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Adapter lifecycle event
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Delivered by callbacks.adapter\_state\_changed. Typically produced by
+         het\_bt\_set\_enabled() or service-owned adapter state changes.
+
+.. _hetos-sdk-bt-data-type-het-bt-adapter-properties-event-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_adapter\_properties\_event\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             het_bt_status_t status;             /**< Event status */
+             het_bt_adapter_status_t current;    /**< Current adapter snapshot */
+             uint32_t changed_fields;            /**< Non-state het_bt_adapter_change_mask_t bits */
+         } het_bt_adapter_properties_event_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Adapter property event
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Delivered by callbacks.adapter\_properties\_changed. This event reports public
+         adapter properties only: scan mode, local address and local name.
+
+.. _hetos-sdk-bt-data-type-het-bt-discovery-event-type-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_discovery\_event\_type\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum {
+             HET_BT_DISCOVERY_EVENT_STARTED = 0, /**< Discovery started */
+             HET_BT_DISCOVERY_EVENT_FINISHED     /**< Discovery finished */
+         } het_bt_discovery_event_type_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Discovery event type
+
+.. _hetos-sdk-bt-data-type-het-bt-discovery-event-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_discovery\_event\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             het_bt_discovery_event_type_t type; /**< Started or finished */
+             het_bt_status_t status;             /**< Event status */
+         } het_bt_discovery_event_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Discovery state event
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Delivered by callbacks.discovery\_state\_changed. Device results are delivered
+         separately through callbacks.device.
+
+.. _hetos-sdk-bt-data-type-het-bt-device-event-type-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_device\_event\_type\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum {
+             HET_BT_DEVICE_EVENT_FOUND = 0,      /**< Device found or updated */
+             HET_BT_DEVICE_EVENT_REMOVED,        /**< Device removed from visible cache */
+             HET_BT_DEVICE_EVENT_BOND_CHANGED,   /**< Bond state changed */
+             HET_BT_DEVICE_EVENT_PROFILE_CHANGED /**< Profile connection state changed */
+         } het_bt_device_event_type_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Device event type
+
+.. _hetos-sdk-bt-data-type-het-bt-device-event-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_device\_event\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             het_bt_device_event_type_t type; /**< Device event type */
+             het_bt_status_t status;          /**< Event status */
+             het_bt_device_t device;          /**< Device snapshot */
+             uint32_t changed_profiles;       /**< Affected profiles for PROFILE_CHANGED */
+         } het_bt_device_event_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Device event payload
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Delivered by callbacks.device. device is the current public snapshot for the
+         remote device when the event is emitted. changed\_profiles is event context
+         for HET\_BT\_DEVICE\_EVENT\_PROFILE\_CHANGED.
+
+.. _hetos-sdk-bt-data-type-het-bt-pairing-event-type-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_pairing\_event\_type\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum {
+             HET_BT_PAIRING_EVENT_NONE = 0,                 /**< No pairing event */
+             HET_BT_PAIRING_EVENT_REQUEST_PIN,              /**< APP should enter a PIN */
+             HET_BT_PAIRING_EVENT_DISPLAY_PIN,              /**< APP should display a PIN */
+             HET_BT_PAIRING_EVENT_REQUEST_PASSKEY,          /**< APP should enter a passkey */
+             HET_BT_PAIRING_EVENT_DISPLAY_PASSKEY,          /**< APP should display a passkey */
+             HET_BT_PAIRING_EVENT_REQUEST_CONFIRMATION,     /**< APP should confirm displayed value */
+             HET_BT_PAIRING_EVENT_REQUEST_AUTHORIZATION,    /**< APP should authorize pairing */
+             HET_BT_PAIRING_EVENT_AUTHORIZE_SERVICE,        /**< APP should authorize a service UUID */
+             HET_BT_PAIRING_EVENT_CLEARED                   /**< Current pairing request cleared */
+         } het_bt_pairing_event_type_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Pairing event type
+
+.. _hetos-sdk-bt-data-type-het-bt-pairing-event-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_pairing\_event\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             het_bt_pairing_event_type_t type;      /**< Pairing event type */
+             het_bt_status_t status;                /**< Event status */
+             uint32_t request_id;                   /**< Process-local reply token */
+             char address[HET_BT_MAX_ADDR_LEN];     /**< Remote address */
+             char display_value[HET_BT_MAX_PIN_LEN];/**< PIN/passkey text to display when applicable */
+             uint32_t passkey;                      /**< Numeric passkey when applicable */
+             uint16_t entered;                      /**< Entered digits count for display passkey */
+             char service_uuid[HET_BT_MAX_UUID_LEN];/**< Service UUID for authorization */
+         } het_bt_pairing_event_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Pairing event payload
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Delivered by callbacks.pairing. request\_id is required by het\_bt\_pairing\_\*()
+         reply APIs.
+
+.. _hetos-sdk-bt-data-type-het-bt-gatt-attr-handle-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_gatt\_attr\_handle\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef uint32_t het_bt_gatt_attr_handle_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         APP-facing GATT attribute handle
+
+      .. container:: hetos-api-section hetos-api-section-warning
+
+         .. warning::
+
+            Handles are valid only for the current cached GATT database.
+
+.. _hetos-sdk-bt-data-type-het-bt-gatt-service-info-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_gatt\_service\_info\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             het_bt_gatt_attr_handle_t handle; /**< Service handle */
+             char uuid[HET_BT_MAX_UUID_LEN];   /**< Service UUID */
+             bool primary;                     /**< Primary service flag */
+         } het_bt_gatt_service_info_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         GATT service information
+
+.. _hetos-sdk-bt-data-type-het-bt-gatt-characteristic-info-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_gatt\_characteristic\_info\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             het_bt_gatt_attr_handle_t handle;        /**< Characteristic handle */
+             char service_uuid[HET_BT_MAX_UUID_LEN];  /**< Parent service UUID */
+             char uuid[HET_BT_MAX_UUID_LEN];          /**< Characteristic UUID */
+             het_bt_gatt_property_mask_t properties;  /**< Property mask */
+             bool notifying;                          /**< Current notify state */
+             bool value_cached;                       /**< Service has cached value */
+         } het_bt_gatt_characteristic_info_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         GATT characteristic information
+
+.. _hetos-sdk-bt-data-type-het-bt-device-list-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_device\_list\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             uint16_t count;                                      /**< Number of valid entries */
+             het_bt_device_t devices[HET_BT_MAX_DEVICE_NUM];      /**< Device entries */
+         } het_bt_device_list_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Fixed-capacity device list snapshot
+
+.. _hetos-sdk-bt-data-type-het-bt-gatt-service-list-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_gatt\_service\_list\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             uint16_t count;                                              /**< Number of valid entries */
+             het_bt_gatt_service_info_t services[HET_BT_MAX_GATT_SERVICE_NUM]; /**< Service entries */
+         } het_bt_gatt_service_list_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Fixed-capacity GATT service list snapshot
+
+.. _hetos-sdk-bt-data-type-het-bt-gatt-characteristic-list-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_gatt\_characteristic\_list\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             uint16_t count; /**< Number of valid entries */
+             het_bt_gatt_characteristic_info_t characteristics[HET_BT_MAX_GATT_CHARACTERISTIC_NUM]; /**< Characteristic entries */
+         } het_bt_gatt_characteristic_list_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Fixed-capacity GATT characteristic list snapshot
+
+.. _hetos-sdk-bt-data-type-het-bt-gatt-event-type-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_gatt\_event\_type\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum {
+             HET_BT_GATT_EVENT_SERVICES_READY = 0, /**< Services resolved after connect */
+             HET_BT_GATT_EVENT_READ_COMPLETE,      /**< Read request completed */
+             HET_BT_GATT_EVENT_WRITE_COMPLETE,     /**< Write request completed */
+             HET_BT_GATT_EVENT_NOTIFY_CHANGED,     /**< Notify state changed */
+             HET_BT_GATT_EVENT_VALUE_CHANGED       /**< Remote value notification/indication */
+         } het_bt_gatt_event_type_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         GATT event type
+
+.. _hetos-sdk-bt-data-type-het-bt-gatt-event-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_gatt\_event\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             het_bt_gatt_event_type_t type;                 /**< GATT event type */
+             het_bt_status_t status;                        /**< Event status */
+             char address[HET_BT_MAX_ADDR_LEN];             /**< Remote address */
+             het_bt_gatt_attr_handle_t characteristic_handle; /**< Characteristic handle when applicable */
+             char service_uuid[HET_BT_MAX_UUID_LEN];        /**< Service UUID when known */
+             char characteristic_uuid[HET_BT_MAX_UUID_LEN]; /**< Characteristic UUID when known */
+             bool value_present;                            /**< true when value is present, even if len is 0 */
+             het_bt_byte_view_t value;                      /**< Value bytes, valid only during callback */
+             bool notify_enabled;                           /**< Notify state for NOTIFY_CHANGED */
+         } het_bt_gatt_event_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         GATT event payload
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Delivered by callbacks.gatt.
+
+.. _hetos-sdk-bt-data-type-het-bt-ready-callback-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_ready\_callback\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef void (*het_bt_ready_callback_t)(het_bt_status_t status, void *user_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Ready callback
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Triggered by het\_bt\_init() when event subscription is active.
+
+.. _hetos-sdk-bt-data-type-het-bt-adapter-state-changed-callback-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_adapter\_state\_changed\_callback\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef void (*het_bt_adapter_state_changed_callback_t)(const het_bt_adapter_state_event_t *event,
+                                                                 void *user_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Adapter lifecycle callback
+
+.. _hetos-sdk-bt-data-type-het-bt-adapter-properties-changed-callback-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_adapter\_properties\_changed\_callback\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef void (*het_bt_adapter_properties_changed_callback_t)(
+             const het_bt_adapter_properties_event_t *event,
+             void *user_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Adapter property callback
+
+.. _hetos-sdk-bt-data-type-het-bt-discovery-state-changed-callback-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_discovery\_state\_changed\_callback\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef void (*het_bt_discovery_state_changed_callback_t)(const het_bt_discovery_event_t *event,
+                                                                   void *user_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Discovery state callback
+
+.. _hetos-sdk-bt-data-type-het-bt-device-callback-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_device\_callback\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef void (*het_bt_device_callback_t)(const het_bt_device_event_t *event, void *user_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Device event callback
+
+.. _hetos-sdk-bt-data-type-het-bt-pairing-callback-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_pairing\_callback\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef void (*het_bt_pairing_callback_t)(const het_bt_pairing_event_t *event, void *user_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Pairing event callback
+
+.. _hetos-sdk-bt-data-type-het-bt-gatt-callback-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_gatt\_callback\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef void (*het_bt_gatt_callback_t)(const het_bt_gatt_event_t *event, void *user_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         GATT event callback
+
+.. _hetos-sdk-bt-data-type-het-bt-callbacks-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_bt\_callbacks\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct {
+             /**
+              * @brief hetosbtd became reachable and event subscription is active.
+              */
+             het_bt_ready_callback_t ready;
+         
+             /**
+              * @brief Adapter lifecycle state changed
+              *
+              * Usually triggered by het_bt_set_enabled() or service-owned adapter state
+              * changes. Carries het_bt_adapter_state_event_t.
+              *
+              */
+             het_bt_adapter_state_changed_callback_t adapter_state_changed;
+         
+             /**
+              * @brief Adapter public properties changed
+              *
+              * Reports scan mode, local address or local name changes. Check
+              * event->changed_fields.
+              *
+              */
+             het_bt_adapter_properties_changed_callback_t adapter_properties_changed;
+         
+             /**
+              * @brief Discovery started or finished
+              *
+              * Device results are delivered by device callback.
+              */
+             het_bt_discovery_state_changed_callback_t discovery_state_changed;
+         
+             /**
+              * @brief Device found/removed, bond changed or profile changed.
+              */
+             het_bt_device_callback_t device;
+         
+             /**
+              * @brief Pairing UI request/display/clear
+              *
+              * Pair completion is reported by device callback with
+              * HET_BT_DEVICE_EVENT_BOND_CHANGED.
+              *
+              */
+             het_bt_pairing_callback_t pairing;
+         
+             /**
+              * @brief GATT services/read/write/notify/value events.
+              */
+             het_bt_gatt_callback_t gatt;
+         
+         } het_bt_callbacks_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         APP callback table
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         All callbacks are optional. Register only callbacks the APP needs. They are
+         invoked on the Bluetooth client event thread, not on the APP main thread.

@@ -1,0 +1,83 @@
+MediaTek Yocto Build Guide
+==========================
+
+This page describes the HETOS Linux build baseline for MediaTek MT8365
+platforms. The MediaTek workflow uses Yocto as the primary build system and
+uses Genio platform flashing tools for target deployment.
+
+Repository Baseline
+-------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
+
+   * - Component
+     - Baseline
+   * - Yocto layer
+     - ``meta-het`` branch ``kirkstone-s3``
+   * - U-Boot
+     - ``het-mtk-2022.10``
+   * - Kernel
+     - ``het-BU1Coffee-mtk-v5.15``
+   * - mkimage
+     - ``main``
+   * - Flash tool
+     - ``genio-flash``
+
+Build Host
+----------
+
+Use the approved Ubuntu build server or an equivalent Linux build host with the
+Yocto dependency packages and ``repo`` tool installed. Keep the MTK workspace on
+a Linux filesystem and follow the project release note for branch selection.
+
+Download the MTK Yocto Project
+------------------------------
+
+Initialize and sync the MTK Yocto workspace according to the MT8365 release
+manifest delivered by the project. After the vendor layers are ready, clone the
+HETOS ``meta-het`` layer and switch it to the MTK Yocto branch.
+
+.. code-block:: bash
+
+   cd sources
+   git clone git@cewu.hetpm.szhittech.com:ControlTechLab/android_linux/het_linux/meta-het.git
+   cd meta-het
+   git checkout kirkstone-s3
+
+Build the System Image
+----------------------
+
+Generate the BitBake environment according to the MT8365 BSP release note, then
+build the HETOS image recipe.
+
+.. code-block:: bash
+
+   bitbake <het-mtk-image>
+
+Replace ``<het-mtk-image>`` with the image recipe delivered by the release
+package. The first online build downloads and compiles source packages and can
+take several hours.
+
+Generate the SDK
+----------------
+
+Generate the SDK from the selected image recipe:
+
+.. code-block:: bash
+
+   bitbake <het-mtk-image> -c populate_sdk
+
+Archive the SDK installer, build log, image list, and manifest revision with
+the release evidence.
+
+Standalone Build and Flashing
+-----------------------------
+
+Use standalone builds when validating U-Boot, kernel, FIT image, DTB, or boot
+asset changes. Flash the generated U-Boot or FIT image with the Genio platform
+flashing workflow according to the release note.
+
+For board asset changes, see :doc:`/linux/modifying_board_assets` and rebuild
+the modified component before flashing it to the target board.

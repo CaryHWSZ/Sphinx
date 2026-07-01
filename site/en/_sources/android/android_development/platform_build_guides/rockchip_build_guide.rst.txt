@@ -1,0 +1,256 @@
+Rockchip Build Guide
+====================
+
+This page describes the ``het_build.sh`` helper script used to build Rockchip
+Android platform projects. The script wraps common Android build and packaging
+commands so engineers can perform full builds, incremental builds, module
+builds, clean builds, and release packaging with a consistent command format.
+
+Command Format
+--------------
+
+.. code-block:: bash
+
+   ./het_build.sh [project] [build_type] [module] [variant] [package_option]
+
+Use ``./het_build.sh help`` to print the detailed command help from the build
+workspace.
+
+Project
+-------
+
+The project argument is required. For the current Rockchip baseline, the
+available project is:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
+
+   * - Project
+     - Description
+   * - ``osm``
+     - H&T OSM product baseline.
+
+Build Type
+----------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 28 48
+
+   * - Type
+     - Description
+     - Usage
+   * - ``new`` or ``n``
+     - Full build
+     - First build, branch switch, or clean release baseline.
+   * - ``remake`` or ``r``
+     - Incremental build
+     - Daily development after source changes.
+   * - ``clean`` or ``c``
+     - Clean build output
+     - Remove generated files before rebuilding.
+
+Module
+------
+
+The module argument is optional. If it is omitted, ``all`` is used.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 24 76
+
+   * - Module
+     - Description
+   * - ``all``
+     - Build the full Android system.
+   * - ``kernel``
+     - Build only the kernel.
+   * - ``uboot``
+     - Build only U-Boot.
+   * - ``rel``
+     - Build release packages, including Rockchip flashing package, OTA
+       package, target-files package, and fastboot package.
+
+Variant
+-------
+
+The variant argument is optional. If it is omitted, ``userdebug`` is used.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
+
+   * - Variant
+     - Description
+   * - ``userdebug``
+     - Debug build for development and validation.
+   * - ``user``
+     - Release build for delivery.
+
+Package Option
+--------------
+
+The package option is optional and is used when the build needs generated flash
+or release packages.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
+
+   * - Option
+     - Description
+   * - ``scatter``
+     - Package Rockchip flashing images after build.
+   * - ``fastboot``
+     - Package fastboot images after build.
+   * - ``all``
+     - Package Rockchip flashing images and fastboot images after build.
+
+Common Build Commands
+---------------------
+
+First full build:
+
+.. code-block:: bash
+
+   ./het_build.sh osm new all
+
+Daily incremental build:
+
+.. code-block:: bash
+
+   ./het_build.sh osm remake all
+
+Build a specific module:
+
+.. code-block:: bash
+
+   ./het_build.sh osm remake kernel
+   ./het_build.sh osm remake uboot
+
+Clean build output:
+
+.. code-block:: bash
+
+   ./het_build.sh osm clean all
+   ./het_build.sh osm clean kernel
+   ./het_build.sh osm clean uboot
+
+Build release packages:
+
+.. code-block:: bash
+
+   ./het_build.sh osm new rel
+
+This command generates Rockchip flashing packages, OTA packages, target-files
+packages, and fastboot firmware packages.
+
+Typical Development Flow
+------------------------
+
+1. Modify the source code.
+2. Run the incremental build.
+
+   .. code-block:: bash
+
+      ./het_build.sh osm remake all
+
+3. Flash or deploy the updated image according to the platform release note.
+4. Validate the change on the target board.
+5. Repeat the modify, build, and test loop until the issue is resolved.
+
+To quickly validate kernel changes, build only the kernel module:
+
+.. code-block:: bash
+
+   ./het_build.sh osm remake kernel
+
+Output Files
+------------
+
+Release package output example:
+
+.. code-block:: text
+
+   SA_Voyage_V2.9.1_11.0_03_20251225/
+       SA_Voyage_V2.9.1_11.0_03_20251225_fastboot.img
+       SA_Voyage_V2.9.1_11.0_03_20251225.img
+       SA_Voyage_V2.9.1_11.0_03_20251225-ota.zip
+       SA_Voyage_V2.9.1_11.0_03_20251225-target_files.zip
+
+Intermediate build output is generated under:
+
+.. code-block:: text
+
+   out/target/product/[product]/
+
+Example:
+
+.. code-block:: text
+
+   out/target/product/het_osm/
+
+Important Output Files
+----------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 45 55
+
+   * - File
+     - Purpose
+   * - ``SA_Voyage_V2.9.1_11.0_03_20251225.img``
+     - Rockchip flashing package.
+   * - ``SA_Voyage_V2.9.1_11.0_03_20251225_fastboot.img``
+     - Fastboot flashing package.
+   * - ``SA_Voyage_V2.9.1_11.0_03_20251225-ota.zip``
+     - OTA update package.
+   * - ``SA_Voyage_V2.9.1_11.0_03_20251225-target_files.zip``
+     - Android target-files package.
+
+Failure Handling
+----------------
+
+If the build fails, clean the output and rebuild:
+
+.. code-block:: bash
+
+   ./het_build.sh osm clean all
+   ./het_build.sh osm new all
+
+Usage Notes
+-----------
+
+- Use ``remake`` instead of ``new`` for daily development to save build time.
+- Do not interrupt the build process unless the release note says it is safe.
+- Keep the terminal output and build logs for failure analysis.
+- Use ``./het_build.sh help`` to check detailed script usage.
+- Confirm the project name and release branch before generating release
+  packages.
+
+Command Quick Reference
+-----------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 44 56
+
+   * - Scenario
+     - Command
+   * - First full build
+     - ``./het_build.sh osm new all``
+   * - Rebuild after source change
+     - ``./het_build.sh osm remake all``
+   * - Build U-Boot only
+     - ``./het_build.sh osm remake uboot``
+   * - Build kernel only
+     - ``./het_build.sh osm remake kernel``
+   * - Build Android only
+     - ``./het_build.sh osm remake android``
+   * - Build release packages
+     - ``./het_build.sh osm new rel``
+   * - Clean all build output
+     - ``./het_build.sh osm clean all``
+   * - Build and package
+     - ``./het_build.sh osm new all tar``

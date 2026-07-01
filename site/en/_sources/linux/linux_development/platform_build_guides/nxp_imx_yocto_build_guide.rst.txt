@@ -1,0 +1,124 @@
+NXP i.MX Yocto Build Guide
+==========================
+
+This page describes the HETOS Linux build baseline for NXP i.MX8/i.MX9
+platforms. The NXP workflow uses Yocto as the primary build system and uses
+``uuu`` for image flashing.
+
+Repository Baseline
+-------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 28 72
+
+   * - Component
+     - Baseline
+   * - Yocto layer
+     - ``meta-het`` branch ``mickledore``
+   * - U-Boot
+     - ``het_lf_v2024.04``
+   * - Kernel
+     - ``het-lf-6.1.y``
+   * - mkimage
+     - ``lf-6.1.55_2.2.0``
+   * - Flash tool
+     - ``uuu``
+
+Build Host
+----------
+
+Use the approved Ubuntu build server or an equivalent Linux build host. Install
+the Yocto dependency packages before starting a clean build host setup.
+
+.. code-block:: bash
+
+   sudo apt install -y gawk wget git-core diffstat unzip texinfo gcc-multilib \
+     build-essential chrpath socat cpio python python3 python3-pip \
+     python3-pexpect xz-utils debianutils iputils-ping \
+     python3-git python3-jinja2 libegl1-mesa libsdl1.2-dev \
+     pylint3 xterm
+
+Yocto projects are managed by ``repo``. The tool is normally deployed by the
+build server administrator.
+
+Download the NXP Yocto Project
+------------------------------
+
+The reference i.MX baseline uses the Yocto ``mickledore`` branch and Linux
+kernel 6.1.55.
+
+.. code-block:: bash
+
+   mkdir imx-yocto-bsp
+   cd imx-yocto-bsp
+   repo init -u https://github.com/nxp-imx/imx-manifest.git \
+     -b imx-linux-mickledore \
+     -m imx-6.1.55-2.2.0.xml \
+     --repo-url=https://gerrit-googlesource.lug.ustc.edu.cn/git-repo
+   repo sync
+
+Add the HETOS Layer
+-------------------
+
+Clone the HETOS Yocto layer and switch it to the platform branch.
+
+.. code-block:: bash
+
+   cd sources
+   git clone git@cewu.hetpm.szhittech.com:ControlTechLab/android_linux/het_linux/meta-het.git
+   cd meta-het
+   git checkout mickledore
+
+Build the System Image
+----------------------
+
+Create the BitBake build environment:
+
+.. code-block:: bash
+
+   mkdir build
+   DISTRO=fsl-imx-xwayland MACHINE=imx8mmevk source imx-setup-release.sh -b build
+
+Build the image:
+
+.. code-block:: bash
+
+   bitbake het-imx
+
+The first online build downloads and compiles source packages and can take
+several hours. After completion, images are deployed under:
+
+.. code-block:: text
+
+   build/tmp/deploy/images/imx8mmevk/
+
+Important outputs include the boot firmware and root filesystem image:
+
+.. code-block:: text
+
+   imx-boot-imx8mmevk-sd.bin-flash_evk
+   het-imx-imx8mmevk-<date>.rootfs.wic
+
+Generate the SDK
+----------------
+
+.. code-block:: bash
+
+   bitbake het-imx -c populate_sdk
+
+The SDK installer is generated under:
+
+.. code-block:: text
+
+   build/tmp/deploy/sdk/
+
+Standalone Build and Flashing
+-----------------------------
+
+Use the standalone workflow when validating only bootloader, kernel, DTB, or
+boot asset changes. Package the generated standalone output into the required
+boot image and flash it with ``uuu`` according to the platform release note.
+
+For board asset changes, see :doc:`/linux/modifying_board_assets` and rebuild
+the modified component before flashing it to the target board.

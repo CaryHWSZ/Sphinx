@@ -1,9 +1,9 @@
-Backlight API Reference
-=======================
+Backlight
+=========
 
-This page is rendered from Doxygen XML through Breathe. Each exported
-SDK header is expanded separately so that public declarations, type
-definitions, and comments are not missed during manual editing.
+The Backlight SDK provides application-facing controls for panel backlight initialization, brightness adjustment, brightness range query, and backlight enable or disable operations.
+
+Applications use this module when they need a stable display brightness interface without depending on board-specific sysfs paths or service implementation details.
 
 Exported Headers
 ----------------
@@ -12,12 +12,298 @@ Exported Headers
    :header-rows: 1
 
    * - SDK Header
-     - Source Header
    * - ``backlight/hetbacklight.h``
-     - ``D:\hgfs\public_hetos\utility\backlight\hetbacklight.h``
 
 backlight/hetbacklight.h
 ------------------------
 
-.. doxygenfile:: hetbacklight.h
-   :project: hetos_sdk
+Functions
+^^^^^^^^^
+
+.. _hetos-sdk-backlight-function-het-backlight-init:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_backlight\_init(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Initialize the backlight.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-backlight-function-het-backlight-ping:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_backlight\_ping(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Check whether the backlight service is reachable.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-backlight-function-het-backlight-uninit:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_backlight\_uninit(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Uninitialize the backlight.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-backlight-function-het-backlight-brightness-set:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_backlight\_brightness\_set(int brightness);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Set the backlight brightness.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``brightness``
+              - int
+              - -
+              - Input value.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-backlight-function-het-backlight-brightness-get:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_backlight\_brightness\_get(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get the backlight brightness.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-backlight-function-het-backlight-max-brightness-get:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_backlight\_max\_brightness\_get(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get the backlight max brightness.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-backlight-function-het-backlight-brightness-set-percent:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_backlight\_brightness\_set\_percent(int percent);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Set the backlight brightness percent.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``percent``
+              - int
+              - -
+              - Input value.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-backlight-function-het-backlight-brightness-step:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_backlight\_brightness\_step(int delta);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Update backlight brightness step.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``delta``
+              - int
+              - -
+              - Input value.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-backlight-function-het-backlight-enable:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_backlight\_enable(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Enable backlight.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-backlight-function-het-backlight-disable:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_backlight\_disable(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Disable backlight.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.

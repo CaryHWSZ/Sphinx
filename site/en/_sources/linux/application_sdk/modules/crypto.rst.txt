@@ -1,9 +1,9 @@
-Crypto API Reference
-====================
+Crypto
+======
 
-This page is rendered from Doxygen XML through Breathe. Each exported
-SDK header is expanded separately so that public declarations, type
-definitions, and comments are not missed during manual editing.
+The Crypto SDK provides application-facing cryptographic helper interfaces for security-sensitive product features that need a consistent HETOS API.
+
+This module keeps cryptographic service access behind a stable SDK boundary so applications do not need to depend on service internals.
 
 Exported Headers
 ----------------
@@ -12,12 +12,678 @@ Exported Headers
    :header-rows: 1
 
    * - SDK Header
-     - Source Header
    * - ``crypto/hetcrypto.h``
-     - ``D:\hgfs\public_hetos\utility\crypto\hetcrypto.h``
 
 crypto/hetcrypto.h
 ------------------
 
-.. doxygenfile:: hetcrypto.h
-   :project: hetos_sdk
+Macros
+^^^^^^
+
+.. _hetos-sdk-crypto-macro-max-rsa-modulus-len:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: MAX\_RSA\_MODULUS\_LEN
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define MAX_RSA_MODULUS_LEN ((MAX_RSA_MODULUS_BITS + 7) / 8)
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum RSA modulus buffer length in bytes.
+
+.. _hetos-sdk-crypto-macro-max-rsa-prime-bits:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: MAX\_RSA\_PRIME\_BITS
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define MAX_RSA_PRIME_BITS ((MAX_RSA_MODULUS_BITS + 1) / 2)
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum RSA prime length in bits.
+
+.. _hetos-sdk-crypto-macro-max-rsa-prime-len:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: MAX\_RSA\_PRIME\_LEN
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define MAX_RSA_PRIME_LEN ((MAX_RSA_PRIME_BITS + 7) / 8)
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum RSA prime buffer length in bytes.
+
+.. _hetos-sdk-crypto-macro-het-crypto-sha256-bytes:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CRYPTO\_SHA256\_BYTES
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_CRYPTO_SHA256_BYTES 32
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         SHA-256 digest length in bytes.
+
+.. _hetos-sdk-crypto-macro-het-crypto-sha256-hex-len:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CRYPTO\_SHA256\_HEX\_LEN
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_CRYPTO_SHA256_HEX_LEN (HET_CRYPTO_SHA256_BYTES * 2)
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         SHA-256 digest length in hexadecimal characters.
+
+Data Types
+^^^^^^^^^^
+
+.. _hetos-sdk-crypto-data-type-het-crypto-status:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_crypto\_status
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum
+         {
+             HET_CRYPTO_SUCCESS = 0,
+             HET_CRYPTO_ERR_INVALID_PARAM = -2101,
+             HET_CRYPTO_ERR_INVALID_HEX = -2102,
+             HET_CRYPTO_ERR_BUFFER_TOO_SMALL = -2103,
+             HET_CRYPTO_ERR_NO_MEMORY = -2104,
+             HET_CRYPTO_ERR_DBUS = -2105,
+             HET_CRYPTO_ERR_INTERNAL = -2106,
+         } het_crypto_status;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-crypto-data-type-r-rsa-public-key:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: R\_RSA\_PUBLIC\_KEY
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             unsigned int uiBitLen;
+             unsigned char aucModulus[MAX_RSA_MODULUS_LEN];
+             unsigned char aucExponent[4];
+         } R_RSA_PUBLIC_KEY;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+Functions
+^^^^^^^^^
+
+.. _hetos-sdk-crypto-function-het-crypto-init:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_crypto\_init(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Initialize the crypto client.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-crypto-function-het-crypto-ping:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_crypto\_ping(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Check whether the crypto service is reachable.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-crypto-function-het-crypto-uninit:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_crypto\_uninit(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Uninitialize the crypto client.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-crypto-function-het-crypto-aes-hex:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_crypto\_aes\_hex(const char \*input\_hex, const char \*key\_hex, unsigned char mode, char \*output\_hex, size\_t output\_hex\_len);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Run AES encryption or decryption on hexadecimal input data.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``input_hex``
+              - const char \*
+              - -
+              - Input data encoded as a hexadecimal string.
+            * - ``key_hex``
+              - const char \*
+              - -
+              - AES key encoded as a hexadecimal string.
+            * - ``mode``
+              - unsigned char
+              - -
+              - AES mode selector such as \`AES\_MODE\_ENCRYPT\` or \`AES\_MODE\_DECRYPT\`.
+            * - ``output_hex``
+              - char \*
+              - -
+              - Output buffer that receives the hexadecimal result.
+            * - ``output_hex_len``
+              - size\_t
+              - -
+              - Size of \`output\_hex\` in bytes.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-crypto-function-het-crypto-crc-hex:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_crypto\_crc\_hex(const char \*input\_hex, unsigned short preset, unsigned short \*crc);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Calculate the CRC value for hexadecimal input data.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``input_hex``
+              - const char \*
+              - -
+              - Input data encoded as a hexadecimal string.
+            * - ``preset``
+              - unsigned short
+              - -
+              - Initial CRC preset value.
+            * - ``crc``
+              - unsigned short \*
+              - -
+              - Output parameter that receives the computed CRC.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-crypto-function-het-crypto-rsa-hex:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_crypto\_rsa\_hex(const char \*input\_hex, const char \*modulus\_hex, const char \*exponent\_hex, unsigned int bit\_len, char \*output\_hex, size\_t output\_hex\_len, unsigned int \*output\_len);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Run an RSA public-key operation on hexadecimal input data.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``input_hex``
+              - const char \*
+              - -
+              - Input data encoded as a hexadecimal string.
+            * - ``modulus_hex``
+              - const char \*
+              - -
+              - RSA modulus encoded as a hexadecimal string.
+            * - ``exponent_hex``
+              - const char \*
+              - -
+              - RSA public exponent encoded as a hexadecimal string.
+            * - ``bit_len``
+              - unsigned int
+              - -
+              - RSA key length in bits.
+            * - ``output_hex``
+              - char \*
+              - -
+              - Output buffer that receives the hexadecimal result.
+            * - ``output_hex_len``
+              - size\_t
+              - -
+              - Size of \`output\_hex\` in bytes.
+            * - ``output_len``
+              - unsigned int \*
+              - -
+              - Output parameter that receives the result length.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-crypto-function-het-crypto-sha256-hex:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_crypto\_sha256\_hex(const char \*input\_hex, char \*output\_hex, size\_t output\_hex\_len);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Calculate the SHA-256 digest for hexadecimal input data.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``input_hex``
+              - const char \*
+              - -
+              - Input data encoded as a hexadecimal string.
+            * - ``output_hex``
+              - char \*
+              - -
+              - Output buffer that receives the hexadecimal digest.
+            * - ``output_hex_len``
+              - size\_t
+              - -
+              - Size of \`output\_hex\` in bytes.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-crypto-function-het-aes-crypto:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_aes\_crypto(unsigned char \*pszIn, unsigned char \*pszOut, int iDataLen, unsigned char \*pszKey, unsigned char ucKeyLen, unsigned char ucMode);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Run AES encryption or decryption on raw binary data.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``pszIn``
+              - unsigned char \*
+              - -
+              - Input data buffer.
+            * - ``pszOut``
+              - unsigned char \*
+              - -
+              - Output buffer that receives the converted data.
+            * - ``iDataLen``
+              - int
+              - -
+              - Length of the input data in bytes.
+            * - ``pszKey``
+              - unsigned char \*
+              - -
+              - AES key buffer.
+            * - ``ucKeyLen``
+              - unsigned char
+              - -
+              - Length of the AES key in bytes.
+            * - ``ucMode``
+              - unsigned char
+              - -
+              - AES mode selector.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-crypto-function-het-crc-crypto:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         unsigned short het\_crc\_crypto(unsigned char \*pucInBuff, unsigned int uiLen, unsigned short usPreCrc);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Calculate the CRC value for raw binary data.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``pucInBuff``
+              - unsigned char \*
+              - -
+              - Input data buffer.
+            * - ``uiLen``
+              - unsigned int
+              - -
+              - Length of the input data in bytes.
+            * - ``usPreCrc``
+              - unsigned short
+              - -
+              - Initial CRC preset value.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Computed CRC value.
+
+.. _hetos-sdk-crypto-function-het-rsa-crypto:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_rsa\_crypto(unsigned char \*output, unsigned int \*outputLen, unsigned char \*input, unsigned int inputLen, :ref:`R_RSA_PUBLIC_KEY <hetos-sdk-crypto-data-type-r-rsa-public-key>` \*publicKey);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Run an RSA public-key operation on raw binary data.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``output``
+              - unsigned char \*
+              - -
+              - Output buffer that receives the converted data.
+            * - ``outputLen``
+              - unsigned int \*
+              - -
+              - Output parameter that receives the result length.
+            * - ``input``
+              - unsigned char \*
+              - -
+              - Input data buffer.
+            * - ``inputLen``
+              - unsigned int
+              - -
+              - Length of the input data in bytes.
+            * - ``publicKey``
+              - :ref:`R_RSA_PUBLIC_KEY <hetos-sdk-crypto-data-type-r-rsa-public-key>` \*
+              - -
+              - RSA public key description.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-crypto-function-het-sha256-crypto:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         void het\_sha256\_crypto(unsigned char \*src, unsigned int len, unsigned char \*out);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Calculate the SHA-256 digest for raw binary data.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``src``
+              - unsigned char \*
+              - -
+              - Input data buffer.
+            * - ``len``
+              - unsigned int
+              - -
+              - Length of the input data in bytes.
+            * - ``out``
+              - unsigned char \*
+              - -
+              - Output buffer that receives the SHA-256 digest.

@@ -1,0 +1,14 @@
+Environment Setup
+=================
+
+Prepare the Linux build host and Windows tool host before starting Android or
+Linux image development, board flashing, or customer demo validation. The Linux
+host is used for source build and image packaging. The Windows host is used for
+common customer-facing tools such as flashing utilities, serial terminals, ADB,
+fastboot, and USB drivers.
+
+.. toctree::
+   :maxdepth: 2
+
+   Setup Build Environment (Linux) <setup_build_environment_linux>
+   Setup Tool Environment (Windows) <setup_tool_environment_windows>

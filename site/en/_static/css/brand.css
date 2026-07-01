@@ -1,11 +1,14 @@
-.wy-side-nav-search img.logo {
+﻿.wy-side-nav-search img.logo {
     box-sizing: border-box;
     display: block;
-    height: 56px !important;
-    margin: 12px auto 8px;
-    max-width: 85% !important;
-    object-fit: cover;
+    width: 130px !important;
+    height: auto !important;
+    max-width: 52% !important;
+    max-height: none !important;
+    margin: 12px auto 10px;
+    object-fit: contain;
     object-position: center;
     padding: 0 !important;
-    width: 220px !important;
+    image-rendering: auto;
 }
+

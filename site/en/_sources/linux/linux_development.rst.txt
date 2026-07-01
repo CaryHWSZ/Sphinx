@@ -1,32 +1,10 @@
 Linux Development
 =================
 
-This section records Linux feature development rules and integration
-workflows.
+This section records Linux feature development rules, integration workflows,
+platform build procedures, and debug guidelines.
 
-System Services
----------------
+.. toctree::
+   :maxdepth: 2
 
-Each service should document its executable, configuration files, startup
-script or systemd unit, IPC endpoint, logs, restart policy, and failure
-handling.
-
-Application SDK
----------------
-
-Public APIs should be exported through the Linux Application SDK with
-module-specific headers, shared libraries, examples, and API reference
-pages.
-
-Yocto and Buildroot
--------------------
-
-Yocto recipes and Buildroot packages should map the same module names,
-install paths, configuration files, and runtime dependencies used by the
-standalone HETOS build.
-
-Debug Workflow
---------------
-
-Each feature page should provide serial commands, process checks, service
-logs, kernel log checks, and common failure signatures.
+   Platform Build Guides <linux_development/platform_build_guides/index>

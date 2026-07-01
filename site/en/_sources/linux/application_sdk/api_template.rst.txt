@@ -1,5 +1,7 @@
-API Documentation Template
-==========================
+:orphan:
+
+Internal API Documentation Pattern
+==================================
 
 Use the following structure when adding manual API documentation or examples.
 

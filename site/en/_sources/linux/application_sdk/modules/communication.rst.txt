@@ -1,9 +1,9 @@
-Communication API Reference
-===========================
+Communication
+=============
 
-This page is rendered from Doxygen XML through Breathe. Each exported
-SDK header is expanded separately so that public declarations, type
-definitions, and comments are not missed during manual editing.
+The Communication SDK provides appliance communication client APIs and domain data types for product profiles such as coffee machine and oven control.
+
+Use this module to exchange structured commands, events, and profile data between applications and HETOS communication services.
 
 Exported Headers
 ----------------
@@ -12,36 +12,959 @@ Exported Headers
    :header-rows: 1
 
    * - SDK Header
-     - Source Header
    * - ``communication/het_comm_client.h``
-     - ``D:\hgfs\public_hetos\utility\communication\client\api\het_comm_client.h``
    * - ``communication/het_comm_types.h``
-     - ``D:\hgfs\public_hetos\utility\communication\client\api\het_comm_types.h``
    * - ``communication/het_comm_coffee.h``
-     - ``D:\hgfs\public_hetos\utility\communication\client\api\het_comm_coffee.h``
    * - ``communication/het_comm_oven.h``
-     - ``D:\hgfs\public_hetos\utility\communication\client\api\het_comm_oven.h``
 
 communication/het_comm_client.h
 -------------------------------
 
-.. doxygenfile:: het_comm_client.h
-   :project: hetos_sdk
+.. container:: hetos-api-section hetos-api-section-description
+
+   .. rubric:: Description
+
+   HetOS communication client lifecycle API
+
+.. container:: hetos-api-section hetos-api-section-details
+
+   .. rubric:: Details
+
+   This header exposes the common client lifecycle entry points used by
+   communication category APIs such as oven and coffee-machine control.
+   The communication client talks to the system communication daemon over
+   D-Bus. Category-specific request APIs are declared in their own headers.
+
+Functions
+^^^^^^^^^
+
+.. _hetos-sdk-communication-function-het-comm-init:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_comm\_init(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Initialize the communication client runtime.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - \`HETOS\_OK\` on success, otherwise a negative HetOS error code.
+
+.. _hetos-sdk-communication-function-het-comm-deinit:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         void het\_comm\_deinit(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Deinitialize the communication client runtime.
 
 communication/het_comm_types.h
 ------------------------------
 
-.. doxygenfile:: het_comm_types.h
-   :project: hetos_sdk
+.. container:: hetos-api-section hetos-api-section-description
+
+   .. rubric:: Description
+
+   HetOS communication shared public data types
+
+.. container:: hetos-api-section hetos-api-section-details
+
+   .. rubric:: Details
+
+   This header defines common endpoint and framing limits shared by all HetOS
+   communication client APIs.
+
+Macros
+^^^^^^
+
+.. _hetos-sdk-communication-macro-het-comm-name-max:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_COMM\_NAME\_MAX
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_COMM_NAME_MAX 32U
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum length of a transport or protocol name string.
+
+.. _hetos-sdk-communication-macro-het-comm-endpoint-max:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_COMM\_ENDPOINT\_MAX
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_COMM_ENDPOINT_MAX 128U
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum length of a device endpoint path string.
+
+.. _hetos-sdk-communication-macro-het-comm-max-payload:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_COMM\_MAX\_PAYLOAD
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_COMM_MAX_PAYLOAD 256U
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum payload size accepted by the communication packet layer.
+
+.. _hetos-sdk-communication-macro-het-comm-max-frame:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_COMM\_MAX\_FRAME
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HET_COMM_MAX_FRAME 320U
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum encoded frame size accepted by the communication stack.
+
+Data Types
+^^^^^^^^^^
+
+.. _hetos-sdk-communication-data-type-het-comm-endpoint-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_endpoint\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             /** Physical transport name such as `uart`. */
+             const char *transport_name;
+             /** Frame protocol name such as `proto_0xA5_oven_v1`. */
+             const char *protocol_name;
+             /** Target device node or endpoint path. */
+             const char *endpoint;
+             /** Transport-specific speed hint, for example UART baudrate. */
+             uint32_t speed_hint;
+         } het_comm_endpoint_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Communication endpoint description.
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Callers may pass a fully populated endpoint to override runtime defaults, or
+         pass \`NULL\` / zeroed fields where the category API supports configured
+         defaults.
 
 communication/het_comm_coffee.h
 -------------------------------
 
-.. doxygenfile:: het_comm_coffee.h
-   :project: hetos_sdk
+.. container:: hetos-api-section hetos-api-section-description
+
+   .. rubric:: Description
+
+   HetOS coffee-machine communication API
+
+.. container:: hetos-api-section hetos-api-section-details
+
+   .. rubric:: Details
+
+   This header exposes business-intent coffee-machine requests on top of the
+   generic HetOS communication client.
+
+Data Types
+^^^^^^^^^^
+
+.. _hetos-sdk-communication-data-type-het-comm-coffee-grind-request-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_coffee\_grind\_request\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             /** Requested grind level understood by the target device. */
+             uint8_t grind_level;
+             /** Requested grind duration in seconds. */
+             uint16_t grind_seconds;
+         } het_comm_coffee_grind_request_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Coffee grind request parameters.
+
+Functions
+^^^^^^^^^
+
+.. _hetos-sdk-communication-function-het-comm-coffee-grind:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_comm\_coffee\_grind(const :ref:`het_comm_endpoint_t <hetos-sdk-communication-data-type-het-comm-endpoint-t>` \*endpoint, const :ref:`het_comm_coffee_grind_request_t <hetos-sdk-communication-data-type-het-comm-coffee-grind-request-t>` \*request);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Send a coffee grinding request.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``endpoint``
+              - const :ref:`het_comm_endpoint_t <hetos-sdk-communication-data-type-het-comm-endpoint-t>` \*
+              - -
+              - Optional endpoint override. Pass \`NULL\` to use module defaults when available.
+            * - ``request``
+              - const :ref:`het_comm_coffee_grind_request_t <hetos-sdk-communication-data-type-het-comm-coffee-grind-request-t>` \*
+              - -
+              - Grind request payload.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - \`HETOS\_OK\` on success, otherwise a negative HetOS error code.
 
 communication/het_comm_oven.h
 -----------------------------
 
-.. doxygenfile:: het_comm_oven.h
-   :project: hetos_sdk
+.. container:: hetos-api-section hetos-api-section-description
+
+   .. rubric:: Description
+
+   HetOS oven communication API
+
+.. container:: hetos-api-section hetos-api-section-details
+
+   .. rubric:: Details
+
+   This header exposes business-intent APIs for oven control, film-light
+   control, status query, and asynchronous oven status subscription.
+
+.. container:: hetos-api-section hetos-api-section-warning
+
+   .. warning::
+
+      Status callbacks registered by \`het\_comm\_oven\_subscribe\_status()\` are invoked on the communication client signal thread. Do not block in the callback; copy required data and hand work off to the application thread.
+
+Data Types
+^^^^^^^^^^
+
+.. _hetos-sdk-communication-data-type-het-comm-oven-packet-type-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_oven\_packet\_type\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum
+         {
+             HET_COMM_OVEN_PACKET_DATA_DOWNLINK = 0x20,
+             HET_COMM_OVEN_PACKET_DATA_UPLINK = 0x21,
+         } het_comm_oven_packet_type_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Oven protocol packet direction.
+
+.. _hetos-sdk-communication-data-type-het-comm-oven-main-mode-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_oven\_main\_mode\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum
+         {
+             HET_COMM_OVEN_MAIN_MODE_PRO_BAKE = 0x01,
+             HET_COMM_OVEN_MAIN_MODE_HEALTH_STEAM = 0x02,
+             HET_COMM_OVEN_MAIN_MODE_MICROWAVE = 0x03,
+             HET_COMM_OVEN_MAIN_MODE_MULTI_FUNCTION = 0x04,
+             HET_COMM_OVEN_MAIN_MODE_AIR_FRY = 0x05,
+             HET_COMM_OVEN_MAIN_MODE_SMART_MENU = 0x06,
+             HET_COMM_OVEN_MAIN_MODE_AI_RECOGNITION = 0x07,
+         } het_comm_oven_main_mode_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Oven main cooking mode identifiers.
+
+.. _hetos-sdk-communication-data-type-het-comm-oven-sub-mode-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_oven\_sub\_mode\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum
+         {
+             HET_COMM_OVEN_SUB_MODE_PRO_BAKE_PREHEAT = 0x01,
+             HET_COMM_OVEN_SUB_MODE_PRO_BAKE_FAN = 0x02,
+             HET_COMM_OVEN_SUB_MODE_PRO_BAKE_STEAM = 0x03,
+             HET_COMM_OVEN_SUB_MODE_PRO_BAKE_PROBE = 0x04,
+             HET_COMM_OVEN_SUB_MODE_PRO_BAKE_NORMAL = 0x05,
+             HET_COMM_OVEN_SUB_MODE_PRO_BAKE_TOP_HEATING = 0x06,
+             HET_COMM_OVEN_SUB_MODE_PRO_BAKE_BOTTOM_HEATING = 0x07,
+         
+             HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_PREHEAT = 0x01,
+             HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_PURE = 0x02,
+             HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_QUICK = 0x03,
+             HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_HIGH_TEMP = 0x04,
+             HET_COMM_OVEN_SUB_MODE_HEALTH_STEAM_LOW_TEMP = 0x05,
+         
+             HET_COMM_OVEN_SUB_MODE_MICROWAVE = 0x01,
+             HET_COMM_OVEN_SUB_MODE_MICROWAVE_DEFROST = 0x02,
+             HET_COMM_OVEN_SUB_MODE_MICROWAVE_STEAM = 0x03,
+             HET_COMM_OVEN_SUB_MODE_MICROWAVE_BAKE = 0x04,
+         } het_comm_oven_sub_mode_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Oven sub-mode identifiers grouped by main mode.
+
+.. _hetos-sdk-communication-data-type-het-comm-oven-water-tank-control-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_oven\_water\_tank\_control\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum
+         {
+             HET_COMM_OVEN_WATER_TANK_ALL_OFF = 0x00,
+             HET_COMM_OVEN_WATER_TANK_LIGHT_ON = 0x20,
+             HET_COMM_OVEN_WATER_TANK_POPUP = 0x80,
+             HET_COMM_OVEN_WATER_TANK_POPUP_WITH_LIGHT = 0xA0,
+         } het_comm_oven_water_tank_control_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Water-tank and lamp control values.
+
+.. _hetos-sdk-communication-data-type-het-comm-oven-start-flag-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_oven\_start\_flag\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum
+         {
+             HET_COMM_OVEN_START_STOP_PAUSE = 0x00,
+             HET_COMM_OVEN_START_CONTINUE = 0x55,
+         } het_comm_oven_start_flag_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Start or stop state for oven mode control.
+
+.. _hetos-sdk-communication-data-type-het-comm-oven-action-flag-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_oven\_action\_flag\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum
+         {
+             HET_COMM_OVEN_ACTION_STOP_PAUSE = 0x00,
+             HET_COMM_OVEN_ACTION_NORMAL_START = 0x55,
+             HET_COMM_OVEN_ACTION_RESUME = 0x66,
+             HET_COMM_OVEN_ACTION_ABNORMAL_STOP = 0x77,
+         } het_comm_oven_action_flag_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Action flag used by oven mode control.
+
+.. _hetos-sdk-communication-data-type-het-comm-oven-buzzer-level-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_oven\_buzzer\_level\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum
+         {
+             HET_COMM_OVEN_BUZZER_LEVEL_0 = 0x00,
+             HET_COMM_OVEN_BUZZER_LEVEL_1 = 0x01,
+             HET_COMM_OVEN_BUZZER_LEVEL_2 = 0x02,
+             HET_COMM_OVEN_BUZZER_LEVEL_3 = 0x03,
+             HET_COMM_OVEN_BUZZER_LEVEL_4 = 0x04,
+         } het_comm_oven_buzzer_level_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Buzzer level values accepted by the oven protocol.
+
+.. _hetos-sdk-communication-data-type-het-comm-oven-film-light-control-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_oven\_film\_light\_control\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum
+         {
+             HET_COMM_OVEN_FILM_LIGHT_OFF = 0x05,
+             HET_COMM_OVEN_FILM_LIGHT_ON = 0x41,
+         } het_comm_oven_film_light_control_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Film-light control values for one module.
+
+.. _hetos-sdk-communication-data-type-het-comm-oven-water-tank-request-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_oven\_water\_tank\_request\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             het_comm_oven_water_tank_control_t control;
+         } het_comm_oven_water_tank_request_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Water-tank control request payload.
+
+.. _hetos-sdk-communication-data-type-het-comm-oven-film-light-request-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_oven\_film\_light\_request\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             uint8_t module_values[HET_COMM_OVEN_FILM_LIGHT_MODULE_COUNT];
+         } het_comm_oven_film_light_request_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Film-light control request payload.
+
+.. _hetos-sdk-communication-data-type-het-comm-oven-mode-control-request-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_oven\_mode\_control\_request\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             het_comm_oven_start_flag_t start_flag;
+             het_comm_oven_action_flag_t action_flag;
+             het_comm_oven_main_mode_t main_mode;
+             het_comm_oven_sub_mode_t sub_mode;
+             uint8_t setting_value;
+             het_comm_oven_buzzer_level_t buzzer_level;
+         } het_comm_oven_mode_control_request_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Oven cooking mode control request payload.
+
+.. _hetos-sdk-communication-data-type-het-comm-oven-status-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_oven\_status\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             uint8_t door_open;
+             uint8_t lamp_on;
+             uint8_t water_tank_popped;
+             uint8_t water_shortage;
+             uint8_t oven_heating_ntc_fault;
+             uint8_t stove_ntc_fault;
+             uint8_t board_temperature_ntc_fault;
+             uint8_t software_version;
+             uint8_t hardware_version;
+         } het_comm_oven_status_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Parsed oven status snapshot reported by the service.
+
+.. _hetos-sdk-communication-data-type-het-comm-oven-status-handler-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_comm\_oven\_status\_handler\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef void (*het_comm_oven_status_handler_t)(const het_comm_endpoint_t *endpoint,
+                                                        const het_comm_oven_status_t *status,
+                                                        void *user_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Oven status callback signature.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``endpoint``
+              - -
+              - -
+              - Resolved endpoint that produced the status event.
+            * - ``status``
+              - -
+              - -
+              - Parsed oven status payload.
+            * - ``user_data``
+              - -
+              - -
+              - Caller-owned opaque context.
+
+Functions
+^^^^^^^^^
+
+.. _hetos-sdk-communication-function-het-comm-oven-water-tank-control:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_comm\_oven\_water\_tank\_control(const :ref:`het_comm_endpoint_t <hetos-sdk-communication-data-type-het-comm-endpoint-t>` \*endpoint, const :ref:`het_comm_oven_water_tank_request_t <hetos-sdk-communication-data-type-het-comm-oven-water-tank-request-t>` \*request);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Send a water-tank control request.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``endpoint``
+              - const :ref:`het_comm_endpoint_t <hetos-sdk-communication-data-type-het-comm-endpoint-t>` \*
+              - -
+              - Optional endpoint override.
+            * - ``request``
+              - const :ref:`het_comm_oven_water_tank_request_t <hetos-sdk-communication-data-type-het-comm-oven-water-tank-request-t>` \*
+              - -
+              - Water-tank request payload.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - \`HETOS\_OK\` on success, otherwise a negative HetOS error code.
+
+.. _hetos-sdk-communication-function-het-comm-oven-film-light-control:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_comm\_oven\_film\_light\_control(const :ref:`het_comm_endpoint_t <hetos-sdk-communication-data-type-het-comm-endpoint-t>` \*endpoint, const :ref:`het_comm_oven_film_light_request_t <hetos-sdk-communication-data-type-het-comm-oven-film-light-request-t>` \*request);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Send a film-light control request.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``endpoint``
+              - const :ref:`het_comm_endpoint_t <hetos-sdk-communication-data-type-het-comm-endpoint-t>` \*
+              - -
+              - Optional endpoint override.
+            * - ``request``
+              - const :ref:`het_comm_oven_film_light_request_t <hetos-sdk-communication-data-type-het-comm-oven-film-light-request-t>` \*
+              - -
+              - Film-light request payload for all modules.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - \`HETOS\_OK\` on success, otherwise a negative HetOS error code.
+
+.. _hetos-sdk-communication-function-het-comm-oven-mode-control:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_comm\_oven\_mode\_control(const :ref:`het_comm_endpoint_t <hetos-sdk-communication-data-type-het-comm-endpoint-t>` \*endpoint, const :ref:`het_comm_oven_mode_control_request_t <hetos-sdk-communication-data-type-het-comm-oven-mode-control-request-t>` \*request);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Send an oven cooking mode control request.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``endpoint``
+              - const :ref:`het_comm_endpoint_t <hetos-sdk-communication-data-type-het-comm-endpoint-t>` \*
+              - -
+              - Optional endpoint override.
+            * - ``request``
+              - const :ref:`het_comm_oven_mode_control_request_t <hetos-sdk-communication-data-type-het-comm-oven-mode-control-request-t>` \*
+              - -
+              - Mode control request payload.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - \`HETOS\_OK\` on success, otherwise a negative HetOS error code.
+
+.. _hetos-sdk-communication-function-het-comm-oven-query-status:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_comm\_oven\_query\_status(const :ref:`het_comm_endpoint_t <hetos-sdk-communication-data-type-het-comm-endpoint-t>` \*endpoint);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Request a one-shot oven status query.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``endpoint``
+              - const :ref:`het_comm_endpoint_t <hetos-sdk-communication-data-type-het-comm-endpoint-t>` \*
+              - -
+              - Optional endpoint override.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - \`HETOS\_OK\` on success, otherwise a negative HetOS error code.
+
+.. _hetos-sdk-communication-function-het-comm-oven-subscribe-status:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_comm\_oven\_subscribe\_status(const :ref:`het_comm_endpoint_t <hetos-sdk-communication-data-type-het-comm-endpoint-t>` \*endpoint, :ref:`het_comm_oven_status_handler_t <hetos-sdk-communication-data-type-het-comm-oven-status-handler-t>` handler, void \*user\_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Subscribe to asynchronous oven status events.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``endpoint``
+              - const :ref:`het_comm_endpoint_t <hetos-sdk-communication-data-type-het-comm-endpoint-t>` \*
+              - -
+              - Optional endpoint override.
+            * - ``handler``
+              - :ref:`het_comm_oven_status_handler_t <hetos-sdk-communication-data-type-het-comm-oven-status-handler-t>`
+              - -
+              - Status callback invoked on each matching event.
+            * - ``user_data``
+              - void \*
+              - -
+              - Caller-owned opaque context passed back to \`handler\`.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - \`HETOS\_OK\` on success, otherwise a negative HetOS error code.

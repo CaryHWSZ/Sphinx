@@ -1,0 +1,85 @@
+﻿Setup Tool Environment (Windows)
+================================
+
+The Windows tool environment is used for flashing prebuilt Android images,
+checking USB download devices, opening the UART console, and using ADB or
+fastboot during board bring-up. Android source build should still be performed
+on the approved Linux build host.
+
+Fastboot and ADB
+----------------
+
+Fastboot is used by Android flashing workflows, and ADB is used to communicate
+with the board after the Android image has booted and debugging is enabled.
+On Windows, both the USB driver and the fastboot executable must be installed.
+
+Install the USB driver:
+
+1. Download the Google USB Driver from
+   https://developer.android.com/studio/run/win-usb.
+2. Extract the downloaded package. The file name is usually similar to
+   ``usb_driver_r13-windows.zip``.
+3. In the extracted directory, locate ``android_winusb.inf``.
+4. Right-click ``android_winusb.inf`` and select **Install**.
+5. Confirm the Windows security dialog when prompted.
+
+For additional driver details, refer to the Android OEM USB driver guide:
+https://developer.android.com/studio/run/oem-usb#InstallingDriver.
+
+After the board enters fastboot or download mode, Windows should classify the
+device as **Android Device > Android Bootloader Interface**. If the board is
+shown as an unknown device, manually update the driver and select the Android
+bootloader interface from the installed Google USB Driver package.
+
+Install the fastboot tool:
+
+1. Download **SDK Platform-Tools for Windows** from
+   https://developer.android.com/tools/releases/platform-tools.
+2. Extract the package to a local directory.
+3. Add the extracted platform-tools directory to the Windows ``PATH``.
+4. Open a new Command Prompt or PowerShell window and check the version:
+
+   .. code-block:: doscon
+
+      fastboot --version
+
+Use fastboot version ``34.0.4`` or later. Older Windows fastboot versions may
+have known flashing issues with large images.
+
+UART Setup
+----------
+
+The UART console is required for bootloader, kernel, and Android userspace log
+capture. Windows needs the USB-to-UART driver that matches the board hardware.
+
+.. list-table:: USB-to-UART Driver List
+   :header-rows: 1
+   :widths: 38 62
+
+   * - Board or module
+     - USB-to-UART driver
+   * - FTDI USB-to-UART bridge
+     - FTDI VCP driver: https://ftdichip.com/drivers/vcp-drivers/
+   * - CP210x bridge
+     - CP210x VCP driver: https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers
+
+After the driver is installed, connect the board debug UART to the Windows host
+and confirm that a COM port appears in Device Manager under
+**Ports (COM & LPT)**.
+
+Install a Serial Terminal Emulator
+----------------------------------
+
+A serial terminal emulator is required to communicate with the UART serial
+console. Install one of the following Windows tools:
+
+- PuTTY: https://putty.software/
+- Tera Term: https://teratermproject.github.io/
+- MobaXterm: https://mobaxterm.mobatek.net/
+- XShell: https://www.xshell.com/zh/xshell/
+
+Configure the terminal with the baud rate, data bits, stop bits, parity, and
+flow-control settings specified by the board quick-start guide. Enable log
+capture before flashing, resetting, or booting the board so boot evidence can
+be archived with the project validation record.
+

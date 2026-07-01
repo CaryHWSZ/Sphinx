@@ -1,9 +1,10 @@
-API Module Reference
+Module API Reference
 ====================
 
-This section is generated from ``LOCAL_SDK_HEADERS`` by Doxygen and Breathe.
-Functions, data types, enumerations, macros, and descriptions follow the
-public SDK headers.
+This section lists the public HETOS SDK modules and headers provided for
+Linux application development. Function prototypes, data structures,
+enumerations, macros, and behavior descriptions follow the exported SDK
+interface set.
 
 .. toctree::
    :maxdepth: 2

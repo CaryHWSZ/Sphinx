@@ -1,30 +1,10 @@
 Android Development
 ===================
 
-This section records Android feature development rules and integration
-workflows.
+This section records Android feature development rules, integration workflows,
+platform build procedures, and debug guidelines.
 
-HAL Integration
----------------
+.. toctree::
+   :maxdepth: 2
 
-Document every HETOS Android HAL with its service name, manifest entry,
-init service, permission requirements, SELinux policy, vendor properties,
-and validation command.
-
-Framework Services
-------------------
-
-Framework-facing features should describe the public API, service startup
-order, lifecycle behavior, log tags, and failure recovery behavior.
-
-Application Access
-------------------
-
-Application interfaces should include the required SDK package, Gradle or
-native build setup, permissions, sample code, and compatibility notes.
-
-Debug Workflow
---------------
-
-Each feature page should provide ADB commands, logcat filters, kernel log
-checks, service status checks, and common failure signatures.
+   Platform Build Guides <android_development/platform_build_guides/index>

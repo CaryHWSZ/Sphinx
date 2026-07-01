@@ -1,108 +1,58 @@
-Public Header Manifest
-======================
+SDK Header Reference
+====================
 
-This page lists the public SDK headers exported by HETOS.
+This page lists the public header files exported by the HETOS Linux Application SDK.
 
 .. list-table::
    :header-rows: 1
 
    * - Module
-     - SDK Path
-     - Source Header
-     - Status
+     - SDK Header
    * - ``backlight``
      - ``backlight/hetbacklight.h``
-     - ``D:\hgfs\public_hetos\utility\backlight\hetbacklight.h``
-     - OK
    * - ``crypto``
      - ``crypto/hetcrypto.h``
-     - ``D:\hgfs\public_hetos\utility\crypto\hetcrypto.h``
-     - OK
    * - ``deviceinfo``
      - ``deviceinfo/hetdeviceinfo.h``
-     - ``D:\hgfs\public_hetos\utility\deviceinfo\hetdeviceinfo.h``
-     - OK
    * - ``camera``
      - ``camera/het_camera_app.h``
-     - ``D:\hgfs\public_hetos\utility\camera\het_camera_app.h``
-     - OK
    * - ``camera``
      - ``camera/het_camera_datatype.h``
-     - ``D:\hgfs\public_hetos\utility\camera\het_camera_datatype.h``
-     - OK
    * - ``camera``
      - ``camera/het_camera.h``
-     - ``D:\hgfs\public_hetos\utility\camera\het_camera.h``
-     - OK
    * - ``camera``
      - ``camera/het_camera_internal.h``
-     - ``D:\hgfs\public_hetos\utility\camera\het_camera_internal.h``
-     - OK
    * - ``camera``
      - ``camera/hetv4l2.h``
-     - ``D:\hgfs\public_hetos\utility\camera\hetv4l2.h``
-     - OK
    * - ``wlan``
      - ``wlan/het_wlan.h``
-     - ``D:\hgfs\public_hetos\utility\wlan\client\include\het_wlan.h``
-     - OK
    * - ``wlan``
      - ``wlan/het_wlan_datatype.h``
-     - ``D:\hgfs\public_hetos\utility\wlan\client\include\het_wlan_datatype.h``
-     - OK
    * - ``bt``
      - ``bt/het_bt.h``
-     - ``D:\hgfs\public_hetos\utility\bt\client\include\het_bt.h``
-     - OK
    * - ``bt``
      - ``bt/het_bt_gatt.h``
-     - ``D:\hgfs\public_hetos\utility\bt\client\include\het_bt_gatt.h``
-     - OK
    * - ``bt``
      - ``bt/het_bt_types.h``
-     - ``D:\hgfs\public_hetos\utility\bt\client\include\het_bt_types.h``
-     - OK
    * - ``power``
      - ``power/het_power.h``
-     - ``D:\hgfs\public_hetos\utility\power\client\include\het_power.h``
-     - OK
    * - ``power``
      - ``power/het_power_types.h``
-     - ``D:\hgfs\public_hetos\utility\power\client\include\het_power_types.h``
-     - OK
    * - ``sensor``
      - ``sensor/het_sensor.h``
-     - ``D:\hgfs\public_hetos\utility\sensor\client\include\het_sensor.h``
-     - OK
    * - ``sensor``
      - ``sensor/het_sensor_datatype.h``
-     - ``D:\hgfs\public_hetos\utility\sensor\client\include\het_sensor_datatype.h``
-     - OK
    * - ``ota``
      - ``ota/het_ota.h``
-     - ``D:\hgfs\public_hetos\utility\ota\client\api\het_ota.h``
-     - OK
    * - ``communication``
      - ``communication/het_comm_client.h``
-     - ``D:\hgfs\public_hetos\utility\communication\client\api\het_comm_client.h``
-     - OK
    * - ``communication``
      - ``communication/het_comm_types.h``
-     - ``D:\hgfs\public_hetos\utility\communication\client\api\het_comm_types.h``
-     - OK
    * - ``communication``
      - ``communication/het_comm_coffee.h``
-     - ``D:\hgfs\public_hetos\utility\communication\client\api\het_comm_coffee.h``
-     - OK
    * - ``communication``
      - ``communication/het_comm_oven.h``
-     - ``D:\hgfs\public_hetos\utility\communication\client\api\het_comm_oven.h``
-     - OK
    * - ``common``
      - ``common/hetos_errno.h``
-     - ``D:\hgfs\public_hetos\utility\common\include\hetos_errno.h``
-     - OK
    * - ``common``
      - ``common/hetos_proto.h``
-     - ``D:\hgfs\public_hetos\utility\common\include\hetos_proto.h``
-     - OK

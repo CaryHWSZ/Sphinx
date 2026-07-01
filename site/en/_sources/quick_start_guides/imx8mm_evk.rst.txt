@@ -1,93 +1,29 @@
-i.MX8MM Evaluation Kit
-======================
+﻿i.MX8MM Evaluation Kit Quick Start Guide Overview
+=================================================
 
-This guide describes the first-run workflow for an i.MX8MM EVK running a
-HETOS-supported Linux or Android image.
+The i.MX8MM Evaluation Kit is a HETOS reference platform for NXP i.MX 8M
+Mini-based smart appliance development. It is intended for early software
+bring-up, Linux or Android image validation, peripheral verification,
+application SDK integration, and customer demo preparation before a
+product-specific carrier board is finalized.
 
-Demo Requirements
------------------
+The platform is built around the NXP i.MX 8M Mini application processor and
+supports HETOS software validation across display, camera, audio, Ethernet,
+USB, UART, storage, and application-level smart appliance workflows. The
+reference package can be adapted for Linux or Android delivery depending
+on the product baseline.
 
-Prepare the following items before starting:
+.. image:: ../_static/hardware/imx8mm_osm/docx_figure_10.png
+   :alt: i.MX8MM OSM module reference view
+   :align: center
+   :width: 72%
 
-- i.MX8MM EVK main board.
-- Power adapter matched to the EVK input requirements.
-- USB cable for flashing, ADB, or serial debug.
-- USB-to-UART cable if the board does not expose onboard debug UART through
-  USB.
-- Host PC running Windows or Linux.
-- Released HETOS image package for the i.MX8MM EVK.
+.. raw:: html
 
-Setup PC Environment
---------------------
+   <p class="caption"><span class="caption-number">Figure 1 </span><span class="caption-text">i.MX8MM OSM module reference view for platform evaluation and carrier-board integration planning.</span></p>
 
-Install the tools required by the selected release:
+.. toctree::
+   :maxdepth: 2
 
-- Serial terminal, such as PuTTY, Tera Term, minicom, or picocom.
-- ADB and fastboot when Android or ADB-enabled Linux is used.
-- NXP flashing tools, UUU, or HETOS release flashing script.
-- USB drivers required by serial downloader mode on Windows.
-
-Kit Hardware Installation
--------------------------
-
-Connect the board before applying power:
-
-1. Connect the debug UART to the host PC.
-2. Connect the USB download or OTG port to the host PC.
-3. Connect display, Ethernet, camera, speaker, or other peripherals required
-   by the demo image.
-4. Configure boot switches for the intended boot source when required.
-5. Connect the power adapter.
-
-.. note::
-
-   Replace this section with i.MX8MM EVK photos, switch settings, connector
-   labels, and jumper settings after the board hardware page is completed.
-
-Connect to the Serial Console
------------------------------
-
-Open the serial terminal with the board-specific baud rate. Use ``115200`` as
-the default unless the product release note specifies a different value.
-
-Windows:
-
-1. Open Device Manager.
-2. Confirm the USB serial port appears under ``Ports (COM & LPT)``.
-3. Open the COM port with the configured baud rate.
-
-Linux:
-
-.. code-block:: bash
-
-   dmesg | grep tty
-   picocom -b 115200 /dev/ttyUSB0
-
-Flash the Software
-------------------
-
-Flash steps depend on the release package and boot switch configuration.
-
-1. Extract the i.MX8MM EVK image package.
-2. Put the board into serial downloader or flashing mode.
-3. Run the official flashing command.
-4. Wait until the tool reports success.
-5. Reboot the board and watch the serial console.
-
-.. code-block:: text
-
-   # Example only. Replace with the official i.MX8MM EVK command.
-   uuu flash.lst
-
-Basic Feature Checks
---------------------
-
-After the board boots, verify the following items:
-
-- Login prompt or launcher appears.
-- Serial console accepts commands.
-- ADB or network access is available when enabled.
-- Display, audio, storage, and Ethernet are detected.
-- Required HETOS services are running.
-- The SDK sample application can connect to the target service.
+   i.MX8MM EVK Demo <imx8mm_evk/imx8mm_evk_androids_demo>
 

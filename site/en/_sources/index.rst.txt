@@ -1,4 +1,4 @@
-HETOS Developer Guide
+﻿HETOS Developer Guide
 =====================
 
 HETOS documentation provides customer-facing and internal engineering
@@ -18,6 +18,8 @@ Contents
 
    * - :doc:`Quick Start Guides <quick_start_guides/index>`
      - Environment setup, source checkout, product selection, and first build.
+   * - :doc:`Get Started <get_started/environment_setup/index>`
+     - Common Linux build host and Windows tool host setup for Android and Linux workflows.
    * - :doc:`Android <android/overview>`
      - Android platform features, HAL, framework services, application access, and validation.
    * - :doc:`Linux <linux/overview>`
@@ -34,15 +36,20 @@ Contents
    :caption: Quick Start Guides
 
    quick_start_guides/mt8365_evk
-   quick_start_guides/rk3566_evk
-   quick_start_guides/imx8mm_evk
+   RK3566 Evaluation Kit <quick_start_guides/rk3566_evk>
+   i.MX8MM Evaluation Kit <quick_start_guides/imx8mm_evk>
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Get Started
+
+   Environment Setup <get_started/environment_setup/index>
 
 .. toctree::
    :maxdepth: 2
    :caption: Android
 
    android/overview
-   android/get_started
    android/android_development
    android/faq
    android/boot_architecture
@@ -60,7 +67,6 @@ Contents
    :caption: Linux
 
    linux/overview
-   linux/get_started
    linux/linux_development
    linux/faq
    linux/boot_architecture
@@ -90,3 +96,4 @@ Contents
    :caption: Support and License
 
    support_license/index
+

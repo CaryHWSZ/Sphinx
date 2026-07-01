@@ -1,4 +1,4 @@
-/* Keep the visual style close to the MediaTek AIoT Sphinx site:
+﻿/* Keep the visual style close to the MediaTek AIoT Sphinx site:
  * use the Read the Docs theme defaults and only add small content fixes.
  */
 
@@ -64,36 +64,70 @@ h6 cite {
     font-style: normal;
 }
 
+/* HETOS document body rhythm */
+.rst-content section > p,
+.rst-content .section > p {
+    line-height: 1.55;
+    margin-bottom: 6px;
+    text-indent: 0;
+}
+
+.rst-content section > p.caption,
+.rst-content .section > p.caption,
+.rst-content figure p,
+.rst-content li p,
+.rst-content td p,
+.rst-content th p,
+.rst-content dd p,
+.rst-content .admonition p {
+    text-indent: 0;
+}
+
+.rst-content p {
+    margin-bottom: 6px;
+}
 /* Breathe emits API signatures as inline-size blocks by default. Keep the
- * RTD look, but make long C signatures use the available content width.
+ * RTD look, but make each exported API visually read as an independent card.
  */
+.rst-content dl.cpp,
+.rst-content dl.c {
+    background: #ffffff;
+    border: 1px solid #d5e5f1;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(22, 80, 125, 0.08);
+    margin: 26px 0 30px;
+    padding: 0 0 18px;
+}
+
 .rst-content dl.cpp > dt.sig,
-.rst-content dl.c > dt.sig,
-.rst-content dl:not(.docutils) dt.sig {
-    background: #eef7fd !important;
-    border-top: 3px solid #5aa7d8 !important;
+.rst-content dl.c > dt.sig {
+    background: #eaf5fc !important;
+    border-bottom: 1px solid #cfe2f2 !important;
+    border-left: 4px solid #4f9fd2 !important;
+    border-radius: 8px 8px 0 0;
+    border-top: 0 !important;
     box-sizing: border-box;
     color: #1d2733 !important;
     display: block !important;
-    font-size: 18px !important;
+    font-size: 19px !important;
     line-height: 1.45 !important;
-    margin: 18px 0 12px;
-    padding: 8px 10px;
+    margin: 0 0 14px;
+    padding: 12px 14px;
     white-space: normal;
     width: 100% !important;
     word-break: break-word;
 }
 
 .rst-content dl.cpp > dd,
-.rst-content dl.c > dd,
-.rst-content dl:not(.docutils) dd {
+.rst-content dl.c > dd {
     font-size: 16px;
     line-height: 1.65;
+    margin: 0;
+    padding: 0 28px 2px;
 }
 
 .rst-content dl.cpp > dd p,
-.rst-content dl.c > dd p,
-.rst-content dl:not(.docutils) dd p {
+.rst-content dl.c > dd p {
     font-size: 16px;
     line-height: 1.65;
 }
@@ -104,15 +138,12 @@ h6 cite {
     white-space: pre-wrap;
 }
 
-.rst-content dl:not(.docutils) dt.sig .pre {
-    font-size: inherit !important;
+.rst-content dl.cpp > dt.sig.sig-object,
+.rst-content dl.cpp > dt.sig.sig-object span,
+.rst-content dl.c > dt.sig.sig-object,
+.rst-content dl.c > dt.sig.sig-object span {
+    font-size: 19px !important;
 }
-
-.rst-content dl:not(.docutils) dt.sig.sig-object,
-.rst-content dl:not(.docutils) dt.sig.sig-object span {
-    font-size: 18px !important;
-}
-
 .rst-content .admonition.warning {
     background: #fff8e8;
     border: 1px solid #f0d392;
@@ -196,4 +227,452 @@ h6 cite {
 .rst-content table.partition-layout-table {
   margin-left: auto;
   margin-right: auto;
+}
+
+
+.rst-content h2 {
+    margin-top: 12px;
+    margin-bottom: 6px;
+}
+
+
+
+/* HETOS figure caption spacing */
+.rst-content p.caption,
+.rst-content figure p.caption,
+.rst-content .figure p.caption {
+    margin-top: 12px;
+}
+
+
+.rst-content figure figcaption,
+.rst-content .figure figcaption {
+    margin-top: 12px;
+}
+
+
+
+
+
+/* HETOS compact configuration tables */
+.rst-content table.hetos-config-table {
+    width: 78%;
+    margin: 10px 0 18px;
+    border: 1px solid #d8e2ec;
+}
+
+.rst-content table.hetos-config-table caption {
+    text-align: left;
+    font-weight: 600;
+    color: #36495c;
+    margin-bottom: 6px;
+}
+
+.rst-content table.hetos-config-table th {
+    background: #eaf3fb;
+    color: #263b50;
+    font-weight: 600;
+}
+
+.rst-content table.hetos-config-table td,
+.rst-content table.hetos-config-table th {
+    padding: 8px 12px;
+    vertical-align: middle;
+}
+
+/* RK3566 EVK serial console tabs */
+.rst-content .serial-console-tabs {
+    margin: 18px 0 24px;
+}
+
+.rst-content .serial-console-tabbar {
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+    margin: 0 0 -1px;
+    padding-left: 0;
+}
+
+.rst-content .serial-console-tab {
+    min-width: 150px;
+    padding: 18px 28px;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    color: #064f80;
+    font-size: 19px;
+    line-height: 1.2;
+    background: transparent;
+}
+
+.rst-content .serial-console-tab p {
+    margin: 0;
+}
+
+.rst-content .serial-console-tab-active {
+    border-color: #b7c9d9;
+    border-radius: 6px 6px 0 0;
+    background: #fff;
+    color: #084b78;
+    font-weight: 700;
+}
+
+.rst-content .serial-console-panel {
+    border: 1px solid #b7c9d9;
+    border-radius: 0 0 6px 6px;
+    background: #fff;
+    padding: 24px 34px 30px;
+}
+
+.rst-content .serial-console-panel ul {
+    margin-bottom: 20px;
+}
+
+.rst-content .serial-console-panel li {
+    margin-bottom: 6px;
+    font-size: 18px;
+    line-height: 1.55;
+}
+
+.rst-content .serial-console-panel .figure {
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+.rst-content .serial-console-panel .figure img,
+.rst-content .serial-console-panel img.serial-console-example {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.rst-content .serial-console-panel .caption {
+    margin-top: 10px;
+    color: #303030;
+    font-size: 16px;
+    font-style: italic;
+    text-align: center;
+}
+
+
+/* RK3566 EVK flash flow screenshots */
+.rst-content .flash-flow-figure img {
+    display: block;
+    width: 92% !important;
+    max-width: 92% !important;
+    height: auto !important;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.rst-content .flash-flow-figure p.caption {
+    text-align: center;
+}
+
+
+/* Inline literals */
+.rst-content code.literal,
+.rst-content tt.literal,
+.rst-content .docutils.literal {
+    color: #0b68a8 !important;
+    background: #eef7fd !important;
+    border-color: #cfe2f2 !important;
+    font-weight: 700;
+}
+/* HETOS SDK API reference */
+.rst-content .hetos-api-item {
+    margin: 28px 0 38px;
+    border: 1px solid #cfe2f2;
+    border-left: 5px solid #4aa3df;
+    border-radius: 7px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(25, 62, 92, 0.10);
+    overflow: hidden;
+}
+
+.rst-content .hetos-api-item.hetos-api-kind-data-type {
+    border-left-color: #2f9d8f;
+}
+
+.rst-content .hetos-api-item.hetos-api-kind-macro {
+    border-left-color: #cf8a2e;
+}
+
+.rst-content .hetos-api-item.hetos-api-kind-declaration {
+    border-left-color: #7d8b99;
+}
+
+.rst-content .hetos-api-signature-title {
+    padding: 11px 14px;
+    background: #eaf6ff;
+    border-bottom: 1px solid #cfe2f2;
+}
+
+.rst-content .hetos-api-signature-title .rubric {
+    margin: 0;
+    color: #102f45;
+    font-family: Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.rst-content .hetos-api-signature-title pre {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #071f30;
+    font-family: Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.rst-content .hetos-api-signature-title a.reference.internal {
+    color: #2078b8;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.rst-content .hetos-api-signature-title a.reference.internal:hover {
+    color: #075b92;
+    text-decoration: underline;
+}
+
+.rst-content .hetos-api-declaration {
+    padding: 12px 16px;
+    background: #f7fbfe;
+    border-bottom: 1px solid #e2edf5;
+}
+
+.rst-content .hetos-api-declaration div[class^="highlight"] {
+    margin: 0;
+    border: 1px solid #dbe7f0;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.rst-content .hetos-api-declaration pre {
+    margin: 0;
+    padding: 10px 12px;
+    border: 0;
+    background: transparent;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.rst-content .hetos-api-body {
+    padding: 20px 28px 28px;
+    background: #fff;
+}
+
+.rst-content .hetos-api-section {
+    margin: 0 0 16px;
+    padding: 13px 16px 14px;
+    border: 1px solid #dde8f0;
+    border-left: 4px solid #9cc8e7;
+    border-radius: 5px;
+    background: #fff;
+}
+
+.rst-content .hetos-api-section:last-child {
+    margin-bottom: 0;
+}
+
+.rst-content .hetos-api-section-description {
+    border-left-color: #4aa3df;
+    background: #fbfdff;
+}
+
+.rst-content .hetos-api-section-details {
+    border-left-color: #6f9fc1;
+    background: #fbfcfd;
+}
+
+.rst-content .hetos-api-section-callbacks {
+    border-left-color: #7468c8;
+    background: #fcfbff;
+}
+
+.rst-content .hetos-api-section-events {
+    border-left-color: #2f9d8f;
+    background: #fbfffd;
+}
+
+.rst-content .hetos-api-section-parameters {
+    border-left-color: #cf8a2e;
+    background: #fffdf8;
+}
+
+.rst-content .hetos-api-section-return-value {
+    border-left-color: #3c9a64;
+    background: #fbfffc;
+}
+
+.rst-content .hetos-api-section-note {
+    border-left-color: #4b9cd3;
+    background: #f5fbff;
+}
+
+.rst-content .hetos-api-section-warning {
+    border-left-color: #d8a03a;
+    background: #fffaf0;
+}
+
+.rst-content .hetos-api-section .rubric {
+    display: block;
+    margin: 0 0 9px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(36, 63, 85, 0.10);
+    color: #243f55;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    text-transform: uppercase;
+}
+
+.rst-content .hetos-api-section p {
+    margin: 0 0 9px;
+}
+
+.rst-content .hetos-api-section p:last-child {
+    margin-bottom: 0;
+}
+
+.rst-content .hetos-api-section p,
+.rst-content .hetos-api-section li,
+.rst-content .hetos-api-section td {
+    font-size: 15px;
+    line-height: 1.62;
+}
+
+.rst-content .hetos-api-section ul {
+    margin: 0 0 0 22px;
+}
+
+.rst-content .hetos-api-section-parameters .wy-table-responsive {
+    margin: 0;
+}
+
+.rst-content .hetos-api-section-parameters table.docutils {
+    width: 100%;
+    margin-bottom: 0;
+    border: 1px solid #d7e3ec;
+    table-layout: fixed;
+}
+
+.rst-content .hetos-api-section-parameters table.docutils th {
+    background: #edf6fc;
+    color: #243f55;
+    font-weight: 700;
+}
+
+.rst-content .hetos-api-section-parameters table.docutils td,
+.rst-content .hetos-api-section-parameters table.docutils th {
+    vertical-align: top;
+    padding: 8px 11px;
+}
+
+.rst-content .hetos-api-section-parameters table.docutils td:first-child,
+.rst-content .hetos-api-section-parameters table.docutils th:first-child {
+    width: 18%;
+}
+
+.rst-content .hetos-api-section-parameters table.docutils td:nth-child(2),
+.rst-content .hetos-api-section-parameters table.docutils th:nth-child(2) {
+    width: 28%;
+}
+
+.rst-content .hetos-api-section-parameters table.docutils td:nth-child(3),
+.rst-content .hetos-api-section-parameters table.docutils th:nth-child(3) {
+    width: 10%;
+}
+
+.rst-content .hetos-api-section-parameters table.docutils td:nth-child(2) {
+    font-family: Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 14px;
+}
+
+.rst-content .hetos-api-section-parameters a.reference.internal {
+    color: #2078b8;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(32, 120, 184, 0.35);
+}
+
+.rst-content .hetos-api-section-parameters a.reference.internal:hover {
+    color: #075b92;
+    border-bottom-color: #075b92;
+}
+
+.rst-content .hetos-api-body .admonition {
+    margin: 0;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.rst-content .hetos-api-body .admonition.note {
+    background: #eef7fd;
+    border-left-color: #4b9cd3;
+}
+
+.rst-content .hetos-api-body .admonition.warning {
+    background: #fff8e9;
+    border-left-color: #d8a03a;
+}
+
+.rst-content .hetos-api-body .admonition-title {
+    margin: 0 0 6px;
+}
+/* HETOS API parameter table overflow guards */
+.rst-content .hetos-api-section-parameters table.docutils td,
+.rst-content .hetos-api-section-parameters table.docutils th {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.rst-content .hetos-api-section-parameters code.literal,
+.rst-content .hetos-api-section-parameters tt.literal,
+.rst-content .hetos-api-section-parameters .docutils.literal {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+}
+
+.rst-content .hetos-api-section-parameters table.docutils td:nth-child(2) a.reference.internal {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Manual quick-start figure captions */
+.rst-content img.align-center {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.rst-content img.align-center + p.caption,
+.rst-content p.caption:has(.caption-number) {
+    display: block;
+    margin: 12px auto 30px;
+    color: #303030;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.rst-content p.caption .caption-number {
+    font-weight: 600;
+    font-style: normal;
+}
+
+.rst-content p.caption .caption-text code {
+    font-size: 0.92em;
 }

@@ -1,9 +1,9 @@
-Camera API Reference
-====================
+Camera
+======
 
-This page is rendered from Doxygen XML through Breathe. Each exported
-SDK header is expanded separately so that public declarations, type
-definitions, and comments are not missed during manual editing.
+The Camera SDK provides public camera data types, application control interfaces, and V4L2 compatibility helpers for preview, capture, format selection, and camera device integration.
+
+Applications use this module to access camera capabilities through a stable SDK surface instead of binding directly to platform-specific driver code.
 
 Exported Headers
 ----------------
@@ -12,44 +12,2702 @@ Exported Headers
    :header-rows: 1
 
    * - SDK Header
-     - Source Header
    * - ``camera/het_camera_app.h``
-     - ``D:\hgfs\public_hetos\utility\camera\het_camera_app.h``
    * - ``camera/het_camera_datatype.h``
-     - ``D:\hgfs\public_hetos\utility\camera\het_camera_datatype.h``
    * - ``camera/het_camera.h``
-     - ``D:\hgfs\public_hetos\utility\camera\het_camera.h``
    * - ``camera/het_camera_internal.h``
-     - ``D:\hgfs\public_hetos\utility\camera\het_camera_internal.h``
    * - ``camera/hetv4l2.h``
-     - ``D:\hgfs\public_hetos\utility\camera\hetv4l2.h``
 
 camera/het_camera_app.h
 -----------------------
 
-.. doxygenfile:: het_camera_app.h
-   :project: hetos_sdk
+.. container:: hetos-api-section hetos-api-section-description
+
+   .. rubric:: Description
+
+   Application-facing camera API.
+
+.. container:: hetos-api-section hetos-api-section-details
+
+   .. rubric:: Details
+
+   Two typical scenarios (switch by close + open with different output\_format):
+   \*\*AI — single raw frame:\*\*
+   init(on\_caps) -> open(id, {YUYV}) -> capture() -> close()
+   \*\*UI — RGB preview to widget:\*\*
+   init(on\_caps) -> open(id, {RGB888}) -> start\_preview(on\_frame) -> stop\_preview() -> close()
+   Distinguish payload in callbacks/capture via meta->ePixelFormat and meta->u32PayloadBytes:
+   YUYV=0 payload=width\*height\*2 \| RGB888=1 payload=width\*height\*3
+
+Functions
+^^^^^^^^^
+
+.. _hetos-sdk-camera-function-het-camera-init:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_init(:ref:`HET_CAMERA_CapabilitiesCallback_t <hetos-sdk-camera-data-type-het-camera-capabilitiescallback-t>` on\_caps, void \*user\_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Initialize client; probe each camera and invoke @p on\_caps once per device.
+
+.. _hetos-sdk-camera-function-het-camera-uninit:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_uninit(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Release the camera client and all client-side resources.
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Any active preview/session is closed before the D-Bus connection is released.
+
+.. _hetos-sdk-camera-function-het-camera-open:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_open(uint32\_t camera\_id, const :ref:`HET_CAMERA_OpenConfig_t <hetos-sdk-camera-data-type-het-camera-openconfig-t>` \*cfg);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Open the camera.
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         @p cfg->output\_format fixes the data type for subsequent capture() and start\_preview().
+         Must call het\_camera\_close() before switching format (e.g. YUYV -> RGB888).
+
+.. _hetos-sdk-camera-function-het-camera-close:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_close(uint32\_t camera\_id);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Stop preview (if any) and release the capture session.
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Pass camera\_id 0 to close the currently active application session.
+         Local session state is retained if the service-side close fails.
+
+.. _hetos-sdk-camera-function-het-camera-capture:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_capture(uint32\_t camera\_id, uint8\_t \*buffer, size\_t buffer\_size, :ref:`HET_CAMERA_FrameMeta_t <hetos-sdk-camera-data-type-het-camera-framemeta-t>` \*meta, size\_t \*copied\_bytes);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Capture one frame into @p buffer (requires prior het\_camera\_open()).
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Payload format matches open()'s output\_format. Check meta->ePixelFormat:
+         E\_HET\_CAMERA\_PIXEL\_YUYV     (0) — raw, pass to AI model
+         E\_HET\_CAMERA\_PIXEL\_RGB888   (1) — converted, usable on UI widget
+
+.. _hetos-sdk-camera-function-het-camera-start-preview:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_start\_preview(uint32\_t camera\_id, const :ref:`HET_CAMERA_PreviewConfig_t <hetos-sdk-camera-data-type-het-camera-previewconfig-t>` \*cfg, :ref:`HET_CAMERA_PreviewFrameCallback_t <hetos-sdk-camera-data-type-het-camera-previewframecallback-t>` on\_frame, void \*user\_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Start continuous preview after a successful het\_camera\_open().
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Width, height, fps, device path and output format must match the active
+         open configuration.
+         Returns -ENOTCONN if no matching camera session is open, or -EINVAL if
+         the preview configuration differs from the active session.
+         Returns 0 only after the service preview and SHM/UDS data path are ready.
+         Frame callback receives meta->ePixelFormat indicating YUYV or RGB888 payload.
+
+.. _hetos-sdk-camera-function-het-camera-stop-preview:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_stop\_preview(uint32\_t camera\_id);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Stop the camera preview.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``camera_id``
+              - uint32\_t
+              - -
+              - Target identifier.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
 
 camera/het_camera_datatype.h
 ----------------------------
 
-.. doxygenfile:: het_camera_datatype.h
-   :project: hetos_sdk
+Data Types
+^^^^^^^^^^
+
+.. _hetos-sdk-camera-data-type-het-camera-eventtype-e:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_EventType\_e
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum
+         {
+             E_HET_CAMERA_EVENT_NONE = 0,
+             E_HET_CAMERA_EVENT_READY,
+             E_HET_CAMERA_EVENT_CAMERA_LIST_CHANGED,
+             E_HET_CAMERA_EVENT_SESSION_STATE_CHANGED,
+             E_HET_CAMERA_EVENT_FRAME_AVAILABLE,
+             E_HET_CAMERA_EVENT_PREVIEW_STARTED,
+             E_HET_CAMERA_EVENT_PREVIEW_STOPPED,
+             E_HET_CAMERA_EVENT_ERROR
+         } HET_CAMERA_EventType_e;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Maximum number of camera frame sizes returned in one query.
+
+.. _hetos-sdk-camera-data-type-het-camera-reason-e:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_Reason\_e
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum
+         {
+             E_HET_CAMERA_REASON_NONE = 0,
+             E_HET_CAMERA_REASON_UNKNOWN,
+             E_HET_CAMERA_REASON_BUSY,
+             E_HET_CAMERA_REASON_NOT_READY,
+             E_HET_CAMERA_REASON_NOT_FOUND,
+             E_HET_CAMERA_REASON_INVALID_ARGUMENT,
+             E_HET_CAMERA_REASON_NOT_SUPPORTED,
+             E_HET_CAMERA_REASON_SYSTEM_ERROR
+         } HET_CAMERA_Reason_e;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-camera-pixelformat-e:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_PixelFormat\_e
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum
+         {
+             E_HET_CAMERA_PIXEL_YUYV = 0,
+             E_HET_CAMERA_PIXEL_RGB888 = 1,
+             E_HET_CAMERA_PIXEL_BGRA8888 = 2,
+             E_HET_CAMERA_PIXEL_UYVY = 3
+         } HET_CAMERA_PixelFormat_e;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-camera-descriptor-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_Descriptor\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             uint32_t u32CameraId;
+             char name[HET_CAMERA_MAX_NAME_LEN];
+             char device_path[HET_CAMERA_MAX_DEVICE_PATH_LEN];
+             uint8_t u8TorchSupported;
+         } HET_CAMERA_Descriptor_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-camera-list-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_List\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             uint32_t u32CameraNumber;
+             HET_CAMERA_Descriptor_t stCameras[HET_CAMERA_MAX_CAMERA_NUM];
+         } HET_CAMERA_List_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-camera-state-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_State\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             uint32_t u32CameraId;
+             uint8_t u8Available;
+             uint8_t u8SessionOpen;
+             uint8_t u8PreviewActive;
+             int32_t s32Width;
+             int32_t s32Height;
+             int32_t s32Fps;
+             HET_CAMERA_PixelFormat_e ePixelFormat;
+         } HET_CAMERA_State_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-camera-stats-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_Stats\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             uint32_t u32CameraNumber;
+             uint32_t u32SessionOpenCount;
+             uint32_t u32PreviewActive;
+             uint32_t u32PreviewCameraId;
+             uint64_t u64FrameSeq;
+             uint64_t u64PublishedFrames;
+             uint64_t u64OverwrittenFrames;
+             uint64_t u64AcceptedStreamClients;
+             uint64_t u64DroppedStreamClients;
+             uint32_t u32StreamClientCount;
+         } HET_CAMERA_Stats_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-camera-sessionconfig-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_SessionConfig\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             uint32_t u32CameraId;
+             const char *device_path;
+             int32_t width;
+             int32_t height;
+             int32_t fps;
+             uint32_t pixfmt_prefer;
+             int32_t buffer_count;
+             int32_t warmup_frames;
+             HET_CAMERA_PixelFormat_e output_format;
+         } HET_CAMERA_SessionConfig_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-camera-openconfig-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_OpenConfig\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             int32_t width;
+             int32_t height;
+             int32_t fps;
+             const char *device_path;
+             HET_CAMERA_PixelFormat_e output_format;
+         } HET_CAMERA_OpenConfig_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Application open configuration — selects session resolution and output format.
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Set @p output\_format before preview or capture:
+         - E\_HET\_CAMERA\_PIXEL\_YUYV:     raw YUYV/native raw for AI (width\*height\*2 bytes per frame)
+         - E\_HET\_CAMERA\_PIXEL\_RGB888:   converted RGB for UI (width\*height\*3)
+         - E\_HET\_CAMERA\_PIXEL\_BGRA8888: converted BGRA (width\*height\*4)
+         - E\_HET\_CAMERA\_PIXEL\_UYVY:     raw UYVY/native raw for AI (width\*height\*2 bytes per frame)
+
+.. _hetos-sdk-camera-data-type-het-camera-previewconfig-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_PreviewConfig\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             int32_t width;
+             int32_t height;
+             int32_t fps;
+             int32_t interval_ms;
+             const char *device_path;
+             HET_CAMERA_PixelFormat_e output_format;
+         } HET_CAMERA_PreviewConfig_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Application preview configuration (stream interval; format must match open()).
+
+.. _hetos-sdk-camera-data-type-het-camera-formatinfo-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_FormatInfo\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             uint32_t u32Fourcc;
+             char description[32];
+         } HET_CAMERA_FormatInfo_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-camera-sizeinfo-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_SizeInfo\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             int32_t width;
+             int32_t height;
+             int32_t max_fps;
+         } HET_CAMERA_SizeInfo_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-camera-capabilities-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_Capabilities\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             uint32_t u32CameraId;
+             char device_path[HET_CAMERA_MAX_DEVICE_PATH_LEN];
+             int format_count;
+             int size_count;
+             HET_CAMERA_FormatInfo_t formats[HET_CAMERA_MAX_FORMAT_NUM];
+             HET_CAMERA_SizeInfo_t sizes[HET_CAMERA_MAX_SIZE_NUM];
+         } HET_CAMERA_Capabilities_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-camera-framemeta-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_FrameMeta\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             uint32_t u32CameraId;
+             uint64_t u64FrameSeq;
+             int64_t s64TimestampNs;
+             uint32_t u32Width;
+             uint32_t u32Height;
+             HET_CAMERA_PixelFormat_e ePixelFormat;
+             uint32_t u32PayloadBytes;
+         } HET_CAMERA_FrameMeta_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-camera-notify-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_Notify\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct
+         {
+             HET_CAMERA_EventType_e eEventType;
+             HET_CAMERA_Reason_e eReason;
+             uint32_t u32CameraId;
+         } HET_CAMERA_Notify_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-camera-eventcallback-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_EventCallback\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef void (*HET_CAMERA_EventCallback_t)(const HET_CAMERA_Notify_t *notify,
+                                                    void *user_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-camera-capabilitiescallback-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_CapabilitiesCallback\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef void (*HET_CAMERA_CapabilitiesCallback_t)(const HET_CAMERA_Capabilities_t *caps,
+                                                           void *user_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Invoked once per camera during het\_camera\_init() after RefreshCameras + ProbeDevice.
+
+.. _hetos-sdk-camera-data-type-het-camera-previewframecallback-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HET\_CAMERA\_PreviewFrameCallback\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef int (*HET_CAMERA_PreviewFrameCallback_t)(const HET_CAMERA_FrameMeta_t *meta,
+                                                          const uint8_t *buffer,
+                                                          size_t buffer_bytes,
+                                                          void *user_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Preview frame delivery callback (data plane).
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         Invoked on a library-owned background thread after StartPreview + SHM/UDS
+         setup. @p buffer is valid only for the duration of this call.
+         @p meta->ePixelFormat indicates YUYV/UYVY (raw) or RGB888/BGRA8888 (converted).
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - 0 to continue preview, non-zero to stop (het\_camera\_stop\_preview()).
 
 camera/het_camera.h
 -------------------
 
-.. doxygenfile:: het_camera.h
-   :project: hetos_sdk
+.. container:: hetos-api-section hetos-api-section-description
+
+   .. rubric:: Description
+
+   Aggregate camera API header (application + internal).
+
+.. container:: hetos-api-section hetos-api-section-details
+
+   .. rubric:: Details
+
+   Application code should include only het\_camera\_app.h.
+   Test and diagnostic tools may include het\_camera\_internal.h directly.
+
+.. note::
+
+   No public macro, data type, or function declaration was detected.
 
 camera/het_camera_internal.h
 ----------------------------
 
-.. doxygenfile:: het_camera_internal.h
-   :project: hetos_sdk
+.. container:: hetos-api-section hetos-api-section-description
+
+   .. rubric:: Description
+
+   Internal / test / diagnostic camera API.
+
+.. container:: hetos-api-section hetos-api-section-details
+
+   .. rubric:: Details
+
+   Not intended for production application code. Use het\_camera\_app.h instead.
+
+Functions
+^^^^^^^^^
+
+.. _hetos-sdk-camera-function-het-camera-register-event-callback:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_register\_event\_callback(:ref:`HET_CAMERA_EventCallback_t <hetos-sdk-camera-data-type-het-camera-eventcallback-t>` callback, void \*user\_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Register or replace the process-wide event callback.
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         The function waits for callbacks using the previous user\_data to return
+         before installing the new callback. Passing NULL performs a safe unregister.
+         Returns -EBUSY while another thread is draining an old callback, or
+         -EDEADLK when replacement is attempted from the event callback itself.
+
+.. _hetos-sdk-camera-function-het-camera-unregister-event-callback:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_unregister\_event\_callback(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Disable event delivery and wait for all in-flight callbacks to return.
+
+      .. container:: hetos-api-section hetos-api-section-details
+
+         .. rubric:: Details
+
+         After a successful return, the old user\_data is no longer referenced by
+         the event callback path and may be released. Calling this function from the
+         event callback itself returns -EDEADLK and leaves the registration unchanged.
+
+.. _hetos-sdk-camera-function-het-camera-refresh:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_refresh(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Refresh the camera.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-get-camera-list:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_get\_camera\_list(:ref:`HET_CAMERA_List_t <hetos-sdk-camera-data-type-het-camera-list-t>` \*list);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get the camera list snapshot.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``list``
+              - :ref:`HET_CAMERA_List_t <hetos-sdk-camera-data-type-het-camera-list-t>` \*
+              - -
+              - Output or in/out parameter.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-get-camera-state:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_get\_camera\_state(uint32\_t camera\_id, :ref:`HET_CAMERA_State_t <hetos-sdk-camera-data-type-het-camera-state-t>` \*state);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get one camera state snapshot.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``camera_id``
+              - uint32\_t
+              - -
+              - Target identifier.
+            * - ``state``
+              - :ref:`HET_CAMERA_State_t <hetos-sdk-camera-data-type-het-camera-state-t>` \*
+              - -
+              - Output or in/out parameter.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-get-stats:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_get\_stats(:ref:`HET_CAMERA_Stats_t <hetos-sdk-camera-data-type-het-camera-stats-t>` \*stats);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get camera runtime statistics.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``stats``
+              - :ref:`HET_CAMERA_Stats_t <hetos-sdk-camera-data-type-het-camera-stats-t>` \*
+              - -
+              - Output or in/out parameter.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-dump-state:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_dump\_state(char \*buffer, size\_t buffer\_size);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Dump the camera state.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``buffer``
+              - char \*
+              - -
+              - Data buffer.
+            * - ``buffer_size``
+              - size\_t
+              - -
+              - Buffer or data size.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-open-session:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_open\_session(uint32\_t camera\_id, const :ref:`HET_CAMERA_SessionConfig_t <hetos-sdk-camera-data-type-het-camera-sessionconfig-t>` \*config);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Open the camera session.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``camera_id``
+              - uint32\_t
+              - -
+              - Target identifier.
+            * - ``config``
+              - const :ref:`HET_CAMERA_SessionConfig_t <hetos-sdk-camera-data-type-het-camera-sessionconfig-t>` \*
+              - -
+              - Input pointer value.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-close-session:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_close\_session(uint32\_t camera\_id);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Close the camera session.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``camera_id``
+              - uint32\_t
+              - -
+              - Target identifier.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-capture-frame:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_capture\_frame(uint32\_t camera\_id, :ref:`HET_CAMERA_FrameMeta_t <hetos-sdk-camera-data-type-het-camera-framemeta-t>` \*meta);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Capture one camera frame.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``camera_id``
+              - uint32\_t
+              - -
+              - Target identifier.
+            * - ``meta``
+              - :ref:`HET_CAMERA_FrameMeta_t <hetos-sdk-camera-data-type-het-camera-framemeta-t>` \*
+              - -
+              - Output or in/out parameter.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-copy-frame:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_copy\_frame(uint64\_t frame\_seq, uint8\_t \*buffer, size\_t buffer\_size, size\_t \*copied\_bytes);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Copy one captured camera frame.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``frame_seq``
+              - uint64\_t
+              - -
+              - Input parameter.
+            * - ``buffer``
+              - uint8\_t \*
+              - -
+              - Data buffer.
+            * - ``buffer_size``
+              - size\_t
+              - -
+              - Buffer or data size.
+            * - ``copied_bytes``
+              - size\_t \*
+              - -
+              - Output or in/out parameter.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-capture-into:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_capture\_into(uint32\_t camera\_id, const :ref:`HET_CAMERA_SessionConfig_t <hetos-sdk-camera-data-type-het-camera-sessionconfig-t>` \*config, uint8\_t \*buffer, size\_t buffer\_size, :ref:`HET_CAMERA_FrameMeta_t <hetos-sdk-camera-data-type-het-camera-framemeta-t>` \*meta, size\_t \*copied\_bytes);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Capture one camera frame into the provided buffer.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``camera_id``
+              - uint32\_t
+              - -
+              - Target identifier.
+            * - ``config``
+              - const :ref:`HET_CAMERA_SessionConfig_t <hetos-sdk-camera-data-type-het-camera-sessionconfig-t>` \*
+              - -
+              - Input pointer value.
+            * - ``buffer``
+              - uint8\_t \*
+              - -
+              - Data buffer.
+            * - ``buffer_size``
+              - size\_t
+              - -
+              - Buffer or data size.
+            * - ``meta``
+              - :ref:`HET_CAMERA_FrameMeta_t <hetos-sdk-camera-data-type-het-camera-framemeta-t>` \*
+              - -
+              - Output or in/out parameter.
+            * - ``copied_bytes``
+              - size\_t \*
+              - -
+              - Output or in/out parameter.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-probe-device:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_probe\_device(const char \*device\_path, :ref:`HET_CAMERA_FormatInfo_t <hetos-sdk-camera-data-type-het-camera-formatinfo-t>` \*formats, int format\_cap, :ref:`HET_CAMERA_SizeInfo_t <hetos-sdk-camera-data-type-het-camera-sizeinfo-t>` \*sizes, int size\_cap, int \*format\_count, int \*size\_count);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Probe the camera device.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``device_path``
+              - const char \*
+              - -
+              - Target path.
+            * - ``formats``
+              - :ref:`HET_CAMERA_FormatInfo_t <hetos-sdk-camera-data-type-het-camera-formatinfo-t>` \*
+              - -
+              - Output or in/out parameter.
+            * - ``format_cap``
+              - int
+              - -
+              - Element count or capacity.
+            * - ``sizes``
+              - :ref:`HET_CAMERA_SizeInfo_t <hetos-sdk-camera-data-type-het-camera-sizeinfo-t>` \*
+              - -
+              - Output or in/out parameter.
+            * - ``size_cap``
+              - int
+              - -
+              - Element count or capacity.
+            * - ``format_count``
+              - int \*
+              - -
+              - Element count or capacity.
+            * - ``size_count``
+              - int \*
+              - -
+              - Element count or capacity.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-list-frame-sizes:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_list\_frame\_sizes(const char \*device\_path, uint32\_t fourcc, :ref:`HET_CAMERA_SizeInfo_t <hetos-sdk-camera-data-type-het-camera-sizeinfo-t>` \*sizes, int cap, int \*size\_count);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         List the camera frame sizes.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``device_path``
+              - const char \*
+              - -
+              - Target path.
+            * - ``fourcc``
+              - uint32\_t
+              - -
+              - Input value.
+            * - ``sizes``
+              - :ref:`HET_CAMERA_SizeInfo_t <hetos-sdk-camera-data-type-het-camera-sizeinfo-t>` \*
+              - -
+              - Output or in/out parameter.
+            * - ``cap``
+              - int
+              - -
+              - Element count or capacity.
+            * - ``size_count``
+              - int \*
+              - -
+              - Element count or capacity.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-set-torch:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_set\_torch(uint32\_t camera\_id, int enabled);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Set the camera torch.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``camera_id``
+              - uint32\_t
+              - -
+              - Target identifier.
+            * - ``enabled``
+              - int
+              - -
+              - Boolean control flag.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-service-start-preview:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_service\_start\_preview(uint32\_t camera\_id, const :ref:`HET_CAMERA_SessionConfig_t <hetos-sdk-camera-data-type-het-camera-sessionconfig-t>` \*config, int interval\_ms);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Start service-side preview thread (no client callback).
+
+.. _hetos-sdk-camera-function-het-camera-service-stop-preview:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_service\_stop\_preview(uint32\_t camera\_id);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Stop the camera service preview.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``camera_id``
+              - uint32\_t
+              - -
+              - Target identifier.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-open-preview-stream:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_open\_preview\_stream(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Open the camera preview stream.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-close-preview-stream:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_close\_preview\_stream(int stream\_fd);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Close the camera preview stream.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``stream_fd``
+              - int
+              - -
+              - Input parameter.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-read-preview-frame:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_read\_preview\_frame(int stream\_fd, :ref:`HET_CAMERA_FrameMeta_t <hetos-sdk-camera-data-type-het-camera-framemeta-t>` \*meta, uint8\_t \*buffer, size\_t buffer\_size, size\_t \*copied\_bytes, int timeout\_ms);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Read the camera preview frame.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``stream_fd``
+              - int
+              - -
+              - Input parameter.
+            * - ``meta``
+              - :ref:`HET_CAMERA_FrameMeta_t <hetos-sdk-camera-data-type-het-camera-framemeta-t>` \*
+              - -
+              - Output or in/out parameter.
+            * - ``buffer``
+              - uint8\_t \*
+              - -
+              - Data buffer.
+            * - ``buffer_size``
+              - size\_t
+              - -
+              - Buffer or data size.
+            * - ``copied_bytes``
+              - size\_t \*
+              - -
+              - Output or in/out parameter.
+            * - ``timeout_ms``
+              - int
+              - -
+              - Timeout or interval in milliseconds.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-camera-start-preview-with-callback:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_start\_preview\_with\_callback(uint32\_t camera\_id, const :ref:`HET_CAMERA_SessionConfig_t <hetos-sdk-camera-data-type-het-camera-sessionconfig-t>` \*config, int interval\_ms, :ref:`HET_CAMERA_PreviewFrameCallback_t <hetos-sdk-camera-data-type-het-camera-previewframecallback-t>` on\_frame, void \*user\_data);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         @deprecated Use het\_camera\_start\_preview() from het\_camera\_app.h
+
+.. _hetos-sdk-camera-function-het-camera-stop-preview-with-callback:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_camera\_stop\_preview\_with\_callback(uint32\_t camera\_id);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         @deprecated Use het\_camera\_stop\_preview() from het\_camera\_app.h
 
 camera/hetv4l2.h
 ----------------
 
-.. doxygenfile:: hetv4l2.h
-   :project: hetos_sdk
+Macros
+^^^^^^
+
+.. _hetos-sdk-camera-macro-hetos-e-inval:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HETOS\_E\_INVAL
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HETOS_E_INVAL -2
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Macro definition for e inval.
+
+.. _hetos-sdk-camera-macro-hetos-e-access:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HETOS\_E\_ACCESS
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HETOS_E_ACCESS -3
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Macro definition for e access.
+
+.. _hetos-sdk-camera-macro-hetos-e-notsup:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HETOS\_E\_NOTSUP
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HETOS_E_NOTSUP -4
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Macro definition for e notsup.
+
+.. _hetos-sdk-camera-macro-hetos-e-io:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HETOS\_E\_IO
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HETOS_E_IO -5
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Macro definition for e I/O.
+
+.. _hetos-sdk-camera-macro-hetos-e-busy:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HETOS\_E\_BUSY
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HETOS_E_BUSY -6
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Macro definition for e busy.
+
+.. _hetos-sdk-camera-macro-hetos-e-internal:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HETOS\_E\_INTERNAL
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HETOS_E_INTERNAL -7
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Macro definition for e internal.
+
+.. _hetos-sdk-camera-macro-hetos-e-nomem:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HETOS\_E\_NOMEM
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HETOS_E_NOMEM -8
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Macro definition for e nomem.
+
+.. _hetos-sdk-camera-macro-hetos-e-proto:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HETOS\_E\_PROTO
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HETOS_E_PROTO -9
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Macro definition for e proto.
+
+.. _hetos-sdk-camera-macro-hetos-e-connect:
+
+.. container:: hetos-api-item hetos-api-kind-macro
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: HETOS\_E\_CONNECT
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         #define HETOS_E_CONNECT -10
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Macro definition for e connect.
+
+Data Types
+^^^^^^^^^^
+
+.. _hetos-sdk-camera-data-type-het-v4l2-config-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_v4l2\_config\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct het_v4l2_config
+         {
+             const char *device;
+             int width;
+             int height;
+             int fps;
+             uint32_t pixfmt_prefer;
+             int buffer_count;
+             int warmup_frames;
+         } het_v4l2_config_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-v4l2-fmt-info-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_v4l2\_fmt\_info\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct het_v4l2_fmt_info
+         {
+             uint32_t fourcc;
+             char description[32];
+         } het_v4l2_fmt_info_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-v4l2-size-info-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_v4l2\_size\_info\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct het_v4l2_size_info
+         {
+             int width;
+             int height;
+             int max_fps;
+         } het_v4l2_size_info_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-v4l2-out-fmt-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_v4l2\_out\_fmt\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef enum het_v4l2_out_fmt
+         {
+             HET_V4L2_OUT_YUYV = 0,
+             HET_V4L2_OUT_RGB888 = 1,
+             HET_V4L2_OUT_BGRA8888 = 2,
+             HET_V4L2_OUT_UYVY = 3,
+         } het_v4l2_out_fmt_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+.. _hetos-sdk-camera-data-type-het-v4l2-capture-req-t:
+
+.. container:: hetos-api-item hetos-api-kind-data-type
+
+   .. container:: hetos-api-signature-title
+
+      .. rubric:: het\_v4l2\_capture\_req\_t
+
+   .. container:: hetos-api-declaration
+
+      .. code-block:: c
+
+         typedef struct het_v4l2_capture_req
+         {
+             int width;
+             int height;
+             het_v4l2_out_fmt_t format;
+             int warmup_frames;
+         } het_v4l2_capture_req_t;
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         No public description is available in the exported SDK header.
+
+Functions
+^^^^^^^^^
+
+.. _hetos-sdk-camera-function-het-v4l2-device-init-ex:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_v4l2\_device\_init\_ex(const :ref:`het_v4l2_config_t <hetos-sdk-camera-data-type-het-v4l2-config-t>` \*config);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Initialize the V4L2 device ex.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``config``
+              - const :ref:`het_v4l2_config_t <hetos-sdk-camera-data-type-het-v4l2-config-t>` \*
+              - -
+              - Input pointer value.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-v4l2-device-init:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         bool het\_v4l2\_device\_init(int width, int height);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Initialize the V4L2 device.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``width``
+              - int
+              - -
+              - Input parameter.
+            * - ``height``
+              - int
+              - -
+              - Input parameter.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - true if the condition is satisfied, otherwise false.
+
+.. _hetos-sdk-camera-function-het-v4l2-device-uninit:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         void het\_v4l2\_device\_uninit(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Uninitialize the V4L2 device.
+
+.. _hetos-sdk-camera-function-het-v4l2-is-ready:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         bool het\_v4l2\_is\_ready(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Check whether the V4L2 backend is ready.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - true if the condition is satisfied, otherwise false.
+
+.. _hetos-sdk-camera-function-het-v4l2-get-actual-size:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_v4l2\_get\_actual\_size(int \*width, int \*height);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get the active V4L2 frame size.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``width``
+              - int \*
+              - -
+              - Output or in/out parameter.
+            * - ``height``
+              - int \*
+              - -
+              - Output or in/out parameter.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-v4l2-get-pixel-format:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         uint32\_t het\_v4l2\_get\_pixel\_format(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get the active V4L2 pixel format.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-v4l2-get-device-path:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         const char \* het\_v4l2\_get\_device\_path(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get the active V4L2 device path.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Pointer to the configured device path.
+
+.. _hetos-sdk-camera-function-het-v4l2-set-warmup-frames:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         void het\_v4l2\_set\_warmup\_frames(int count);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Set the number of V4L2 warmup frames.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``count``
+              - int
+              - -
+              - Element count or capacity.
+
+.. _hetos-sdk-camera-function-het-v4l2-get-warmup-frames:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_v4l2\_get\_warmup\_frames(void);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get the configured number of V4L2 warmup frames.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-v4l2-get-yuyv-into:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_v4l2\_get\_yuyv\_into(int width, int height, uint8\_t \*yuyv, size\_t yuyv\_size);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Read one V4L2 YUYV frame into the provided buffer.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``width``
+              - int
+              - -
+              - Input parameter.
+            * - ``height``
+              - int
+              - -
+              - Input parameter.
+            * - ``yuyv``
+              - uint8\_t \*
+              - -
+              - Output or in/out parameter.
+            * - ``yuyv_size``
+              - size\_t
+              - -
+              - Buffer or data size.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-v4l2-get-rgb-into:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_v4l2\_get\_rgb\_into(int width, int height, uint8\_t \*rgb, size\_t rgb\_size);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Read one V4L2 RGB frame into the provided buffer.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``width``
+              - int
+              - -
+              - Input parameter.
+            * - ``height``
+              - int
+              - -
+              - Input parameter.
+            * - ``rgb``
+              - uint8\_t \*
+              - -
+              - Output or in/out parameter.
+            * - ``rgb_size``
+              - size\_t
+              - -
+              - Buffer or data size.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-v4l2-get-argb-into:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_v4l2\_get\_argb\_into(int width, int height, uint8\_t \*argb, size\_t argb\_size);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Read one V4L2 ARGB frame into the provided buffer.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``width``
+              - int
+              - -
+              - Input parameter.
+            * - ``height``
+              - int
+              - -
+              - Input parameter.
+            * - ``argb``
+              - uint8\_t \*
+              - -
+              - Output or in/out parameter.
+            * - ``argb_size``
+              - size\_t
+              - -
+              - Buffer or data size.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-v4l2-capture:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_v4l2\_capture(const :ref:`het_v4l2_capture_req_t <hetos-sdk-camera-data-type-het-v4l2-capture-req-t>` \*req, uint8\_t \*buf, size\_t buf\_size);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Capture one frame with the V4L2 backend.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``req``
+              - const :ref:`het_v4l2_capture_req_t <hetos-sdk-camera-data-type-het-v4l2-capture-req-t>` \*
+              - -
+              - Input pointer value.
+            * - ``buf``
+              - uint8\_t \*
+              - -
+              - Data buffer.
+            * - ``buf_size``
+              - size\_t
+              - -
+              - Buffer or data size.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-v4l2-image-get:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         void het\_v4l2\_image\_get(int width, int height, unsigned char \*argb);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get one decoded V4L2 image.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``width``
+              - int
+              - -
+              - Input parameter.
+            * - ``height``
+              - int
+              - -
+              - Input parameter.
+            * - ``argb``
+              - unsigned char \*
+              - -
+              - Output or in/out parameter.
+
+.. _hetos-sdk-camera-function-het-v4l2-get-rgb-value:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         unsigned char \* het\_v4l2\_get\_RGB\_value(int pic\_width, int pic\_height);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Get one RGB pixel buffer from the V4L2 backend.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``pic_width``
+              - int
+              - -
+              - Target image width.
+            * - ``pic_height``
+              - int
+              - -
+              - Target image height.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Pointer to the RGB buffer.
+
+.. _hetos-sdk-camera-function-het-v4l2-probe-device:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_v4l2\_probe\_device(const char \*device, :ref:`het_v4l2_fmt_info_t <hetos-sdk-camera-data-type-het-v4l2-fmt-info-t>` \*fmts, int fmt\_cap, :ref:`het_v4l2_size_info_t <hetos-sdk-camera-data-type-het-v4l2-size-info-t>` \*sizes, int size\_cap, int \*fmt\_count, int \*size\_count);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         Probe the V4L2 device capabilities.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``device``
+              - const char \*
+              - -
+              - Input pointer value.
+            * - ``fmts``
+              - :ref:`het_v4l2_fmt_info_t <hetos-sdk-camera-data-type-het-v4l2-fmt-info-t>` \*
+              - -
+              - Output or in/out parameter.
+            * - ``fmt_cap``
+              - int
+              - -
+              - Element count or capacity.
+            * - ``sizes``
+              - :ref:`het_v4l2_size_info_t <hetos-sdk-camera-data-type-het-v4l2-size-info-t>` \*
+              - -
+              - Output or in/out parameter.
+            * - ``size_cap``
+              - int
+              - -
+              - Element count or capacity.
+            * - ``fmt_count``
+              - int \*
+              - -
+              - Element count or capacity.
+            * - ``size_count``
+              - int \*
+              - -
+              - Element count or capacity.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.
+
+.. _hetos-sdk-camera-function-het-v4l2-list-frame-sizes:
+
+.. container:: hetos-api-item hetos-api-kind-function
+
+   .. container:: hetos-api-signature-title
+
+      .. parsed-literal::
+
+         int het\_v4l2\_list\_frame\_sizes(uint32\_t fourcc, :ref:`het_v4l2_size_info_t <hetos-sdk-camera-data-type-het-v4l2-size-info-t>` \*sizes, int cap, int \*size\_count);
+
+   .. container:: hetos-api-body
+
+      .. container:: hetos-api-section hetos-api-section-description
+
+         .. rubric:: Description
+
+         List the V4L2 frame sizes for the specified format.
+
+      .. container:: hetos-api-section hetos-api-section-parameters
+
+         .. rubric:: Parameters
+
+         .. list-table::
+            :header-rows: 1
+
+            * - Parameter
+              - Type
+              - Direction
+              - Description
+            * - ``fourcc``
+              - uint32\_t
+              - -
+              - Input value.
+            * - ``sizes``
+              - :ref:`het_v4l2_size_info_t <hetos-sdk-camera-data-type-het-v4l2-size-info-t>` \*
+              - -
+              - Output or in/out parameter.
+            * - ``cap``
+              - int
+              - -
+              - Element count or capacity.
+            * - ``size_count``
+              - int \*
+              - -
+              - Element count or capacity.
+
+      .. container:: hetos-api-section hetos-api-section-return-value
+
+         .. rubric:: Return Value
+
+         - Function result defined by the implementation.

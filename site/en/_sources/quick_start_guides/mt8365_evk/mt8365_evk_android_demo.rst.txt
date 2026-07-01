@@ -1,0 +1,224 @@
+MT8365 EVK Android Demo
+=======================
+
+This guide describes the Windows host setup, board connection, serial console,
+and SP Flash Tool based image flashing workflow for the MT8365 Evaluation Kit
+Android demo release.
+
+Before starting a customer demo or engineering validation, prepare the released
+Android image package, SP Flash Tool package, MediaTek USB driver, release
+notes, and board-specific configuration files. Confirm that the board version,
+OSM module version, peripheral list, and Android image package belong to the
+same release baseline.
+
+The reference procedure in this page is based on the following environment:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 32 68
+
+   * - Item
+     - Value
+   * - Host PC
+     - Windows 10 or Windows 11 64-bit
+   * - Evaluation board
+     - MT8365 Evaluation Kit
+   * - Flashing tool
+     - SP Flash Tool
+   * - Firmware format
+     - MediaTek scatter image package
+   * - Debug interface
+     - Debug UART and USB download interface
+
+.. rubric:: Demo Requirements
+
+Prepare the following items before starting:
+
+- MT8365 Evaluation Kit main board.
+- Power adapter matched to the EVK input requirements.
+- USB cable for SP Flash Tool download mode.
+- USB-to-UART cable or onboard debug UART connection.
+- Windows host PC.
+- Released MT8365 Android image package with scatter file.
+- SP Flash Tool package and MediaTek USB driver delivered by the release.
+- Serial terminal such as Xshell, PuTTY, or Tera Term.
+
+Setup PC Environment
+====================
+
+Install the board-specific USB driver and flashing utility from the MT8365 EVK
+release package before connecting the board.
+
+For common Windows ADB, fastboot, UART driver, and serial terminal setup, refer
+to :doc:`Setup Tool Environment (Windows) </get_started/environment_setup/setup_tool_environment_windows>`.
+
+Board-specific preparation:
+
+1. Install the MediaTek USB driver required by SP Flash Tool download mode.
+2. Extract the MT8365 Android image package to a short ASCII-only Windows path.
+3. Extract the SP Flash Tool package to a short ASCII-only Windows path.
+4. Confirm that the image package contains the MediaTek scatter file.
+5. Keep the serial console log enabled during flashing and first boot.
+
+Kit Hardware Installation
+=========================
+
+Connect the MT8365 Evaluation Kit before applying power.
+
+1. Connect the debug UART to the host PC through the USB-to-UART cable or
+   onboard debug UART connection.
+2. Connect the USB download port required by SP Flash Tool.
+3. Connect the display, camera, speaker, Ethernet, USB peripherals, or other
+   interfaces required by the validation plan.
+4. Connect the power adapter according to the board release note.
+5. Confirm that the power/status indicator is on and that serial output is
+   visible when the board boots.
+
+.. image:: ../../_static/quick_start_guides/mt8365_evk/mt8365_evk_front.jpg
+   :alt: MT8365 EVK hardware connection reference
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 1 </span><span class="caption-text">MT8365 EVK front-side connector and peripheral reference.</span></p>
+
+Connect to the Serial Console
+=============================
+
+Use the Windows serial terminal to monitor bootloader, kernel, and Android
+userspace logs from the MT8365 EVK debug UART. The reference serial
+configuration is ``921600`` baud, 8 data bits, no parity, 1 stop bit, and no
+flow control unless the release note specifies a different value.
+
+.. container:: serial-console-tabs
+
+   .. container:: serial-console-tabbar
+
+      .. container:: serial-console-tab serial-console-tab-active
+
+         Windows
+
+
+   .. container:: serial-console-panel
+
+      * Check Device Manager and confirm that the USB serial device appears
+        under **Ports (COM & LPT)**.
+      * Configure the serial terminal to use the COM port connected to the
+        MT8365 EVK debug UART.
+      * Set the baud rate to **921600**.
+      * Use 8 data bits, 1 stop bit, no parity, and no flow control unless the
+        release note specifies a different configuration.
+      * Enable log capture before flashing, resetting, or booting Android.
+
+      .. image:: ../../_static/quick_start_guides/mt8365_evk/mt8365_serial_console.png
+         :alt: MT8365 EVK serial terminal configuration
+         :align: center
+         :width: 72%
+         :class: serial-console-example
+
+      .. raw:: html
+
+         <p class="caption"><span class="caption-number">Figure 2 </span><span class="caption-text">MT8365 EVK serial console configuration example.</span></p>
+
+During boot, the serial console should show preloader, LK/U-Boot if available,
+kernel, and Android userspace startup messages. If no log is visible, check the
+debug UART pinout, USB serial adapter voltage level, baud rate, and board power
+state before continuing with software debugging.
+
+Flash the Image
+===============
+
+Use SP Flash Tool to flash the released MT8365 Android scatter image package.
+The exact SP Flash Tool version, Download Agent file, scatter file name, and
+download mode should follow the release note delivered with the image package.
+
+Typical SP Flash Tool workflow:
+
+1. Power off the MT8365 EVK.
+2. Open ``flash_tool.exe`` from the SP Flash Tool package.
+3. Select the release-provided Download Agent if the project package specifies
+   one.
+4. Click **Scatter-loading File** and select the scatter file from the MT8365
+   Android image package.
+
+.. image:: ../../_static/quick_start_guides/mt8365_evk/sp_flash_tool_scatter_choose.png
+   :alt: SP Flash Tool scatter loading button
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 3 </span><span class="caption-text">Select the scatter-loading file entry in SP Flash Tool.</span></p>
+
+.. image:: ../../_static/quick_start_guides/mt8365_evk/sp_flash_tool_select_scatter.png
+   :alt: Select the MediaTek Android scatter file
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 4 </span><span class="caption-text">Select the MediaTek Android scatter file from the firmware package.</span></p>
+
+5. Confirm that the partition list is loaded correctly.
+6. Select **Download Only** unless the release note requires another mode.
+7. Keep ``preloader`` unchecked unless the release note explicitly requires
+   updating it.
+
+.. image:: ../../_static/quick_start_guides/mt8365_evk/sp_flash_tool_untick_preloader.png
+   :alt: Keep preloader unchecked in SP Flash Tool
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 5 </span><span class="caption-text">Keep the preloader unchecked unless the release note explicitly requires updating it.</span></p>
+
+8. Click **Download**.
+
+.. image:: ../../_static/quick_start_guides/mt8365_evk/sp_flash_tool_download.png
+   :alt: Click Download in SP Flash Tool
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 6 </span><span class="caption-text">Click Download to start the SP Flash Tool flashing workflow.</span></p>
+
+9. Connect the powered-off board to the Windows host through the USB download
+   port, then apply power or trigger the board-specific download sequence.
+10. Wait until the flashing progress starts automatically.
+
+.. image:: ../../_static/quick_start_guides/mt8365_evk/sp_flash_tool_flashing.png
+   :alt: SP Flash Tool flashing progress
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 7 </span><span class="caption-text">SP Flash Tool displays progress after the target is detected.</span></p>
+
+11. Wait until SP Flash Tool reports the download is complete.
+12. Disconnect and reboot the board.
+13. Monitor the serial console until Android reaches userspace.
+
+.. image:: ../../_static/quick_start_guides/mt8365_evk/sp_flash_tool_green_tick.png
+   :alt: SP Flash Tool download complete
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 8 </span><span class="caption-text">SP Flash Tool reports Download OK after flashing completes.</span></p>
+
+.. note::
+
+   Do not interrupt power or USB while SP Flash Tool is writing images. If the
+   tool does not detect the board, reinstall the MediaTek USB driver, check the
+   USB cable, repeat the board download-mode sequence, and verify that the
+   correct scatter package is selected.
+
+After flashing, archive the SP Flash Tool log, serial boot log, image package
+name, scatter file name, tool version, and basic validation result as release
+evidence.
+

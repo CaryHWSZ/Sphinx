@@ -1,18 +1,19 @@
 Modifying Board Assets
 ======================
 
-Board assets include product configuration, boot logo, init scripts,
-service configuration, default application files, firmware, and factory
-test assets.
+Board assets include product configuration, boot logo, init scripts, service
+configuration, default application files, firmware, device tree data, boot
+environment, and factory test assets.
 
-Product Assets
---------------
+Build the Modified Component
+----------------------------
 
-Document where each product asset is stored, how it is selected by the
-product configuration, and which rootfs path receives the generated file.
+After modifying U-Boot, kernel, DTB, boot assets, service configuration, or
+rootfs assets, rebuild the corresponding platform component before flashing it
+to the target board.
 
-Validation
-----------
+Use the platform-specific build guide for the selected SoC:
 
-Every asset change should include a build verification item and a runtime
-verification item so that customer projects can reproduce the result.
+- :doc:`NXP i.MX Yocto Build Guide <linux_development/platform_build_guides/nxp_imx_yocto_build_guide>`
+- :doc:`MediaTek Yocto Build Guide <linux_development/platform_build_guides/mediatek_yocto_build_guide>`
+- :doc:`Rockchip Buildroot Build Guide <linux_development/platform_build_guides/rockchip_buildroot_build_guide>`

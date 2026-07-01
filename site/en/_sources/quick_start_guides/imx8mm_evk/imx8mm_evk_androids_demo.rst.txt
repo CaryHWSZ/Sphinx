@@ -1,0 +1,207 @@
+﻿i.MX8MM EVK Android Demo
+========================
+
+This guide describes how to use the NXP UUU tool to download an Android image
+to an i.MX 8M Mini EVK LPDDR4 board and boot the system with output on the display
+panel.
+
+i.MX8MM EVK Android Demo image packages use the UUU tool for image download. The official
+UUU prebuilt binaries and documentation are available from the NXP mfgtools release page:
+
+- UUU release page: https://github.com/NXPmicro/mfgtools/releases
+- UUU documentation: https://github.com/NXPmicro/mfgtools/wiki
+
+The reference procedure in this page is based on the following environment:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 32 68
+
+   * - Item
+     - Value
+   * - Host PC
+     - Windows 10 64-bit
+   * - Evaluation board
+     - i.MX 8M Mini EVK LPDDR4
+   * - BSP package
+     - Android Q12.0.0_1.0.0 demo images
+   * - Display panel
+     - T069QT
+   * - Recommended UUU version
+     - UUU 1.4.182
+
+.. rubric:: Demo Requirements
+
+Prepare the following items before starting:
+
+- i.MX 8M Mini EVK LPDDR4 board.
+- T069QT mipi display panel.
+- Power adapter connected to the EVK power input.
+- USB OTG cable connected to the download port.
+- USB Type-C cable connected to the debug serial port.
+- Windows 10 64-bit host PC.
+- Android Q12.0.0_1.0.0 demo image package for i.MX8MM LPDDR4 EVK.
+- <code>uuu.exe</code> from the UUU 1.4.182 release.
+
+Setup PC Environment
+====================
+
+Install the Windows tools and drivers before connecting the board.For common Windows ADB, fastboot, UART driver, and serial terminal setup, refer
+to :doc:`Setup Tool Environment (Windows) </get_started/environment_setup/setup_tool_environment_windows>`.
+
+Board-specific preparation:
+
+1. Install the FTDI USB-to-serial driver if Windows cannot automatically
+   enumerate the onboard FT2232D serial device.
+2. Download UUU from the NXP mfgtools GitHub release page. For Android
+   Q12.0.0_1.0.0, use ``uuu.exe`` from UUU 1.4.182.
+3. Download the Android Q12.0.0_1.0.0 demo image package for
+   ``i.MX 8M Mini LPDDR4 EVK`` from the Shenzhen H&T Intelligent Control Co.,
+   Ltd.
+4. Extract ``android-12.0.0_1.0.0_image_8mmevk.tar.gz``. The extracted package
+   contains the prebuilt images and the ``uuu_imx_android_flash`` tool.
+5. Copy ``uuu.exe`` into the extracted Android demo image directory so the
+   flashing batch file can invoke it directly.
+
+.. image:: ../../_static/quick_start_guides/imx8mm_evk/imx8mm_device_manager_missing_ftdi.png
+   :alt: Windows Device Manager before FTDI driver installation
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 1 </span><span class="caption-text">Windows may show unresolved USB serial devices before the FTDI driver is installed.</span></p>
+
+.. image:: ../../_static/quick_start_guides/imx8mm_evk/imx8mm_device_manager_serial_ports.png
+   :alt: Windows Device Manager after serial driver installation
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 2 </span><span class="caption-text">After installing the driver, the debug serial ports appear under <code>Ports (COM &amp; LPT)</code>.</span></p>
+
+.. image:: ../../_static/quick_start_guides/imx8mm_evk/imx8mm_uuu_release_13124.png
+   :alt: UUU 1.4.182 release package
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 3 </span><span class="caption-text">Download <code>uuu.exe</code> from the UUU 1.4.182 release for the Windows host.</span></p>
+
+.. image:: ../../_static/quick_start_guides/imx8mm_evk/imx8mm_android_image_package_folder.png
+   :alt: Extracted Android image package folder
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 4 </span><span class="caption-text">Copy <code>uuu.exe</code> into the extracted Android image directory before running the flashing batch file.</span></p>
+
+Kit Hardware Installation
+=========================
+
+Connect the i.MX 8M Mini EVK LPDDR4 board before applying power.
+
+1. Put the board into serial download mode:
+
+   - set ``SW11`` to ``10`` from bit 0 to bit 1.
+
+2. Connect ``J1`` to the host PC with a USB OTG cable.
+3. Connect ``J9`` USB Type-C to the host PC for the debug serial console.
+4. Connect ``J18`` to display panel.
+5. Connect the power adapter to ``J3``.
+6. Power on the EVK with ``SW01``.
+
+.. image:: ../../_static/quick_start_guides/imx8mm_evk/imx8mm_evk_oled_setup.png
+   :alt: i.MX 8M Mini EVK connected to display panel
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 5 </span><span class="caption-text">i.MX 8M Mini EVK LPDDR4 board connected to the OLED display panel and host PC cables.</span></p>
+
+Connect to the Serial Console
+=============================
+
+Use the Windows serial terminal to monitor bootloader, kernel, and Android
+userspace logs from the EVK debug UART. The reference serial configuration is
+``115200`` baud, 8 data bits, no parity, 1 stop bit, and no flow control.
+
+1. Open Device Manager and identify the EVK USB serial COM port.
+2. Open PuTTY or another serial terminal.
+3. Select ``Serial`` mode.
+4. Set the serial line to the detected COM port, for example ``COM4``.
+5. Set speed to ``115200``.
+6. Enable log capture before running the flashing command or booting Android.
+
+.. image:: ../../_static/quick_start_guides/imx8mm_evk/imx8mm_putty_serial_115200.png
+   :alt: PuTTY serial configuration for i.MX 8M Mini EVK
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 6 </span><span class="caption-text">PuTTY serial configuration used for the i.MX 8M Mini EVK debug console.</span></p>
+
+Flash the Image
+===============
+
+Use ``uuu_imx_android_flash.bat`` from the extracted Android demo image
+package to flash the EVK. For the OLED display workflow, pass the
+``-d mipi-panel`` option so the MIPI panel device tree overlay is selected.
+
+The Android flashing command used by this reference workflow is:
+
+.. code-block:: powershell
+
+   .\uuu_imx_android_flash.bat -f imx8mm -e -d mipi-panel -u trusty
+
+The command options are documented in the Android Quick Start Guide. The most
+important options for this workflow are:
+
+- ``-f imx8mm``: select the i.MX 8M Mini SoC family.
+- ``-e``: erase user data after images are flashed.
+- ``-d mipi-panel``: flash the MIPI panel DTBO image for display panel output.
+- ``-u trusty``: flash the trusty image.
+
+.. image:: ../../_static/quick_start_guides/imx8mm_evk/imx8mm_uuu_flash_options_01.png
+   :alt: Android uuu_imx_android_flash options table
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 7 </span><span class="caption-text">Common options for <code>uuu_imx_android_flash</code>.</span></p>
+
+Run the command from an administrator PowerShell window. If the command is run
+from a normal command prompt, Windows may report insufficient privilege for the
+USB operation.
+
+.. image:: ../../_static/quick_start_guides/imx8mm_evk/imx8mm_uuu_privilege_error.png
+   :alt: UUU insufficient privilege error
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 8 </span><span class="caption-text">Insufficient privilege error when the flashing command is not run with administrator permissions.</span></p>
+
+.. image:: ../../_static/quick_start_guides/imx8mm_evk/imx8mm_uuu_admin_success.png
+   :alt: Successful UUU flashing from administrator PowerShell
+   :align: center
+   :width: 100%
+
+.. raw:: html
+
+   <p class="caption"><span class="caption-number">Figure 9 </span><span class="caption-text">Successful flashing from an administrator PowerShell window.</span></p>
+
+After flashing, power off the board and configure the EVK boot switches for
+eMMC boot. For a Rev. C board, use the following boot switch settings:
+
+- eMMC boot: set ``SW10`` to ``11``.
+
+Power on the board. The Android launcher or boot animation should be displayed on the mipi panel.
+

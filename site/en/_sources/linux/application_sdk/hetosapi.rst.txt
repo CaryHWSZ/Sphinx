@@ -1,12 +1,13 @@
-HETOS API Overview
-==================
+SDK Overview
+============
 
-``hetosapi`` is the unified SDK library used by customer applications to
-access HETOS capabilities. Documentation is organized by module instead of
-using one umbrella header for every feature.
+``hetosapi`` is the unified Linux SDK library used by customer applications
+to access HETOS capabilities. The SDK is organized by functional module so
+applications can integrate only the headers, services, and examples required
+by the product.
 
-Documentation Scope
--------------------
+SDK Documentation Scope
+-----------------------
 
 Each module should include:
 

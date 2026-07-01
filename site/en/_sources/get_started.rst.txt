@@ -1,0 +1,17 @@
+Get Started
+===========
+
+This guide introduces the common development preparation flow for HETOS
+supported platforms. Use it as the entry point before building Android or
+Linux images, preparing host tools, flashing boards, or starting customer demo
+validation.
+
+.. toctree::
+   :maxdepth: 2
+
+   Environment Setup <get_started/environment_setup/index>
+
+The current get-started scope focuses on host environment preparation. Board
+flashing, source build, release download, and validation workflows are
+documented in the corresponding platform quick-start, Android, and Linux
+sections.

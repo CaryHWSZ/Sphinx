@@ -1,30 +1,16 @@
-Get Started
+﻿Get Started
 ===========
 
-Use this page as the entry point for a new Android project.
+This guide introduces the Android development preparation flow for HETOS
+supported platforms. Use it as the entry point before building Android images,
+preparing host tools, flashing boards, or starting customer demo validation.
 
-Preparation
------------
+.. toctree::
+   :maxdepth: 2
 
-1. Confirm the target evaluation kit and Android release.
-2. Prepare the Linux build host and required vendor tools.
-3. Connect serial console, USB debug, power, display, network, and any
-   module-specific test fixture.
-4. Obtain the Android source package, prebuilt image package, and release
-   notes from the project delivery.
+   Environment Setup <get_started/environment_setup/index>
 
-Build and Flash
----------------
-
-1. Select the product configuration with the project-provided lunch combo.
-2. Build the Android images according to the release build notes.
-3. Flash the required bootloader, boot, vendor_boot, dtbo, vendor, system,
-   product, and userdata images.
-4. Boot the board and verify serial console, ADB, display, network, and
-   core hardware functions.
-
-Validation
-----------
-
-Run the project smoke test first, then continue with module validation,
-factory test, CTS/VTS, stability, and customer acceptance items.
+The current Android get-started scope focuses on host environment preparation.
+Board flashing, source build, release download, and validation workflows are
+documented in the corresponding platform quick-start and Android development
+sections.

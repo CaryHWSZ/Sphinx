@@ -1,7 +1,7 @@
-SDK Package Layout
-==================
+SDK Package Structure
+=====================
 
-The recommended SDK release layout is:
+The recommended SDK release package structure is:
 
 .. code-block:: text
 
