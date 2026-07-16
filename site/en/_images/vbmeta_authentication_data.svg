@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">vbmeta authentication data block</title>
+  <desc id="desc">Authentication data contains hash data and signature data with alignment padding.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box{fill:#f8fafc;stroke:#64748b;stroke-width:2;rx:8}
+      .hash{fill:#e0f2fe;stroke:#0284c7}
+      .sig{fill:#fef3c7;stroke:#d97706}
+      .pad{fill:#f1f5f9;stroke:#94a3b8;stroke-dasharray:6 5}
+      .title{font:700 21px Arial,sans-serif;fill:#1f2937}
+      .text{font:16px Arial,sans-serif;fill:#334155}
+      .mono{font:16px Consolas,monospace;fill:#0f172a}
+      .arrow{stroke:#475569;stroke-width:2.3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1120" height="420" fill="#ffffff"/>
+  <text x="40" y="48" class="title">Authentication Data Block</text>
+  <rect x="75" y="92" width="250" height="88" class="box"/>
+  <text x="133" y="128" class="title">Header</text>
+  <text x="118" y="157" class="text">AvbVBMetaImageHeader</text>
+  <rect x="75" y="220" width="250" height="88" class="box"/>
+  <text x="125" y="256" class="title">Auxiliary Data</text>
+  <text x="122" y="285" class="text">Descriptors and public key</text>
+  <path d="M325 136 H390" class="arrow"/>
+  <path d="M325 264 H365 V168 H390" class="arrow"/>
+  <rect x="405" y="92" width="260" height="88" class="hash" rx="8"/>
+  <text x="485" y="128" class="title">Hash Data</text>
+  <text x="452" y="157" class="mono">SHA-256: 0x20 bytes</text>
+  <path d="M665 136 H735" class="arrow"/>
+  <rect x="750" y="92" width="280" height="88" class="sig" rx="8"/>
+  <text x="813" y="128" class="title">Signature Data</text>
+  <text x="802" y="157" class="mono">RSA-4096: 0x200 bytes</text>
+  <rect x="750" y="220" width="280" height="68" class="pad" rx="8"/>
+  <text x="840" y="260" class="text">Alignment padding</text>
+  <rect x="405" y="230" width="260" height="88" class="box"/>
+  <text x="430" y="263" class="text">Hash authenticates</text>
+  <text x="430" y="286" class="text">header + auxiliary data.</text>
+  <rect x="750" y="318" width="280" height="58" class="box"/>
+  <text x="775" y="353" class="text">Signature authenticates hash.</text>
+</svg>

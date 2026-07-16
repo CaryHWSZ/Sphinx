@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Secure boot certificate chain</title>
+  <desc id="desc">Certificate chain showing image, Cert1, Cert2, root public key, image public key, and image hash.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <style>
+      .bg{fill:#f8fafc}
+      .title{fill:#1f2937;font:700 30px Arial,sans-serif;text-anchor:middle}
+      .body{fill:#1f2937;font:20px Arial,sans-serif}
+      .small{fill:#334155;font:17px Arial,sans-serif}
+      .label{fill:#ffffff;font:700 19px Arial,sans-serif;text-anchor:middle}
+      .panel{fill:#ffffff;stroke:#cbd5e1;stroke-width:2;rx:10}
+      .image{fill:#f59e0b;stroke:#b45309;stroke-width:2;rx:6}
+      .cert1{fill:#0878bd;stroke:#075985;stroke-width:2;rx:6}
+      .cert2{fill:#84cc16;stroke:#4d7c0f;stroke-width:2;rx:6}
+      .root{fill:#dc2626;stroke:#991b1b;stroke-width:2;rx:6}
+      .hash{fill:#f97316;stroke:#c2410c;stroke-width:2;rx:6}
+      .arrow{stroke:#d97706;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1280" height="720" rx="14"/>
+  <text class="title" x="640" y="48">Certificate Chain</text>
+
+  <rect class="panel" x="54" y="82" width="520" height="554"/>
+  <text class="body" x="90" y="130">- Image is appended with Cert1 and Cert2.</text>
+  <text class="small" x="118" y="166">Certificates use x509v3 format.</text>
+  <text class="body" x="90" y="224">- Root key pair signs Cert1.</text>
+  <text class="small" x="118" y="260">Cert1 carries the root public key and image public key.</text>
+  <text class="body" x="90" y="318">- Image key pair signs Cert2.</text>
+  <text class="small" x="118" y="354">Cert2 carries the image public key and image hash.</text>
+  <text class="body" x="90" y="412">- Signature algorithm:</text>
+  <text class="small" x="118" y="448">RSA2048 + PSS + SHA256.</text>
+  <text class="body" x="90" y="506">- Signed images in one release share</text>
+  <text class="body" x="118" y="538">the same root key pair.</text>
+
+  <rect class="panel" x="628" y="82" width="270" height="554"/>
+  <text class="small" x="696" y="124">Signed image layout</text>
+  <rect class="image" x="680" y="158" width="166" height="190"/>
+  <text class="label" x="763" y="260">Image</text>
+  <rect class="cert1" x="680" y="360" width="166" height="58"/>
+  <text class="label" x="763" y="396">Cert1</text>
+  <rect class="cert2" x="680" y="438" width="166" height="58"/>
+  <text class="label" x="763" y="474">Cert2</text>
+
+  <rect class="panel" x="954" y="82" width="270" height="554"/>
+  <text class="small" x="1021" y="124">Certificate data</text>
+  <rect class="root" x="1008" y="154" width="162" height="62"/>
+  <text class="label" x="1089" y="180">Root public</text>
+  <text class="label" x="1089" y="204">key</text>
+  <rect class="cert1" x="1008" y="248" width="162" height="58"/>
+  <text class="label" x="1089" y="284">Cert1</text>
+  <rect class="cert1" x="1008" y="318" width="162" height="72"/>
+  <text class="label" x="1089" y="346">Root public</text>
+  <text class="label" x="1089" y="370">key</text>
+  <rect class="cert1" x="1008" y="402" width="162" height="72"/>
+  <text class="label" x="1089" y="430">Image public</text>
+  <text class="label" x="1089" y="454">key</text>
+  <rect class="cert2" x="1008" y="506" width="162" height="58"/>
+  <text class="label" x="1089" y="542">Cert2</text>
+  <rect class="hash" x="1008" y="576" width="162" height="58"/>
+  <text class="label" x="1089" y="612">Image hash</text>
+
+  <path class="arrow" d="M846 389 H932 V277 H1000"/>
+  <path class="arrow" d="M846 467 H932 V535 H1000"/>
+</svg>

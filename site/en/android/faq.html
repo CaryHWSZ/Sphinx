@@ -10,13 +10,13 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=ce659717" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=139d83e4" />
       <link rel="stylesheet" type="text/css" href="../_static/css/brand.css?v=67527d5a" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=34cd777e"></script>
+      <script src="../_static/documentation_options.js?v=3e284ad2"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/design-tabs.js?v=f930bc37"></script>
@@ -139,43 +139,83 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">FAQ</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#build">Build</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#flash-and-boot">Flash and Boot</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#runtime">Runtime</a></li>
-</ul>
-</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="boot_architecture.html">Boot Architecture</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="boot_architecture.html#boot-flow">Boot Flow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="boot_architecture.html#image-layout">Image Layout</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="boot_architecture/image_layout/mt8365_partition_layout.html">MT8365 Partition Layout</a></li>
-<li class="toctree-l3"><a class="reference internal" href="boot_architecture/image_layout/rk3566_partition_layout.html">RK3566 Partition Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="boot_architecture.html#boot-flow">Boot Flow</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html">MT8365 Boot Flow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#boot-sequence">Boot Sequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#power-on">Power On</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#boot-rom">Boot ROM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#preloader">Preloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#little-kernel">Little Kernel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#linux-kernel">Linux Kernel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#android-init">Android Init</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#android-framework">Android Framework</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#validation-checklist">Validation Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="boot_architecture.html#security">Security</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="boot_architecture/Security/mt8365_secure_boot/index.html">MT8365 Secure Boot</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="boot_architecture/Security/mt8365_secure_boot/boot_flow.html">MT8365 Boot Flow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="boot_architecture/Security/mt8365_secure_boot/configuration.html">MT8365 Secure Boot Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/boot_flow/rk3566_boot_flow.html">RK3566 Boot Flow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/rk3566_boot_flow.html#overview">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/rk3566_boot_flow.html#boot-stages">Boot Stages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/rk3566_boot_flow.html#image-responsibilities">Image Responsibilities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/rk3566_boot_flow.html#validation-checklist">Validation Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/rk3566_boot_flow.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="boot_architecture/Security/mt8385_secure_boot/index.html">MT8385 Secure Boot</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="boot_architecture/Security/mt8385_secure_boot/boot_flow.html">MT8385 Boot Flow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="boot_architecture/Security/mt8385_secure_boot/configuration.html">MT8385 Secure Boot Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/boot_flow/imx8mm_boot_flow.html">i.MX8MM Boot Flow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/imx8mm_boot_flow.html#overview">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/imx8mm_boot_flow.html#boot-stages">Boot Stages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/imx8mm_boot_flow.html#image-responsibilities">Image Responsibilities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/imx8mm_boot_flow.html#validation-checklist">Validation Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/imx8mm_boot_flow.html#related-pages">Related Pages</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="boot_architecture.html#partition-layout">Partition Layout</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/partition_layout/mt8365_partition_layout.html">MT8365 Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/partition_layout/mt8385_partition_layout.html">MT8385 Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/partition_layout/rk3566_partition_layout.html">RK3566 Partition Layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="boot_architecture.html#secure-boot">Secure Boot</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/secure_boot/mt8365_secure_boot/index.html">MT8365 Secure Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/secure_boot/mt8365_secure_boot/index.html#certificate-chain">Certificate Chain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/secure_boot/mt8365_secure_boot/index.html#verification-sequence">Verification Sequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/secure_boot/mt8365_secure_boot/index.html#enablement-workflow">Enablement Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/secure_boot/mt8385_secure_boot/index.html">MT8385 Secure Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/secure_boot/mt8385_secure_boot/index.html#certificate-chain">Certificate Chain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/secure_boot/mt8385_secure_boot/index.html#verification-sequence">Verification Sequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/secure_boot/mt8385_secure_boot/index.html#enablement-workflow">Enablement Workflow</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="boot_architecture.html#avb">AVB</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/avb/overview.html">AVB Overview</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#verification-flow">Verification Flow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#vbmeta-image-layout">vbmeta Image Layout</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#header">Header</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#authentication-data">Authentication Data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#auxiliary-data">Auxiliary Data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#descriptor-types">Descriptor Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#rsa-public-key">RSA Public Key</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#runtime-verification-sequence">Runtime Verification Sequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#validation-notes">Validation Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="kernel_development.html">Kernel Development</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="kernel_development.html#kernel-configuration">Kernel Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="kernel_development.html#device-tree">Device Tree</a></li>
-<li class="toctree-l2"><a class="reference internal" href="kernel_development.html#driver-validation">Driver Validation</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="board_bring_up.html">Board Bring-Up</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="board_bring_up.html#bring-up-order">Bring-Up Order</a></li>
-<li class="toctree-l2"><a class="reference internal" href="board_bring_up.html#required-evidence">Required Evidence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kernel_development.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="board_bring_up.html">Board Bring Up</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="board_bring_up/mt8365.html">MT8365 Board Bring Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_bring_up/rk3566.html">RK3566 Board Bring Up</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="modifying_board_assets.html">Modifying Board Assets</a><ul>
@@ -188,22 +228,37 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="board_porting_guide.html">Board Porting Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="board_porting_guide.html#porting-checklist">Porting Checklist</a></li>
-<li class="toctree-l2"><a class="reference internal" href="board_porting_guide.html#acceptance-criteria">Acceptance Criteria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_porting_guide/display.html">Display</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="board_porting_guide/display/mt8365_lcm_porting.html">MT8365</a></li>
+<li class="toctree-l3"><a class="reference internal" href="board_porting_guide/display/rk3566_multi_screen_porting.html">RK3566</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="board_porting_guide/audio.html">Audio</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="board_porting_guide/audio/rk3566_codec_porting.html">RK3566</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="board_porting_guide/camera.html">Camera</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="board_porting_guide/camera/mt8365_camera_porting.html">MT8365</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="board_porting_guide/touch.html">Touch</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="board_porting_guide/touch/mt8365_touch_porting.html">MT8365</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="board_porting_guide/wireless.html">Wireless</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="board_porting_guide/wireless/rk3566_cyw43438_porting.html">RK3566</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="application_sdk/index.html">Android Application SDK</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="application_sdk/index.html#planned-structure">Planned Structure</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="download.html">Download</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="download.html#release-assets">Release Assets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="download.html#access-control">Access Control</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="download.html">Download</a></li>
 <li class="toctree-l1"><a class="reference internal" href="releases.html">Releases</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="releases.html#release-entry-format">Release Entry Format</a></li>
-<li class="toctree-l2"><a class="reference internal" href="releases.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="releases.html#android-images">Android Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="releases.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
 </ul>
@@ -257,6 +312,17 @@
 <li class="toctree-l1"><a class="reference internal" href="../linux/boot_architecture.html">Boot Architecture</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../linux/boot_architecture.html#boot-flow">Boot Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../linux/boot_architecture.html#image-layout">Image Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linux/boot_architecture.html#secure-boot">Secure Boot</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html">RK3506 Secure Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#boot-chain">Boot Chain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#secure-storage">Secure Storage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#verification-flow">Verification Flow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#firmware-signing-model">Firmware Signing Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#enablement-workflow">Enablement Workflow</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../linux/boot_architecture.html#update-strategy">Update Strategy</a></li>
 </ul>
 </li>
@@ -371,14 +437,10 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../linux/download.html">Download</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../linux/download.html#release-assets">Release Assets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../linux/download.html#access-control">Access Control</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../linux/download.html">Download</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../linux/releases.html">Releases</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../linux/releases.html#release-entry-format">Release Entry Format</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../linux/releases.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linux/releases.html#linux-images">Linux Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linux/releases.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
 </ul>
@@ -458,6 +520,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../hardware_platforms/mt8365_osm.html">MT8365 OSM Board</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../hardware_platforms/mt8365_osm.html#product-overview">Product Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware_platforms/mt8365_osm.html#related-evk-and-documents">Related EVK and Documents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../hardware_platforms/mt8365_osm.html#technical-specifications">Technical Specifications</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../hardware_platforms/mt8365_osm.html#pin-definition">Pin Definition</a></li>
 </ul>
@@ -494,36 +557,270 @@
         <div class="rst-content">
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
-      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">FAQ</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../_sources/android/faq.rst.txt" rel="nofollow"> View page source</a>
-      </li>
+    <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+    <li class="breadcrumb-item active">FAQ</li>
+    <li class="wy-breadcrumbs-aside hetos-breadcrumb-actions">
+      
+<details class="hetos-language-switcher">
+  <summary aria-label="Select language" title="Select language">
+    <span class="fa fa-globe" aria-hidden="true"></span>
+    <span>English</span>
+    <span class="fa fa-caret-down" aria-hidden="true"></span>
+  </summary>
+  <div class="hetos-language-menu" role="menu">
+    <a href="../../en/android/faq.html"
+       lang="en"
+       hreflang="en"
+       role="menuitem"
+       class="is-active"
+       aria-current="page">
+      <span>English</span>
+      <span class="fa fa-check" aria-hidden="true"></span>
+    </a>
+    <a href="../../zh-cn/android/faq.html"
+       lang="zh-CN"
+       hreflang="zh-CN"
+       role="menuitem"
+       class=""
+       >
+      <span>简体中文</span>
+    </a>
+  </div>
+</details>
+    </li>
   </ul>
   <hr/>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="faq">
+  <section class="hetos-faq-title" id="faq">
 <h1>FAQ<a class="headerlink" href="#faq" title="Link to this heading"></a></h1>
-<p>This page collects Android platform questions that are common across
-products.</p>
-<section id="build">
-<h2>Build<a class="headerlink" href="#build" title="Link to this heading"></a></h2>
-<p>Add build host, lunch combo, toolchain, and image generation issues here.</p>
-</section>
-<section id="flash-and-boot">
-<h2>Flash and Boot<a class="headerlink" href="#flash-and-boot" title="Link to this heading"></a></h2>
-<p>Add flashing, partition, verified boot, bootloader, and first boot issues
-here.</p>
-</section>
-<section id="runtime">
-<h2>Runtime<a class="headerlink" href="#runtime" title="Link to this heading"></a></h2>
-<p>Add ADB, service startup, HAL registration, permission, SELinux, and
-application access issues here.</p>
-</section>
-</section>
+<p class="rubric">RK3566</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 hetos-faq-dropdown">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">How do I support multiple MIPI DSI panels on RK3566 Android R?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">RK3566 multi-screen support requires a coordinated display porting change
+across the kernel DTS, kernel DRM DSI driver, U-Boot display driver, U-Boot
+panel framework, and touch mapping. The recommended implementation is to
+describe each supported panel as a separate <code class="docutils literal notranslate"><span class="pre">panel&#64;x</span></code> node, identify the
+attached panel through <code class="docutils literal notranslate"><span class="pre">id-reg</span></code> and <code class="docutils literal notranslate"><span class="pre">id-val</span></code>, and keep the bootloader
+and kernel panel selection logic aligned.</p>
+<p class="sd-card-text">For the complete workflow, refer to
+<a class="reference internal" href="board_porting_guide/display/rk3566_multi_screen_porting.html"><span class="doc">Board Porting Guide &gt; Display &gt; RK3566</span></a>.</p>
+</div>
+</details><p class="rubric">MT8365</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 hetos-faq-dropdown">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">How do I enable adb root on Android R?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Android R user builds disable root ADB access by default. For engineering
+validation images that require root ADB access, update the Android build
+properties in <code class="docutils literal notranslate"><span class="pre">alps/build/make/core/main.mk</span></code> and rebuild the target image.</p>
+<p class="sd-card-text">In the <code class="docutils literal notranslate"><span class="pre">user</span></code> variant block, change <code class="docutils literal notranslate"><span class="pre">ro.adb.secure</span></code> from <code class="docutils literal notranslate"><span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">0</span></code>:</p>
+<div class="highlight-make notranslate"><div class="highlight"><pre><span></span><span class="cp">ifeq ($(user_variant),user)</span>
+<span class="w">  </span><span class="nv">ADDITIONAL_DEFAULT_PROPERTIES</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>ro.adb.secure<span class="o">=</span><span class="m">0</span>
+<span class="cp">endif</span>
+</pre></div>
+</div>
+<p class="sd-card-text">In the non-debuggable target block, change <code class="docutils literal notranslate"><span class="pre">ro.debuggable</span></code> from <code class="docutils literal notranslate"><span class="pre">0</span></code> to
+<code class="docutils literal notranslate"><span class="pre">1</span></code>:</p>
+<div class="highlight-make notranslate"><div class="highlight"><pre><span></span><span class="cp">else # !enable_target_debugging</span>
+<span class="c">  # Target is less debuggable and adbd is off by default</span>
+<span class="w">  </span><span class="nv">ADDITIONAL_DEFAULT_PROPERTIES</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>ro.debuggable<span class="o">=</span><span class="m">1</span>
+<span class="cp">endif # !enable_target_debugging</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Rebuild and flash the Android image after the change:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>alps
+<span class="nb">source</span><span class="w"> </span>build/envsetup.sh
+lunch<span class="w"> </span>full_&lt;project&gt;-user
+make<span class="w"> </span>-j48
+</pre></div>
+</div>
+<p class="sd-card-text">After flashing, verify the ADB properties and restart <code class="docutils literal notranslate"><span class="pre">adbd</span></code> as root:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>adb<span class="w"> </span>wait-for-device
+adb<span class="w"> </span>shell<span class="w"> </span>getprop<span class="w"> </span>ro.adb.secure
+adb<span class="w"> </span>shell<span class="w"> </span>getprop<span class="w"> </span>ro.debuggable
+adb<span class="w"> </span>root
+adb<span class="w"> </span>shell<span class="w"> </span>id
+</pre></div>
+</div>
+<p class="sd-card-text">The expected engineering validation result is <code class="docutils literal notranslate"><span class="pre">ro.adb.secure=0</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ro.debuggable=1</span></code>, and <code class="docutils literal notranslate"><span class="pre">adb</span> <span class="pre">shell</span> <span class="pre">id</span></code> reporting <code class="docutils literal notranslate"><span class="pre">uid=0(root)</span></code> after
+<code class="docutils literal notranslate"><span class="pre">adb</span> <span class="pre">root</span></code> succeeds.</p>
+<p class="sd-card-text">This configuration is intended for engineering validation, factory debug,
+and controlled internal test images. Restore <code class="docutils literal notranslate"><span class="pre">ro.adb.secure=1</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ro.debuggable=0</span></code> before creating production images unless the release
+security policy explicitly approves root ADB access.</p>
+</div>
+</details><p class="rubric">MT8385</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 hetos-faq-dropdown">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">How do I allow Android R to enter sleep when OTG is connected to a UVC device?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">On Android R, an MT8385 product that keeps OTG VBUS enabled for a connected
+UVC device may prevent the platform from entering the expected suspend
+state. For products that require sleep support while an OTG-connected UVC
+device is present, add a controlled VBUS switch node in the MTK OTG driver
+and let Android power management toggle the node during autosuspend.</p>
+<p class="sd-card-text">Add the <code class="docutils literal notranslate"><span class="pre">vbus_switch</span></code> sysfs node in
+<code class="docutils literal notranslate"><span class="pre">alps/kernel-4.14/drivers/extcon/mediatek/usb-iddig.c</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">ssize_t</span><span class="w"> </span><span class="nf">vbus_switch_store</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">device</span><span class="w"> </span><span class="o">*</span><span class="n">dev</span><span class="p">,</span>
+<span class="w">                                </span><span class="k">struct</span><span class="w"> </span><span class="nc">device_attribute</span><span class="w"> </span><span class="o">*</span><span class="n">attr</span><span class="p">,</span>
+<span class="w">                                </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">count</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">val</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">err</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kstrtoul</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">val</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">err</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mtk_idpin_cur_stat</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">IDPIN_IN_HOST</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">val</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">mt_usbhost_connect</span><span class="p">();</span>
+<span class="w">        </span><span class="n">mt_vbus_on</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">mt_usbhost_disconnect</span><span class="p">();</span>
+<span class="w">        </span><span class="n">mt_vbus_off</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">DEVICE_ATTR_WO</span><span class="p">(</span><span class="n">vbus_switch</span><span class="p">);</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Register the sysfs node from <code class="docutils literal notranslate"><span class="pre">otg_iddig_probe()</span></code>:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">device_create_file</span><span class="p">(</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dev_attr_vbus_switch</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="n">dev_err</span><span class="p">(</span><span class="n">dev</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;create dev_attr_vbus_switch failed</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Grant Android access to the node in
+<code class="docutils literal notranslate"><span class="pre">alps/device/mediatek/mt6771/init.mt6771.rc</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>chown system system /sys/devices/platform/otg_iddig/vbus_switch
+chmod 0660 /sys/devices/platform/otg_iddig/vbus_switch
+</pre></div>
+</div>
+<p class="sd-card-text">Add the SELinux file type in
+<code class="docutils literal notranslate"><span class="pre">alps/device/mediatek/sepolicy/basic/non_plat/file.te</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>type sysfs_vbus_switch_file, fs_type, sysfs_type;
+</pre></div>
+</div>
+<p class="sd-card-text">Label the node in
+<code class="docutils literal notranslate"><span class="pre">alps/device/mediatek/sepolicy/basic/non_plat/file_contexts</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>/sys/devices/platform/otg_iddig/vbus_switch u:object_r:sysfs_vbus_switch_file:s0
+</pre></div>
+</div>
+<p class="sd-card-text">Allow <code class="docutils literal notranslate"><span class="pre">system_server</span></code> to write the node in
+<code class="docutils literal notranslate"><span class="pre">alps/device/mediatek/sepolicy/basic/non_plat/system_server.te</span></code>:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>allow system_server sysfs_vbus_switch_file:file { open write };
+</pre></div>
+</div>
+<p class="sd-card-text">Update
+<code class="docutils literal notranslate"><span class="pre">alps/frameworks/base/services/core/jni/com_android_server_power_PowerManagerService.cpp</span></code>
+so Android disables VBUS before autosuspend and restores VBUS when
+autosuspend is disabled:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">writeToFile</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">enable</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">open</span><span class="p">(</span><span class="s">&quot;/sys/devices/platform/otg_iddig/vbus_switch&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">O_WRONLY</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fd</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">buf</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">enable</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sc">&#39;1&#39;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sc">&#39;0&#39;</span><span class="p">;</span>
+<span class="w">    </span><span class="n">buf</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">write</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">buf</span><span class="p">))</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">buf</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">close</span><span class="p">(</span><span class="n">fd</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-2</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">close</span><span class="p">(</span><span class="n">fd</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">nativeSetAutoSuspend</span><span class="p">(</span><span class="n">JNIEnv</span><span class="o">*</span><span class="w"> </span><span class="n">env</span><span class="p">,</span><span class="w"> </span><span class="n">jclass</span><span class="w"> </span><span class="n">clazz</span><span class="p">,</span><span class="w"> </span><span class="n">jboolean</span><span class="w"> </span><span class="n">enable</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">enable</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">writeToFile</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="n">enableAutoSuspend</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">writeToFile</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="n">disableAutoSuspend</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Rebuild and flash the Android image after the change:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>alps
+<span class="nb">source</span><span class="w"> </span>build/envsetup.sh
+lunch<span class="w"> </span>full_&lt;project&gt;-userdebug
+make<span class="w"> </span>-j48
+</pre></div>
+</div>
+<p class="sd-card-text">After flashing, connect the UVC device through OTG and verify that the
+platform can enter and resume from suspend. Confirm that
+<code class="docutils literal notranslate"><span class="pre">/sys/devices/platform/otg_iddig/vbus_switch</span></code> exists, that
+<code class="docutils literal notranslate"><span class="pre">system_server</span></code> has write permission, and that the UVC workflow recovers
+correctly after resume.</p>
+<p class="sd-card-text">This change is intended for products that require suspend support while a
+UVC device is connected through OTG. Validate camera recovery, USB host
+re-enumeration, wake sources, and power consumption before using the change
+in a customer release image.</p>
+</div>
+</details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 hetos-faq-dropdown">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">How do I disable the debug UART and use it as a normal serial port on Android R?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">On the MT8385 Android R baseline, <code class="docutils literal notranslate"><span class="pre">ttyS0</span></code> may be assigned as a kernel
+console through the kernel boot arguments. When <code class="docutils literal notranslate"><span class="pre">ttyS0</span></code> is used as a
+console, kernel messages are printed through the port and the UART is not
+suitable for a product-level serial peripheral. To use the same UART as a
+normal serial port, remove the <code class="docutils literal notranslate"><span class="pre">ttyS0</span></code> console assignment from the kernel
+boot arguments.</p>
+<p class="sd-card-text">Update
+<code class="docutils literal notranslate"><span class="pre">alps/kernel-4.14/arch/arm64/boot/dts/mediatek/mt6771.dts</span></code> and remove
+<code class="docutils literal notranslate"><span class="pre">console=ttyS0,921600n1</span></code> from the <code class="docutils literal notranslate"><span class="pre">chosen</span></code> node:</p>
+<div class="highlight-devicetree notranslate"><div class="highlight"><pre><span></span><span class="nl">chosen</span><span class="p">:</span><span class="w"> </span><span class="nf">chosen</span><span class="cm"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">bootargs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;console=tty0 \</span>
+<span class="s">vmalloc=400M slub_debug=OFZPU swiotlb=noforce page_owner=on \</span>
+<span class="s">cgroup.memory=nosocket,nokmem \</span>
+<span class="s">androidboot.hardware=mt6771 \</span>
+<span class="s">...</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p class="sd-card-text">The original configuration includes <code class="docutils literal notranslate"><span class="pre">console=ttyS0,921600n1</span></code>:</p>
+<div class="highlight-devicetree notranslate"><div class="highlight"><pre><span></span><span class="n">bootargs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;console=tty0 console=ttyS0,921600n1 \</span>
+</pre></div>
+</div>
+<p class="sd-card-text">After the change, keep only the framebuffer console entry:</p>
+<div class="highlight-devicetree notranslate"><div class="highlight"><pre><span></span><span class="n">bootargs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;console=tty0 \</span>
+</pre></div>
+</div>
+<p class="sd-card-text">Rebuild and flash the Android image after the DTS change:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>alps
+<span class="nb">source</span><span class="w"> </span>build/envsetup.sh
+lunch<span class="w"> </span>full_&lt;project&gt;-userdebug
+make<span class="w"> </span>-j48
+</pre></div>
+</div>
+<p class="sd-card-text">After flashing, verify the runtime command line:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>adb<span class="w"> </span>shell<span class="w"> </span>cat<span class="w"> </span>/proc/cmdline
+</pre></div>
+</div>
+<p class="sd-card-text">Confirm that <code class="docutils literal notranslate"><span class="pre">console=ttyS0,921600n1</span></code> is no longer present. Then verify
+that the UART can be opened by the intended application or validation tool
+as a normal serial port, and confirm that kernel console logs are no longer
+printed through this UART during boot and runtime operation.</p>
+<p class="sd-card-text">This change only releases <code class="docutils literal notranslate"><span class="pre">ttyS0</span></code> from kernel console usage. Product
+software must still configure the UART pinmux, device permissions, SELinux
+policy, and application access according to the final board design and
+security requirements.</p>
+</div>
+</details></section>
 
 
            </div>
@@ -541,9 +838,6 @@ application access issues here.</p>
       &#169; Copyright 2026, Shenzhen H&T Intelligent Control Co., Ltd. Eletronic Control Technology Research Institute.</p>
   </div>
 
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
    
 
 </footer>

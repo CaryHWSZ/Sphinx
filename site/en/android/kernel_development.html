@@ -10,21 +10,21 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=ce659717" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=139d83e4" />
       <link rel="stylesheet" type="text/css" href="../_static/css/brand.css?v=67527d5a" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=34cd777e"></script>
+      <script src="../_static/documentation_options.js?v=3e284ad2"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/design-tabs.js?v=f930bc37"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Board Bring-Up" href="board_bring_up.html" />
-    <link rel="prev" title="MT8385 Secure Boot Configuration" href="boot_architecture/Security/mt8385_secure_boot/configuration.html" /> 
+    <link rel="next" title="Board Bring Up" href="board_bring_up.html" />
+    <link rel="prev" title="AVB Overview" href="boot_architecture/avb/overview.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -139,43 +139,83 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="faq.html">FAQ</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="faq.html#build">Build</a></li>
-<li class="toctree-l2"><a class="reference internal" href="faq.html#flash-and-boot">Flash and Boot</a></li>
-<li class="toctree-l2"><a class="reference internal" href="faq.html#runtime">Runtime</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="faq.html">FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="boot_architecture.html">Boot Architecture</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="boot_architecture.html#boot-flow">Boot Flow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="boot_architecture.html#image-layout">Image Layout</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="boot_architecture/image_layout/mt8365_partition_layout.html">MT8365 Partition Layout</a></li>
-<li class="toctree-l3"><a class="reference internal" href="boot_architecture/image_layout/rk3566_partition_layout.html">RK3566 Partition Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="boot_architecture.html#boot-flow">Boot Flow</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html">MT8365 Boot Flow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#boot-sequence">Boot Sequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#power-on">Power On</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#boot-rom">Boot ROM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#preloader">Preloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#little-kernel">Little Kernel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#linux-kernel">Linux Kernel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#android-init">Android Init</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#android-framework">Android Framework</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#validation-checklist">Validation Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/mt8365_boot_flow.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="boot_architecture.html#security">Security</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="boot_architecture/Security/mt8365_secure_boot/index.html">MT8365 Secure Boot</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="boot_architecture/Security/mt8365_secure_boot/boot_flow.html">MT8365 Boot Flow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="boot_architecture/Security/mt8365_secure_boot/configuration.html">MT8365 Secure Boot Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/boot_flow/rk3566_boot_flow.html">RK3566 Boot Flow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/rk3566_boot_flow.html#overview">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/rk3566_boot_flow.html#boot-stages">Boot Stages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/rk3566_boot_flow.html#image-responsibilities">Image Responsibilities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/rk3566_boot_flow.html#validation-checklist">Validation Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/rk3566_boot_flow.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="boot_architecture/Security/mt8385_secure_boot/index.html">MT8385 Secure Boot</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="boot_architecture/Security/mt8385_secure_boot/boot_flow.html">MT8385 Boot Flow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="boot_architecture/Security/mt8385_secure_boot/configuration.html">MT8385 Secure Boot Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/boot_flow/imx8mm_boot_flow.html">i.MX8MM Boot Flow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/imx8mm_boot_flow.html#overview">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/imx8mm_boot_flow.html#boot-stages">Boot Stages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/imx8mm_boot_flow.html#image-responsibilities">Image Responsibilities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/imx8mm_boot_flow.html#validation-checklist">Validation Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/boot_flow/imx8mm_boot_flow.html#related-pages">Related Pages</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="boot_architecture.html#partition-layout">Partition Layout</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/partition_layout/mt8365_partition_layout.html">MT8365 Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/partition_layout/mt8385_partition_layout.html">MT8385 Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/partition_layout/rk3566_partition_layout.html">RK3566 Partition Layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="boot_architecture.html#secure-boot">Secure Boot</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/secure_boot/mt8365_secure_boot/index.html">MT8365 Secure Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/secure_boot/mt8365_secure_boot/index.html#certificate-chain">Certificate Chain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/secure_boot/mt8365_secure_boot/index.html#verification-sequence">Verification Sequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/secure_boot/mt8365_secure_boot/index.html#enablement-workflow">Enablement Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/secure_boot/mt8385_secure_boot/index.html">MT8385 Secure Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/secure_boot/mt8385_secure_boot/index.html#certificate-chain">Certificate Chain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/secure_boot/mt8385_secure_boot/index.html#verification-sequence">Verification Sequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/secure_boot/mt8385_secure_boot/index.html#enablement-workflow">Enablement Workflow</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="boot_architecture.html#avb">AVB</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="boot_architecture/avb/overview.html">AVB Overview</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#verification-flow">Verification Flow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#vbmeta-image-layout">vbmeta Image Layout</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#header">Header</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#authentication-data">Authentication Data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#auxiliary-data">Auxiliary Data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#descriptor-types">Descriptor Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#rsa-public-key">RSA Public Key</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#runtime-verification-sequence">Runtime Verification Sequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#validation-notes">Validation Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="boot_architecture/avb/overview.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Kernel Development</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#kernel-configuration">Kernel Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#device-tree">Device Tree</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#driver-validation">Driver Validation</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="board_bring_up.html">Board Bring-Up</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="board_bring_up.html#bring-up-order">Bring-Up Order</a></li>
-<li class="toctree-l2"><a class="reference internal" href="board_bring_up.html#required-evidence">Required Evidence</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="board_bring_up.html">Board Bring Up</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="board_bring_up/mt8365.html">MT8365 Board Bring Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_bring_up/rk3566.html">RK3566 Board Bring Up</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="modifying_board_assets.html">Modifying Board Assets</a><ul>
@@ -188,22 +228,37 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="board_porting_guide.html">Board Porting Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="board_porting_guide.html#porting-checklist">Porting Checklist</a></li>
-<li class="toctree-l2"><a class="reference internal" href="board_porting_guide.html#acceptance-criteria">Acceptance Criteria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="board_porting_guide/display.html">Display</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="board_porting_guide/display/mt8365_lcm_porting.html">MT8365</a></li>
+<li class="toctree-l3"><a class="reference internal" href="board_porting_guide/display/rk3566_multi_screen_porting.html">RK3566</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="board_porting_guide/audio.html">Audio</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="board_porting_guide/audio/rk3566_codec_porting.html">RK3566</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="board_porting_guide/camera.html">Camera</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="board_porting_guide/camera/mt8365_camera_porting.html">MT8365</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="board_porting_guide/touch.html">Touch</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="board_porting_guide/touch/mt8365_touch_porting.html">MT8365</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="board_porting_guide/wireless.html">Wireless</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="board_porting_guide/wireless/rk3566_cyw43438_porting.html">RK3566</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="application_sdk/index.html">Android Application SDK</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="application_sdk/index.html#planned-structure">Planned Structure</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="download.html">Download</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="download.html#release-assets">Release Assets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="download.html#access-control">Access Control</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="download.html">Download</a></li>
 <li class="toctree-l1"><a class="reference internal" href="releases.html">Releases</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="releases.html#release-entry-format">Release Entry Format</a></li>
-<li class="toctree-l2"><a class="reference internal" href="releases.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="releases.html#android-images">Android Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="releases.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
 </ul>
@@ -257,6 +312,17 @@
 <li class="toctree-l1"><a class="reference internal" href="../linux/boot_architecture.html">Boot Architecture</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../linux/boot_architecture.html#boot-flow">Boot Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../linux/boot_architecture.html#image-layout">Image Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linux/boot_architecture.html#secure-boot">Secure Boot</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html">RK3506 Secure Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#boot-chain">Boot Chain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#secure-storage">Secure Storage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#verification-flow">Verification Flow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#firmware-signing-model">Firmware Signing Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#enablement-workflow">Enablement Workflow</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../linux/boot_architecture.html#update-strategy">Update Strategy</a></li>
 </ul>
 </li>
@@ -371,14 +437,10 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../linux/download.html">Download</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../linux/download.html#release-assets">Release Assets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../linux/download.html#access-control">Access Control</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../linux/download.html">Download</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../linux/releases.html">Releases</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../linux/releases.html#release-entry-format">Release Entry Format</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../linux/releases.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linux/releases.html#linux-images">Linux Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../linux/releases.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
 </ul>
@@ -458,6 +520,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../hardware_platforms/mt8365_osm.html">MT8365 OSM Board</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../hardware_platforms/mt8365_osm.html#product-overview">Product Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../hardware_platforms/mt8365_osm.html#related-evk-and-documents">Related EVK and Documents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../hardware_platforms/mt8365_osm.html#technical-specifications">Technical Specifications</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../hardware_platforms/mt8365_osm.html#pin-definition">Pin Definition</a></li>
 </ul>
@@ -494,11 +557,37 @@
         <div class="rst-content">
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
-      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Kernel Development</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../_sources/android/kernel_development.rst.txt" rel="nofollow"> View page source</a>
-      </li>
+    <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+    <li class="breadcrumb-item active">Kernel Development</li>
+    <li class="wy-breadcrumbs-aside hetos-breadcrumb-actions">
+      
+<details class="hetos-language-switcher">
+  <summary aria-label="Select language" title="Select language">
+    <span class="fa fa-globe" aria-hidden="true"></span>
+    <span>English</span>
+    <span class="fa fa-caret-down" aria-hidden="true"></span>
+  </summary>
+  <div class="hetos-language-menu" role="menu">
+    <a href="../../en/android/kernel_development.html"
+       lang="en"
+       hreflang="en"
+       role="menuitem"
+       class="is-active"
+       aria-current="page">
+      <span>English</span>
+      <span class="fa fa-check" aria-hidden="true"></span>
+    </a>
+    <a href="../../zh-cn/android/kernel_development.html"
+       lang="zh-CN"
+       hreflang="zh-CN"
+       role="menuitem"
+       class=""
+       >
+      <span>简体中文</span>
+    </a>
+  </div>
+</details>
+    </li>
   </ul>
   <hr/>
 </div>
@@ -507,23 +596,251 @@
              
   <section id="kernel-development">
 <h1>Kernel Development<a class="headerlink" href="#kernel-development" title="Link to this heading"></a></h1>
-<p>This section describes Android kernel and device tree development.</p>
-<section id="kernel-configuration">
-<h2>Kernel Configuration<a class="headerlink" href="#kernel-configuration" title="Link to this heading"></a></h2>
-<p>Document the baseline defconfig, required Android kernel options, vendor
-driver options, debug options, and release build restrictions.</p>
-</section>
-<section id="device-tree">
-<h2>Device Tree<a class="headerlink" href="#device-tree" title="Link to this heading"></a></h2>
-<p>Board device tree pages should describe pinctrl, regulator, clock, reset,
-storage, display, camera, audio, network, Bluetooth, Wi-Fi, and peripheral
-nodes.</p>
-</section>
-<section id="driver-validation">
-<h2>Driver Validation<a class="headerlink" href="#driver-validation" title="Link to this heading"></a></h2>
-<p>Each driver should provide boot log checks, sysfs or debugfs checks,
-Android service checks, and module-specific validation commands.</p>
-</section>
+<p>This page describes the Android kernel development workflow for HETOS
+platforms. It follows the same topic structure used by the upstream kernel
+development guide: build and load the kernel, modify configuration and source,
+flash the kernel image, use kernel debugging tools, access registers, validate
+initramfs support, and check kernel module partition support.</p>
+<p>Host environment setup, full Android platform build, release packaging, and
+standard image flashing workflows are documented in the environment, platform
+build, and quick-start chapters. Kernel developers should use this page
+together with the release note for the target platform.</p>
+<p><strong>Build and load kernel</strong></p>
+<p>Prepare the Linux build host and Windows tool host before starting kernel
+development. For host setup, refer to
+<a class="reference internal" href="../get_started/environment_setup/index.html"><span class="doc">Environment Setup</span></a>.</p>
+<p>HETOS Android releases provide platform build helpers for full builds,
+incremental builds, module builds, and release packaging. Use the build guide
+that matches the SoC vendor baseline:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Platform</p></th>
+<th class="head"><p>Build guide</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MediaTek Android platforms</p></td>
+<td><p><a class="reference internal" href="android_development/platform_build_guides/mediatek_build_guide.html"><span class="doc">MediaTek Build Guide</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Rockchip Android platforms</p></td>
+<td><p><a class="reference internal" href="android_development/platform_build_guides/rockchip_build_guide.html"><span class="doc">Rockchip Build Guide</span></a></p></td>
+</tr>
+</tbody>
+</table>
+<p>For daily kernel development, build only the kernel module when the platform
+build guide supports it:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./het_build.sh<span class="w"> </span><span class="o">[</span>project<span class="o">]</span><span class="w"> </span>remake<span class="w"> </span>kernel
+</pre></div>
+</div>
+<p>Run a full platform build when the kernel change depends on generated headers,
+device tree changes, vendor modules, boot image packaging, or Android system
+interfaces:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./het_build.sh<span class="w"> </span><span class="o">[</span>project<span class="o">]</span><span class="w"> </span>remake<span class="w"> </span>all
+</pre></div>
+</div>
+<p>Kernel outputs are generated under the Android product output directory:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>out/target/product/[product]/
+</pre></div>
+</div>
+<p>Common output files include <code class="docutils literal notranslate"><span class="pre">boot.img</span></code>, <code class="docutils literal notranslate"><span class="pre">vendor_boot.img</span></code>, <code class="docutils literal notranslate"><span class="pre">dtbo.img</span></code>,
+kernel module artifacts, and platform-specific flashing packages. The exact
+output list depends on the Android version, SoC vendor baseline, and release
+package configuration.</p>
+<p><strong>Modify Kernel Configuration</strong></p>
+<p>Kernel configuration changes should be made against the platform baseline
+provided in the HETOS release package. Keep the configuration aligned with the
+Android kernel requirements, SoC vendor BSP requirements, and product security
+policy.</p>
+<p>The platform kernel configuration files are:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 76.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Platform</p></th>
+<th class="head"><p>Kernel configuration</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MT8365</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">alps/kernel-4.14/arch/arm64/configs/HeterXOS_defconfig</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RK3566</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">android/kernel/arch/arm64/configs/het_osm_defconfig</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Typical configuration changes include:</p>
+<ul class="simple">
+<li><p>Enabling or disabling vendor drivers.</p></li>
+<li><p>Enabling debug options for bring-up builds.</p></li>
+<li><p>Selecting built-in drivers or loadable kernel modules.</p></li>
+<li><p>Enabling required Android kernel features.</p></li>
+<li><p>Disabling temporary debug options before release builds.</p></li>
+</ul>
+<p>Use a development build variant while validating configuration changes. Before
+delivery, confirm that the final kernel configuration matches the release
+baseline and does not include temporary debug-only settings.</p>
+<p><strong>Modify kernel Source</strong></p>
+<p>Kernel source changes should follow the platform BSP structure and Android
+kernel coding requirements. Keep board-specific logic in board or vendor
+drivers when possible, and avoid changing common subsystems unless the change
+is required by the platform integration.</p>
+<p>The platform kernel source roots are:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 76.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Platform</p></th>
+<th class="head"><p>Kernel source root</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MT8365</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">alps/kernel-4.14/</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RK3566</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">android/kernel/</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Device tree changes describe board-level hardware resources and should be kept
+close to the reference board structure provided by the platform BSP. Update
+the device tree when the carrier board changes pin assignment, power rails,
+clock sources, bus topology, or peripheral attachment.</p>
+<p>The platform device tree entry files are:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 76.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Platform</p></th>
+<th class="head"><p>Device tree source</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MT8365</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">alps/kernel-4.14/arch/arm64/boot/dts/mediatek/HeterXOS.dts</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>RK3566</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">android/kernel/arch/arm64/boot/dts/rockchip/het_osm-lp4x-v10.dts</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Common source and device tree update areas include:</p>
+<ul class="simple">
+<li><p>Driver probe, power management, interrupt handling, and runtime control.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pinctrl</span></code> groups and GPIO ownership.</p></li>
+<li><p>Regulators, power enable pins, and voltage constraints.</p></li>
+<li><p>Clocks, resets, and power domains.</p></li>
+<li><p>I2C, SPI, UART, USB, SDIO, eMMC, PCIe, and Ethernet buses.</p></li>
+<li><p>Display, touch, camera, audio, wireless, storage, and sensor nodes.</p></li>
+<li><p>Reserved memory regions and boot-time memory layout.</p></li>
+</ul>
+<p>Recommended workflow:</p>
+<ol class="arabic simple">
+<li><p>Identify the affected hardware block, driver, device tree node, and Android
+service dependency.</p></li>
+<li><p>Modify the kernel source and related device tree files.</p></li>
+<li><p>Build the kernel module or full Android image.</p></li>
+<li><p>Deploy the updated image to the board.</p></li>
+<li><p>Validate boot, probe result, runtime function, suspend and resume behavior,
+and error handling.</p></li>
+</ol>
+<p>For boot sequence context, refer to the platform boot flow pages under
+<a class="reference internal" href="boot_architecture.html"><span class="doc">Boot Architecture</span></a>.</p>
+<p><strong>Flash kernel image</strong></p>
+<p>Flash the rebuilt kernel image according to the target platform release note
+and the matching EVK quick-start guide. For normal customer validation, keep
+the serial console enabled during flashing and first boot so the flash log and
+boot log can be archived together.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 76.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Platform</p></th>
+<th class="head"><p>Flashing guide</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MT8365</p></td>
+<td><p><a class="reference internal" href="../quick_start_guides/mt8365_evk/mt8365_evk_android_demo.html#mt8365-evk-android-demo-flash-the-image"><span class="std std-ref">Flash the Image</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>RK3566</p></td>
+<td><p><a class="reference internal" href="../quick_start_guides/rk3566_evk/rk3566_evk_androidq_demo.html#rk3566-evk-androidq-demo-flash-the-image"><span class="std std-ref">Flash the Image</span></a></p></td>
+</tr>
+</tbody>
+</table>
+<p>For kernel-only validation, confirm whether the release package supports
+flashing only <code class="docutils literal notranslate"><span class="pre">boot.img</span></code>, <code class="docutils literal notranslate"><span class="pre">vendor_boot.img</span></code>, <code class="docutils literal notranslate"><span class="pre">dtbo.img</span></code>, or the relevant
+kernel module partition. If the release note does not define a partial
+flashing workflow, regenerate the platform flashing package and follow the
+full image flashing procedure.</p>
+<p><strong>Kernel Debugging Tools</strong></p>
+<p>Use serial console logs and Android debug tools together when diagnosing
+kernel issues. The serial console captures early boot messages, kernel panic
+output, driver probe failures, and suspend or resume failures. ADB is useful
+after Android userspace is available.</p>
+<p>Common commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>adb<span class="w"> </span>shell<span class="w"> </span>dmesg
+adb<span class="w"> </span>shell<span class="w"> </span>logcat<span class="w"> </span>-b<span class="w"> </span>all
+adb<span class="w"> </span>shell<span class="w"> </span>cat<span class="w"> </span>/proc/cmdline
+adb<span class="w"> </span>shell<span class="w"> </span>cat<span class="w"> </span>/proc/interrupts
+adb<span class="w"> </span>shell<span class="w"> </span>cat<span class="w"> </span>/proc/iomem
+adb<span class="w"> </span>shell<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>/sys/kernel/debug
+</pre></div>
+</div>
+<p>When a board cannot reach Android userspace, capture the complete UART log
+from power-on. When Android is available, collect both <code class="docutils literal notranslate"><span class="pre">dmesg</span></code> and
+<code class="docutils literal notranslate"><span class="pre">logcat</span></code> so kernel events can be correlated with HAL, framework, and
+application behavior.</p>
+<p>For host-side ADB, fastboot, and serial terminal setup, refer to
+<a class="reference internal" href="../get_started/environment_setup/setup_tool_environment_windows.html"><span class="doc">Setup Tool Environment (Windows)</span></a> and
+<a class="reference internal" href="../tools/index.html"><span class="doc">Tools</span></a>.</p>
+<p>For kernel panic and reset analysis, check whether the platform enables
+<code class="docutils literal notranslate"><span class="pre">pstore</span></code> or <code class="docutils literal notranslate"><span class="pre">ramoops</span></code> in the release configuration. When supported,
+collect the persistent logs before reflashing or rebooting again:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>adb<span class="w"> </span>shell<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>/sys/fs/pstore
+adb<span class="w"> </span>shell<span class="w"> </span>cat<span class="w"> </span>/sys/fs/pstore/*console*
+</pre></div>
+</div>
+<p><strong>Module partition support</strong></p>
+<p>Some platform drivers are delivered as loadable kernel modules. Confirm that
+module artifacts are built, packaged into the expected partition, loaded
+during boot, and compatible with the kernel image.</p>
+<p>Validation commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>adb<span class="w"> </span>shell<span class="w"> </span>lsmod
+adb<span class="w"> </span>shell<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>/sys/module/<span class="o">[</span>module<span class="o">]</span>
+adb<span class="w"> </span>shell<span class="w"> </span>dmesg<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span><span class="o">[</span>driver-name<span class="o">]</span>
+adb<span class="w"> </span>shell<span class="w"> </span>find<span class="w"> </span>/vendor/lib/modules<span class="w"> </span>-name<span class="w"> </span><span class="s2">&quot;*.ko&quot;</span>
+</pre></div>
+</div>
+<p>If a module fails to load, check the module path, kernel version string,
+symbol dependencies, SELinux policy, vendor init scripts, and partition
+packaging. Changes that affect module loading may require a full platform
+rebuild and updated flashing package.</p>
+<p>Before delivering a kernel change:</p>
+<ol class="arabic simple">
+<li><p>Build the required kernel, device tree, module, and Android images.</p></li>
+<li><p>Flash or deploy the image according to the platform release note.</p></li>
+<li><p>Capture a complete boot log from power-on to Android launcher.</p></li>
+<li><p>Confirm there are no unexpected kernel warnings, probe failures, or module
+load errors.</p></li>
+<li><p>Validate affected peripherals and Android services.</p></li>
+<li><p>Confirm suspend, resume, reboot, and power-off behavior when applicable.</p></li>
+<li><p>Restore release configuration and remove temporary debug settings.</p></li>
+<li><p>Package deliverables using the platform build guide.</p></li>
+</ol>
 </section>
 
 
@@ -531,8 +848,8 @@ Android service checks, and module-specific validation commands.</p>
           </div>
           <footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="boot_architecture/Security/mt8385_secure_boot/configuration.html" class="btn btn-neutral float-left" title="MT8385 Secure Boot Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="board_bring_up.html" class="btn btn-neutral float-right" title="Board Bring-Up" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="boot_architecture/avb/overview.html" class="btn btn-neutral float-left" title="AVB Overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="board_bring_up.html" class="btn btn-neutral float-right" title="Board Bring Up" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
@@ -542,9 +859,6 @@ Android service checks, and module-specific validation commands.</p>
       &#169; Copyright 2026, Shenzhen H&T Intelligent Control Co., Ltd. Eletronic Control Technology Research Institute.</p>
   </div>
 
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
    
 
 </footer>

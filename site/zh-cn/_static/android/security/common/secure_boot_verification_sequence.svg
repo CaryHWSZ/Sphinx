@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="700" viewBox="0 0 1280 700" role="img" aria-labelledby="title desc">
+  <title id="title">Secure boot verification sequence</title>
+  <desc id="desc">Verification sequence for root public key, Cert1, image public key, Cert2, and image hash.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .bg{fill:#f8fafc}
+      .title{fill:#1f2937;font:700 30px Arial,sans-serif;text-anchor:middle}
+      .step{fill:#1f2937;font:22px Arial,sans-serif}
+      .sub{fill:#475569;font:17px Arial,sans-serif}
+      .label{fill:#ffffff;font:700 18px Arial,sans-serif;text-anchor:middle}
+      .panel{fill:#ffffff;stroke:#cbd5e1;stroke-width:2;rx:10}
+      .root{fill:#dc2626;stroke:#991b1b;stroke-width:2;rx:6}
+      .cert1{fill:#0878bd;stroke:#075985;stroke-width:2;rx:6}
+      .cert1b{fill:#0ea5e9;stroke:#0284c7;stroke-width:2;rx:6}
+      .cert2{fill:#84cc16;stroke:#4d7c0f;stroke-width:2;rx:6}
+      .hash{fill:#f97316;stroke:#c2410c;stroke-width:2;rx:6}
+      .arrow{stroke:#64748b;stroke-width:2.4;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect class="bg" width="1280" height="700" rx="14"/>
+  <text class="title" x="640" y="48">Certificate Chain Verification</text>
+
+  <rect class="panel" x="54" y="86" width="700" height="548"/>
+  <text class="step" x="92" y="140">1. Authenticate the root public key.</text>
+  <text class="sub" x="124" y="174">sbc_en = 0: use the key built into the image loader.</text>
+  <text class="sub" x="124" y="202">sbc_en = 1: compare the key hash with the eFuse hash.</text>
+  <text class="step" x="92" y="274">2. Verify Cert1 with the root public key.</text>
+  <text class="step" x="92" y="348">3. Authenticate the image public key.</text>
+  <text class="step" x="92" y="422">4. Verify Cert2 with the image public key.</text>
+  <text class="step" x="92" y="496">5. Authenticate the signed image.</text>
+  <text class="sub" x="124" y="530">Use the image hash carried by Cert2 to verify the image.</text>
+
+  <rect class="panel" x="820" y="86" width="360" height="548"/>
+  <rect class="root" x="906" y="118" width="190" height="60"/>
+  <text class="label" x="1001" y="144">Root public</text>
+  <text class="label" x="1001" y="168">key</text>
+  <path class="arrow" d="M1001 178 V212"/>
+  <rect class="cert1" x="906" y="212" width="190" height="58"/>
+  <text class="label" x="1001" y="248">Cert1</text>
+  <rect class="cert1b" x="906" y="290" width="190" height="72"/>
+  <text class="label" x="1001" y="318">Root public</text>
+  <text class="label" x="1001" y="342">key</text>
+  <rect class="cert1" x="906" y="382" width="190" height="72"/>
+  <text class="label" x="1001" y="410">Image public</text>
+  <text class="label" x="1001" y="434">key</text>
+  <path class="arrow" d="M1001 454 V488"/>
+  <rect class="cert2" x="906" y="488" width="190" height="58"/>
+  <text class="label" x="1001" y="524">Cert2</text>
+  <path class="arrow" d="M1001 546 V574"/>
+  <rect class="hash" x="906" y="574" width="190" height="58"/>
+  <text class="label" x="1001" y="610">Image hash</text>
+</svg>

@@ -10,13 +10,13 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=ce659717" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=139d83e4" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/brand.css?v=67527d5a" />
 
   
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=34cd777e"></script>
+      <script src="../../_static/documentation_options.js?v=3e284ad2"></script>
       <script src="../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../_static/design-tabs.js?v=f930bc37"></script>
@@ -24,7 +24,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Environment Setup" href="../../get_started/environment_setup/index.html" />
-    <link rel="prev" title="i.MX8MM Evaluation Kit Quick Start Guide Overview" href="../imx8mm_evk.html" /> 
+    <link rel="prev" title="i.MX8MM Evaluation Kit" href="../imx8mm_evk.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -139,43 +139,83 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../android/faq.html">FAQ</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../android/faq.html#build">Build</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../android/faq.html#flash-and-boot">Flash and Boot</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../android/faq.html#runtime">Runtime</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../../android/faq.html">FAQ</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../android/boot_architecture.html">Boot Architecture</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../android/boot_architecture.html#boot-flow">Boot Flow</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../android/boot_architecture.html#image-layout">Image Layout</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../android/boot_architecture/image_layout/mt8365_partition_layout.html">MT8365 Partition Layout</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../android/boot_architecture/image_layout/rk3566_partition_layout.html">RK3566 Partition Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../android/boot_architecture.html#boot-flow">Boot Flow</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../android/boot_architecture/boot_flow/mt8365_boot_flow.html">MT8365 Boot Flow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/mt8365_boot_flow.html#boot-sequence">Boot Sequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/mt8365_boot_flow.html#power-on">Power On</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/mt8365_boot_flow.html#boot-rom">Boot ROM</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/mt8365_boot_flow.html#preloader">Preloader</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/mt8365_boot_flow.html#little-kernel">Little Kernel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/mt8365_boot_flow.html#linux-kernel">Linux Kernel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/mt8365_boot_flow.html#android-init">Android Init</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/mt8365_boot_flow.html#android-framework">Android Framework</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/mt8365_boot_flow.html#validation-checklist">Validation Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/mt8365_boot_flow.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../../android/boot_architecture.html#security">Security</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../android/boot_architecture/Security/mt8365_secure_boot/index.html">MT8365 Secure Boot</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/Security/mt8365_secure_boot/boot_flow.html">MT8365 Boot Flow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/Security/mt8365_secure_boot/configuration.html">MT8365 Secure Boot Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../android/boot_architecture/boot_flow/rk3566_boot_flow.html">RK3566 Boot Flow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/rk3566_boot_flow.html#overview">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/rk3566_boot_flow.html#boot-stages">Boot Stages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/rk3566_boot_flow.html#image-responsibilities">Image Responsibilities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/rk3566_boot_flow.html#validation-checklist">Validation Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/rk3566_boot_flow.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="../../android/boot_architecture/Security/mt8385_secure_boot/index.html">MT8385 Secure Boot</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/Security/mt8385_secure_boot/boot_flow.html">MT8385 Boot Flow</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/Security/mt8385_secure_boot/configuration.html">MT8385 Secure Boot Configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../android/boot_architecture/boot_flow/imx8mm_boot_flow.html">i.MX8MM Boot Flow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/imx8mm_boot_flow.html#overview">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/imx8mm_boot_flow.html#boot-stages">Boot Stages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/imx8mm_boot_flow.html#image-responsibilities">Image Responsibilities</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/imx8mm_boot_flow.html#validation-checklist">Validation Checklist</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/boot_flow/imx8mm_boot_flow.html#related-pages">Related Pages</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../android/boot_architecture.html#partition-layout">Partition Layout</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../android/boot_architecture/partition_layout/mt8365_partition_layout.html">MT8365 Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../android/boot_architecture/partition_layout/mt8385_partition_layout.html">MT8385 Partition Layout</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../android/boot_architecture/partition_layout/rk3566_partition_layout.html">RK3566 Partition Layout</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../android/boot_architecture.html#secure-boot">Secure Boot</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../android/boot_architecture/secure_boot/mt8365_secure_boot/index.html">MT8365 Secure Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/secure_boot/mt8365_secure_boot/index.html#certificate-chain">Certificate Chain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/secure_boot/mt8365_secure_boot/index.html#verification-sequence">Verification Sequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/secure_boot/mt8365_secure_boot/index.html#enablement-workflow">Enablement Workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../android/boot_architecture/secure_boot/mt8385_secure_boot/index.html">MT8385 Secure Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/secure_boot/mt8385_secure_boot/index.html#certificate-chain">Certificate Chain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/secure_boot/mt8385_secure_boot/index.html#verification-sequence">Verification Sequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/secure_boot/mt8385_secure_boot/index.html#enablement-workflow">Enablement Workflow</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../android/boot_architecture.html#avb">AVB</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../android/boot_architecture/avb/overview.html">AVB Overview</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/avb/overview.html#verification-flow">Verification Flow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/avb/overview.html#vbmeta-image-layout">vbmeta Image Layout</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/avb/overview.html#header">Header</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/avb/overview.html#authentication-data">Authentication Data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/avb/overview.html#auxiliary-data">Auxiliary Data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/avb/overview.html#descriptor-types">Descriptor Types</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/avb/overview.html#rsa-public-key">RSA Public Key</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/avb/overview.html#runtime-verification-sequence">Runtime Verification Sequence</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/avb/overview.html#validation-notes">Validation Notes</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../android/boot_architecture/avb/overview.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../android/kernel_development.html">Kernel Development</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../android/kernel_development.html#kernel-configuration">Kernel Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../android/kernel_development.html#device-tree">Device Tree</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../android/kernel_development.html#driver-validation">Driver Validation</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../android/board_bring_up.html">Board Bring-Up</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../android/board_bring_up.html#bring-up-order">Bring-Up Order</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../android/board_bring_up.html#required-evidence">Required Evidence</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../android/kernel_development.html">Kernel Development</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../android/board_bring_up.html">Board Bring Up</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../android/board_bring_up/mt8365.html">MT8365 Board Bring Up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../android/board_bring_up/rk3566.html">RK3566 Board Bring Up</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../android/modifying_board_assets.html">Modifying Board Assets</a><ul>
@@ -188,22 +228,37 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../android/board_porting_guide.html">Board Porting Guide</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../android/board_porting_guide.html#porting-checklist">Porting Checklist</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../android/board_porting_guide.html#acceptance-criteria">Acceptance Criteria</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../android/board_porting_guide/display.html">Display</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../android/board_porting_guide/display/mt8365_lcm_porting.html">MT8365</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../android/board_porting_guide/display/rk3566_multi_screen_porting.html">RK3566</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../android/board_porting_guide/audio.html">Audio</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../android/board_porting_guide/audio/rk3566_codec_porting.html">RK3566</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../android/board_porting_guide/camera.html">Camera</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../android/board_porting_guide/camera/mt8365_camera_porting.html">MT8365</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../android/board_porting_guide/touch.html">Touch</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../android/board_porting_guide/touch/mt8365_touch_porting.html">MT8365</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../android/board_porting_guide/wireless.html">Wireless</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../android/board_porting_guide/wireless/rk3566_cyw43438_porting.html">RK3566</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../../android/application_sdk/index.html">Android Application SDK</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../android/application_sdk/index.html#planned-structure">Planned Structure</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../android/download.html">Download</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../android/download.html#release-assets">Release Assets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../android/download.html#access-control">Access Control</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../../android/download.html">Download</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../android/releases.html">Releases</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../android/releases.html#release-entry-format">Release Entry Format</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../android/releases.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../android/releases.html#android-images">Android Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../android/releases.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
 </ul>
@@ -257,6 +312,17 @@
 <li class="toctree-l1"><a class="reference internal" href="../../linux/boot_architecture.html">Boot Architecture</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../linux/boot_architecture.html#boot-flow">Boot Flow</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../linux/boot_architecture.html#image-layout">Image Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../linux/boot_architecture.html#secure-boot">Secure Boot</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html">RK3506 Secure Boot</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#boot-chain">Boot Chain</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#secure-storage">Secure Storage</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#verification-flow">Verification Flow</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#firmware-signing-model">Firmware Signing Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../linux/boot_architecture/secure_boot/rk3506_secure_boot/index.html#enablement-workflow">Enablement Workflow</a></li>
+</ul>
+</li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="../../linux/boot_architecture.html#update-strategy">Update Strategy</a></li>
 </ul>
 </li>
@@ -371,14 +437,10 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../../linux/download.html">Download</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../linux/download.html#release-assets">Release Assets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../linux/download.html#access-control">Access Control</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="../../linux/download.html">Download</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../linux/releases.html">Releases</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../linux/releases.html#release-entry-format">Release Entry Format</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../linux/releases.html#compatibility">Compatibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../linux/releases.html#linux-images">Linux Images</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../linux/releases.html#related-pages">Related Pages</a></li>
 </ul>
 </li>
 </ul>
@@ -458,6 +520,7 @@
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../../hardware_platforms/mt8365_osm.html">MT8365 OSM Board</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="../../hardware_platforms/mt8365_osm.html#product-overview">Product Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../hardware_platforms/mt8365_osm.html#related-evk-and-documents">Related EVK and Documents</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../hardware_platforms/mt8365_osm.html#technical-specifications">Technical Specifications</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../hardware_platforms/mt8365_osm.html#pin-definition">Pin Definition</a></li>
 </ul>
@@ -494,12 +557,38 @@
         <div class="rst-content">
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
-      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../imx8mm_evk.html">i.MX8MM Evaluation Kit Quick Start Guide Overview</a></li>
-      <li class="breadcrumb-item active">i.MX8MM EVK Android Demo</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../../_sources/quick_start_guides/imx8mm_evk/imx8mm_evk_androids_demo.rst.txt" rel="nofollow"> View page source</a>
-      </li>
+    <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item"><a href="../imx8mm_evk.html">i.MX8MM Evaluation Kit</a></li>
+    <li class="breadcrumb-item active">i.MX8MM EVK Android Demo</li>
+    <li class="wy-breadcrumbs-aside hetos-breadcrumb-actions">
+      
+<details class="hetos-language-switcher">
+  <summary aria-label="Select language" title="Select language">
+    <span class="fa fa-globe" aria-hidden="true"></span>
+    <span>English</span>
+    <span class="fa fa-caret-down" aria-hidden="true"></span>
+  </summary>
+  <div class="hetos-language-menu" role="menu">
+    <a href="../../../en/quick_start_guides/imx8mm_evk/imx8mm_evk_androids_demo.html"
+       lang="en"
+       hreflang="en"
+       role="menuitem"
+       class="is-active"
+       aria-current="page">
+      <span>English</span>
+      <span class="fa fa-check" aria-hidden="true"></span>
+    </a>
+    <a href="../../../zh-cn/quick_start_guides/imx8mm_evk/imx8mm_evk_androids_demo.html"
+       lang="zh-CN"
+       hreflang="zh-CN"
+       role="menuitem"
+       class=""
+       >
+      <span>简体中文</span>
+    </a>
+  </div>
+</details>
+    </li>
   </ul>
   <hr/>
 </div>
@@ -511,8 +600,11 @@
 <p>This guide describes how to use the NXP UUU tool to download an Android image
 to an i.MX 8M Mini EVK LPDDR4 board and boot the system with output on the display
 panel.</p>
-<p>i.MX8MM EVK Android Demo image packages use the UUU tool for image download. The official
-UUU prebuilt binaries and documentation are available from the NXP mfgtools release page:</p>
+<p>i.MX8MM EVK Android Demo image packages use the UUU tool for image download.
+HETOS Android image packages are published through
+<a class="reference internal" href="../../android/releases.html#android-releases-android-images"><span class="std std-ref">Android image releases</span></a> after release
+approval. The official UUU prebuilt binaries and documentation are available
+from the NXP mfgtools release page:</p>
 <ul class="simple">
 <li><p>UUU release page: <a class="reference external" href="https://github.com/NXPmicro/mfgtools/releases">https://github.com/NXPmicro/mfgtools/releases</a></p></li>
 <li><p>UUU documentation: <a class="reference external" href="https://github.com/NXPmicro/mfgtools/wiki">https://github.com/NXPmicro/mfgtools/wiki</a></p></li>
@@ -555,8 +647,9 @@ UUU prebuilt binaries and documentation are available from the NXP mfgtools rele
 <li><p>USB OTG cable connected to the download port.</p></li>
 <li><p>USB Type-C cable connected to the debug serial port.</p></li>
 <li><p>Windows 10 64-bit host PC.</p></li>
-<li><p>Android Q12.0.0_1.0.0 demo image package for i.MX8MM LPDDR4 EVK.</p></li>
-<li><p>&lt;code&gt;uuu.exe&lt;/code&gt; from the UUU 1.4.182 release.</p></li>
+<li><p><a class="reference internal" href="../../android/releases.html#android-releases-android-images"><span class="std std-ref">Android Q12.0.0_1.0.0 demo image package</span></a>
+for i.MX8MM LPDDR4 EVK.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">uuu.exe</span></code> from the UUU 1.4.182 release.</p></li>
 </ul>
 </section>
 <section id="setup-pc-environment">
@@ -569,9 +662,8 @@ to <a class="reference internal" href="../../get_started/environment_setup/setup
 enumerate the onboard FT2232D serial device.</p></li>
 <li><p>Download UUU from the NXP mfgtools GitHub release page. For Android
 Q12.0.0_1.0.0, use <code class="docutils literal notranslate"><span class="pre">uuu.exe</span></code> from UUU 1.4.182.</p></li>
-<li><p>Download the Android Q12.0.0_1.0.0 demo image package for
-<code class="docutils literal notranslate"><span class="pre">i.MX</span> <span class="pre">8M</span> <span class="pre">Mini</span> <span class="pre">LPDDR4</span> <span class="pre">EVK</span></code> from the Shenzhen H&amp;T Intelligent Control Co.,
-Ltd.</p></li>
+<li><p>Download the <a class="reference internal" href="../../android/releases.html#android-releases-android-images"><span class="std std-ref">Android Q12.0.0_1.0.0 demo image package</span></a>
+for <code class="docutils literal notranslate"><span class="pre">i.MX</span> <span class="pre">8M</span> <span class="pre">Mini</span> <span class="pre">LPDDR4</span> <span class="pre">EVK</span></code> or use the project release package.</p></li>
 <li><p>Extract <code class="docutils literal notranslate"><span class="pre">android-12.0.0_1.0.0_image_8mmevk.tar.gz</span></code>. The extracted package
 contains the prebuilt images and the <code class="docutils literal notranslate"><span class="pre">uuu_imx_android_flash</span></code> tool.</p></li>
 <li><p>Copy <code class="docutils literal notranslate"><span class="pre">uuu.exe</span></code> into the extracted Android demo image directory so the
@@ -606,6 +698,9 @@ flashing batch file can invoke it directly.</p></li>
 <p class="caption"><span class="caption-number">Figure 5 </span><span class="caption-text">i.MX 8M Mini EVK LPDDR4 board connected to the OLED display panel and host PC cables.</span></p></section>
 <section id="connect-to-the-serial-console">
 <h1>Connect to the Serial Console<a class="headerlink" href="#connect-to-the-serial-console" title="Link to this heading"></a></h1>
+<p>For Windows USB-to-UART driver installation, COM port identification, and
+serial terminal preparation, refer to
+<a class="reference internal" href="../../get_started/environment_setup/setup_tool_environment_windows.html"><span class="doc">Setup Tool Environment (Windows)</span></a>.</p>
 <p>Use the Windows serial terminal to monitor bootloader, kernel, and Android
 userspace logs from the EVK debug UART. The reference serial configuration is
 <code class="docutils literal notranslate"><span class="pre">115200</span></code> baud, 8 data bits, no parity, 1 stop bit, and no flow control.</p>
@@ -622,8 +717,9 @@ userspace logs from the EVK debug UART. The reference serial configuration is
 <p class="caption"><span class="caption-number">Figure 6 </span><span class="caption-text">PuTTY serial configuration used for the i.MX 8M Mini EVK debug console.</span></p></section>
 <section id="flash-the-image">
 <h1>Flash the Image<a class="headerlink" href="#flash-the-image" title="Link to this heading"></a></h1>
-<p>Use <code class="docutils literal notranslate"><span class="pre">uuu_imx_android_flash.bat</span></code> from the extracted Android demo image
-package to flash the EVK. For the OLED display workflow, pass the
+<p>Use <code class="docutils literal notranslate"><span class="pre">uuu_imx_android_flash.bat</span></code> from the
+<a class="reference internal" href="../../android/releases.html#android-releases-android-images"><span class="std std-ref">Android demo image package</span></a> to flash
+the EVK. For the OLED display workflow, pass the
 <code class="docutils literal notranslate"><span class="pre">-d</span> <span class="pre">mipi-panel</span></code> option so the MIPI panel device tree overlay is selected.</p>
 <p>The Android flashing command used by this reference workflow is:</p>
 <div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">uuu_imx_android_flash</span><span class="p">.</span><span class="n">bat</span> <span class="o">-f</span> <span class="n">imx8mm</span> <span class="n">-e</span> <span class="n">-d</span> <span class="n">mipi-panel</span> <span class="n">-u</span> <span class="n">trusty</span>
@@ -659,7 +755,7 @@ eMMC boot. For a Rev. C board, use the following boot switch settings:</p>
           </div>
           <footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../imx8mm_evk.html" class="btn btn-neutral float-left" title="i.MX8MM Evaluation Kit Quick Start Guide Overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../imx8mm_evk.html" class="btn btn-neutral float-left" title="i.MX8MM Evaluation Kit" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="../../get_started/environment_setup/index.html" class="btn btn-neutral float-right" title="Environment Setup" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
@@ -670,9 +766,6 @@ eMMC boot. For a Rev. C board, use the following boot switch settings:</p>
       &#169; Copyright 2026, Shenzhen H&T Intelligent Control Co., Ltd. Eletronic Control Technology Research Institute.</p>
   </div>
 
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
    
 
 </footer>

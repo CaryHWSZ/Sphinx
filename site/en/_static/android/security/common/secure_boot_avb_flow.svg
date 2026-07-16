@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900" role="img" aria-labelledby="title desc">
+  <title id="title">Secure boot and AVB flow</title>
+  <desc id="desc">Secure boot authenticates bootloader stages, then AVB verifies Android boot and partition images.</desc>
+  <defs>
+    <marker id="load-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="verify-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316"/>
+    </marker>
+    <style>
+      .bg{fill:#f8fafc}
+      .title{fill:#1f2937;font:700 28px Arial,sans-serif;text-anchor:middle}
+      .subtitle{fill:#475569;font:15px Arial,sans-serif;text-anchor:middle}
+      .panel{fill:#ffffff;stroke:#cbd5e1;stroke-width:2;rx:12}
+      .panel-title{fill:#6d28d9;font:700 26px Arial,sans-serif}
+      .boot{fill:#f97316;stroke:#c2410c;stroke-width:2;rx:6}
+      .avb{fill:#3b82f6;stroke:#1d4ed8;stroke-width:2;rx:6}
+      .super{fill:#ffffff;stroke:#94a3b8;stroke-width:2;rx:8}
+      .label{fill:#ffffff;font:700 16px Arial,sans-serif;text-anchor:middle}
+      .dark{fill:#1f2937;font:700 17px Arial,sans-serif;text-anchor:middle}
+      .load{stroke:#16a34a;stroke-width:3;fill:none;marker-end:url(#load-arrow)}
+      .verify{stroke:#f97316;stroke-width:3;fill:none;stroke-dasharray:8 6;marker-end:url(#verify-arrow)}
+      .legend{fill:#1f2937;font:18px Arial,sans-serif}
+    </style>
+  </defs>
+  <rect class="bg" width="1280" height="900" rx="14"/>
+  <text class="title" x="640" y="40">Secure Boot and Android Verified Boot Flow</text>
+  <text class="subtitle" x="640" y="66">Green arrows indicate load and authenticate. Orange dashed arrows indicate metadata or hash verification.</text>
+
+  <rect class="panel" x="48" y="96" width="1184" height="300"/>
+  <text class="panel-title" x="82" y="136">Secure Boot</text>
+  <rect class="boot" x="198" y="188" width="150" height="62"/>
+  <text class="label" x="273" y="213">eFuse</text>
+  <text class="label" x="273" y="235">root hash</text>
+  <rect class="boot" x="430" y="158" width="150" height="62"/>
+  <text class="label" x="505" y="183">Boot ROM</text>
+  <text class="label" x="505" y="205">BL1</text>
+  <rect class="boot" x="430" y="272" width="150" height="62"/>
+  <text class="label" x="505" y="297">Preloader</text>
+  <text class="label" x="505" y="319">BL2</text>
+  <rect class="boot" x="680" y="158" width="150" height="62"/>
+  <text class="label" x="755" y="183">Monitor</text>
+  <text class="label" x="755" y="205">BL31</text>
+  <rect class="boot" x="680" y="272" width="150" height="62"/>
+  <text class="label" x="755" y="292">OP-TEE</text>
+  <text class="label" x="755" y="314">Trust OS BL32</text>
+  <rect class="boot" x="940" y="214" width="150" height="62"/>
+  <text class="label" x="1015" y="239">LK</text>
+  <text class="label" x="1015" y="261">BL33</text>
+  <path class="verify" d="M348 219 H420"/>
+  <path class="load" d="M505 220 V262"/>
+  <path class="load" d="M580 189 H670"/>
+  <path class="load" d="M580 303 H670"/>
+  <path class="load" d="M830 189 H1015 V206"/>
+  <path class="load" d="M830 303 H1015 V284"/>
+
+  <rect class="panel" x="48" y="438" width="1184" height="360"/>
+  <text class="panel-title" x="82" y="480">Android Verified Boot</text>
+  <rect class="avb" x="130" y="546" width="150" height="58"/>
+  <text class="label" x="205" y="581">dtbo.img</text>
+  <rect class="avb" x="336" y="546" width="150" height="58"/>
+  <text class="label" x="411" y="581">vbmeta.img</text>
+  <rect class="avb" x="542" y="546" width="150" height="58"/>
+  <text class="label" x="617" y="581">boot.img</text>
+  <rect class="avb" x="336" y="654" width="150" height="58"/>
+  <text class="label" x="411" y="689">init</text>
+  <rect class="avb" x="112" y="720" width="170" height="58"/>
+  <text class="label" x="197" y="755">vbmeta_vendor</text>
+  <rect class="avb" x="326" y="720" width="170" height="58"/>
+  <text class="label" x="411" y="755">vbmeta_system</text>
+  <rect class="super" x="748" y="548" width="340" height="206"/>
+  <text class="dark" x="918" y="582">super.img</text>
+  <rect class="avb" x="796" y="618" width="120" height="48"/>
+  <text class="label" x="856" y="648">system.img</text>
+  <rect class="avb" x="940" y="618" width="120" height="48"/>
+  <text class="label" x="1000" y="648">vendor.img</text>
+  <rect class="avb" x="868" y="684" width="120" height="48"/>
+  <text class="label" x="928" y="714">product.img</text>
+  <path class="load" d="M1015 276 V410 H411 V536"/>
+  <path class="load" d="M411 516 H205 V536"/>
+  <path class="load" d="M411 516 H617 V536"/>
+  <path class="verify" d="M336 575 H290"/>
+  <path class="verify" d="M486 575 H532"/>
+  <path class="load" d="M617 604 V683 H496"/>
+  <path class="load" d="M411 712 V716"/>
+  <path class="load" d="M411 712 H197 V712"/>
+  <path class="load" d="M486 683 H738"/>
+  <path class="verify" d="M282 749 H738"/>
+  <path class="verify" d="M496 749 H738"/>
+
+  <path class="load" d="M836 834 H946"/>
+  <text class="legend" x="962" y="840">Load and authenticate</text>
+  <path class="verify" d="M836 866 H946"/>
+  <text class="legend" x="962" y="872">Verify by metadata or hash</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="360" viewBox="0 0 1120 360" role="img" aria-labelledby="title desc">
+  <title id="title">vbmeta image layout</title>
+  <desc id="desc">vbmeta image consists of header, authentication data, and auxiliary data.</desc>
+  <defs>
+    <style>
+      .label{font:700 21px Arial,sans-serif;fill:#1f2937}
+      .text{font:16px Arial,sans-serif;fill:#334155}
+      .mono{font:16px Consolas,monospace;fill:#0f172a}
+      .header{fill:#e0f2fe;stroke:#0369a1;stroke-width:2}
+      .auth{fill:#fef3c7;stroke:#d97706;stroke-width:2}
+      .aux{fill:#dcfce7;stroke:#16a34a;stroke-width:2}
+      .line{stroke:#64748b;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1120" height="360" fill="#ffffff"/>
+  <text x="40" y="50" class="label">vbmeta.img Composition</text>
+  <rect x="70" y="105" width="210" height="120" class="header" rx="8"/>
+  <rect x="280" y="105" width="310" height="120" class="auth" rx="8"/>
+  <rect x="590" y="105" width="460" height="120" class="aux" rx="8"/>
+  <text x="120" y="145" class="label">Header</text>
+  <text x="128" y="176" class="mono">0x100 bytes</text>
+  <text x="322" y="145" class="label">Authentication Data</text>
+  <text x="348" y="176" class="text">Hash data + signature data</text>
+  <text x="740" y="145" class="label">Auxiliary Data</text>
+  <text x="688" y="176" class="text">Descriptors + public keys + metadata</text>
+  <line x1="70" y1="245" x2="1050" y2="245" class="line"/>
+  <line x1="70" y1="236" x2="70" y2="254" class="line"/>
+  <line x1="280" y1="236" x2="280" y2="254" class="line"/>
+  <line x1="590" y1="236" x2="590" y2="254" class="line"/>
+  <line x1="1050" y1="236" x2="1050" y2="254" class="line"/>
+  <text x="72" y="282" class="mono">0x000</text>
+  <text x="252" y="282" class="mono">0x100</text>
+  <text x="532" y="282" class="text">0x100 + authentication_data_block_size</text>
+  <text x="720" y="322" class="text">Block sizes and offsets are read from AvbVBMetaImageHeader.</text>
+</svg>

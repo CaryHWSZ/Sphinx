@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">MT8365 Android level bootup</title>
+  <desc id="desc">Android level bootup showing init, property service, native services, service manager, Zygote, SystemServer, framework managers, and Home Activity.</desc>
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/>
+    </marker>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { fill: #1f2937; font: 700 24px Arial, sans-serif; text-anchor: middle; }
+      .split { stroke: #ef4444; stroke-width: 2; stroke-dasharray: 10 8; }
+      .tag { fill: #fb7185; rx: 8; }
+      .tag-text { fill: #ffffff; font: 18px Arial, sans-serif; text-anchor: middle; }
+      .native { fill: #9ee083; stroke: #65a30d; stroke-width: 1.5; rx: 8; }
+      .java { fill: #a3a3a3; stroke: #525252; stroke-width: 1.5; rx: 8; }
+      .service { fill: #a7f3d0; stroke: #16a34a; stroke-width: 1.5; rx: 8; }
+      .home { fill: #22c55e; stroke: #15803d; stroke-width: 2; rx: 8; }
+      .init { fill: #ffd21f; stroke: #d49b00; stroke-width: 2; rx: 8; }
+      .property { fill: #a5b4fc; stroke: #6366f1; stroke-width: 2; }
+      .zygote { fill: #9ee083; stroke: #65a30d; stroke-width: 2; rx: 8; }
+      .label { fill: #1f2937; font: 700 18px Arial, sans-serif; text-anchor: middle; }
+      .small { fill: #1f2937; font: 15px Arial, sans-serif; text-anchor: middle; }
+      .arrow-red { stroke: #ef4444; stroke-width: 3; fill: none; marker-end: url(#arrow-red); }
+      .arrow-green { stroke: #16a34a; stroke-width: 4; fill: none; marker-end: url(#arrow-green); }
+      .arrow-blue { stroke: #1d4ed8; stroke-width: 3; fill: none; marker-end: url(#arrow-blue); }
+    </style>
+  </defs>
+  <rect class="bg" width="1280" height="720" rx="14"/>
+  <text class="title" x="640" y="42">Android Level Bootup</text>
+
+  <line class="split" x1="110" y1="390" x2="1170" y2="390"/>
+  <rect class="tag" x="150" y="320" width="160" height="44"/>
+  <text class="tag-text" x="230" y="348">JAVA</text>
+  <rect class="tag" x="150" y="420" width="160" height="44"/>
+  <text class="tag-text" x="230" y="448">Native</text>
+
+  <ellipse class="property" cx="450" cy="590" rx="130" ry="42"/>
+  <text class="label" x="450" y="584">Property</text>
+  <text class="label" x="450" y="607">Service</text>
+  <rect class="init" x="675" y="565" width="180" height="52"/>
+  <text class="label" x="765" y="598">init</text>
+  <path class="arrow-blue" d="M765 565 V465"/>
+  <rect class="zygote" x="675" y="430" width="180" height="52"/>
+  <text class="label" x="765" y="463">Zygote</text>
+  <path class="arrow-green" d="M765 430 V345"/>
+  <rect class="java" x="675" y="290" width="180" height="52"/>
+  <text class="label" x="765" y="323">Dalvik/ART</text>
+  <path class="arrow-green" d="M765 290 V238"/>
+  <rect class="java" x="675" y="190" width="180" height="52"/>
+  <text class="label" x="765" y="223">SystemServer</text>
+
+  <rect class="native" x="290" y="485" width="170" height="42"/>
+  <text class="small" x="375" y="512">surfaceflinger</text>
+  <rect class="native" x="485" y="485" width="150" height="42"/>
+  <text class="small" x="560" y="512">mediaserver</text>
+  <rect class="native" x="650" y="485" width="130" height="42"/>
+  <text class="small" x="715" y="512">console</text>
+  <rect class="service" x="900" y="485" width="210" height="42"/>
+  <text class="small" x="1005" y="512">service_manager</text>
+  <path class="arrow-blue" d="M765 565 H1005 V527"/>
+  <path class="arrow-blue" d="M450 548 V520 H375 V527"/>
+  <path class="arrow-blue" d="M450 548 V520 H560 V527"/>
+  <path class="arrow-blue" d="M450 548 V520 H715 V527"/>
+  <path class="arrow-green" d="M1005 485 V300"/>
+
+  <rect class="java" x="165" y="205" width="150" height="60"/>
+  <text class="small" x="240" y="230">Activity</text>
+  <text class="small" x="240" y="250">Manager</text>
+  <rect class="java" x="335" y="205" width="150" height="60"/>
+  <text class="small" x="410" y="230">Window</text>
+  <text class="small" x="410" y="250">Manager</text>
+  <rect class="java" x="505" y="205" width="150" height="60"/>
+  <text class="small" x="580" y="230">Package</text>
+  <text class="small" x="580" y="250">Manager</text>
+  <rect class="java" x="875" y="205" width="150" height="60"/>
+  <text class="small" x="950" y="230">Power</text>
+  <text class="small" x="950" y="250">Manager</text>
+  <rect class="java" x="1045" y="205" width="150" height="60"/>
+  <text class="small" x="1120" y="230">Account</text>
+  <text class="small" x="1120" y="250">Manager</text>
+
+  <rect class="home" x="155" y="105" width="160" height="48"/>
+  <text class="label" x="235" y="136">Home Activity</text>
+  <rect class="java" x="350" y="105" width="150" height="48"/>
+  <text class="small" x="425" y="126">Hardware</text>
+  <text class="small" x="425" y="145">Service</text>
+  <rect class="java" x="520" y="105" width="150" height="48"/>
+  <text class="small" x="595" y="126">Sensor</text>
+  <text class="small" x="595" y="145">Service</text>
+  <rect class="java" x="690" y="105" width="150" height="48"/>
+  <text class="small" x="765" y="126">Connectivity</text>
+  <text class="small" x="765" y="145">Service</text>
+  <rect class="java" x="860" y="105" width="150" height="48"/>
+  <text class="small" x="935" y="126">Location</text>
+  <text class="small" x="935" y="145">Manager</text>
+  <rect class="java" x="1030" y="105" width="150" height="48"/>
+  <text class="small" x="1105" y="126">Battery</text>
+  <text class="small" x="1105" y="145">Service</text>
+
+  <path class="arrow-red" d="M765 190 V170 H240 V153"/>
+  <path class="arrow-red" d="M765 190 V170 H425 V153"/>
+  <path class="arrow-red" d="M765 190 V170 H595 V153"/>
+  <path class="arrow-red" d="M765 190 V170 H765 V153"/>
+  <path class="arrow-red" d="M765 190 V170 H935 V153"/>
+  <path class="arrow-red" d="M765 190 V170 H1105 V153"/>
+  <path class="arrow-red" d="M765 190 H240 V205"/>
+  <path class="arrow-red" d="M765 190 H410 V205"/>
+  <path class="arrow-red" d="M765 190 H580 V205"/>
+  <path class="arrow-red" d="M765 190 H950 V205"/>
+  <path class="arrow-red" d="M765 190 H1120 V205"/>
+</svg>
